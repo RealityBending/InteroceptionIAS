@@ -222,7 +222,7 @@ Together, these findings **are consistent with the IAS capturing** an adaptive a
 
 <!-- current study -->
 Given increasing interest in interoception across psychology and neuroscience, and the growing use of the IAS, careful scrutiny of this novel measure of **self-perceived** interoceptive accuracy is warranted. 
-Therefore, the present **paper has two aims**. First (Study 1), we clarify the structure of the IAS using a mega-analytic approach that aggregates existing datasets and re-analyses them at the raw-data level. The aggregated data are used to **compare traditional confirmatory factor analysis (CFA) and hierarchical clustering analysis (HCA) with a newer network-based approach, exploratory graph analysis (EGA).** **Triangulating results across samples and conceptually distinct analytic frameworks reduces reliance on any single method and can reveal structural features that one approach alone might miss.**
+Therefore, the present **paper has two aims**. First (Study 1), we clarify the structure of the IAS using a mega-analytic approach that aggregates existing datasets and re-analyses them at the raw-data level. The aggregated data are used to **compare traditional CFA/SEM and hierarchical clustering analysis (HCA) with a newer network-based approach, exploratory graph analysis (EGA).** **Triangulating results across samples and conceptually distinct analytic frameworks reduces reliance on any single method and can reveal structural features that one approach alone might miss.**
 **Second (Study 2), we examine the construct validity of the IAS, testing whether it reproduces the nomological network outlined above, and mapping their associations with interoception-related constructs, mood, psychopathological and neurodevelopmental traits, and other relevant measures.**
 
 # Study 1
@@ -235,7 +235,7 @@ With each item targeting a different bodily domain, the IAS also allows testing 
 
 ### Datasets
 
-We searched papers citing the original IAS validation paper [@murphy2019], identifying 136 (as of **3 October 2026**). Inclusion required open-access raw data with individual IAS item scores; datasets shared directly by authors were also included. Consequently, **23** datasets were used, including five from unpublished studies (see @tbl-table1), totaling **35,644** participants (Mean **age** = **47.4** $\pm$ **18.2**, **69.4**\% Female). **Overall, of the 23,701 people with ethnicity data (10 samples), 92.2% are White, 2.9% Asian, 2.1% Mixed, 1.5% Black, 0.6% Other, 0.5% Hispanic/Latino and 0.3% Middle Eastern/North African.**
+We searched papers citing the original IAS validation paper [@murphy2019], identifying *290* (as of **3 October 2026**). Inclusion required open-access raw data with individual IAS item scores; datasets shared directly by authors were also included. Consequently, **23** datasets were used, including five from unpublished studies (see @tbl-table1), totaling **35,644** participants (Mean **age** = **47.4** $\pm$ **18.2**, **69.4**\% Female). **Overall, of the 23,701 people with ethnicity data (10 samples), 92.2% are White, 2.9% Asian, 2.1% Mixed, 1.5% Black, 0.6% Other, 0.5% Hispanic/Latino and 0.3% Middle Eastern/North African.**
 **The study was not pre-registered.**
 
 <!-- Note: this table is generated during data analysis -->
