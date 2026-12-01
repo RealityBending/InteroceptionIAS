@@ -230,7 +230,7 @@ Finally, **the IAS correlates only weakly with the Interoceptive Attention Scale
 <!-- current study -->
 Given increasing interest in interoception across psychology and neuroscience, and the growing use of the IAS, careful scrutiny of this novel measure of **self-perceived** interoceptive accuracy is warranted. 
 Therefore, the present **paper has two aims**. 
-First (Study 1), we clarify the structure of the IAS using a mega-analytic approach that aggregates existing datasets and re-analyses them at the raw-data level. **Pooling raw data provides the power to compare competing structures across samples. Moreover, all previous solutions were derived from factor-analytic methods** [@murphy2019; @campos2021; @brand2023; @lin2023; @koike2023]**, which assume that item covariation arises from latent factors, an assumption that locally dependent item pairs** [@lin2023] **may violate [@christensen2023unique]. We therefore complement CFA with two methods that do not make this assumption: exploratory graph analysis (EGA), which identifies communities of closely associated items, and hierarchical clustering analysis (HCA), which shows how items group at successive levels and thus whether single- and multi-factor solutions are nested rather than contradictory. A structure that converges across methods does not depend on any one set of assumptions.**
+First (Study 1), we clarify the structure of the IAS using a mega-analytic approach that aggregates existing datasets and re-analyses them at the raw-data level. **Pooling raw data provides the power to compare competing structures across samples. Moreover, all previous solutions were derived from factor-analytic methods** [@murphy2019; @campos2021; @brand2023; @lin2023; @koike2023]**, which assume that item covariation arises from latent factors, an assumption that locally dependent item pairs** [@lin2023] **may violate [@christensen2023unique]. We therefore complement CFA with two methods that do not make this assumption: exploratory graph analysis (EGA), which identifies communities of closely associated items, and hierarchical clustering analysis (HCA), shows how items merge into progressively larger clusters, from item pairs to broader groupings. A structure that converges across methods does not depend on any one set of assumptions.**
 
 # Study 1
 
@@ -284,7 +284,8 @@ We then tested for "redundant" items (e.g., due to multicollinearity or local de
 **As outlined above, we compared three approaches with different assumptions: Exploratory Graph Analysis (EGA), Hierarchical Clustering Analysis (HCA), and EFA. Each was applied to the pooled** sample and each dataset separately (full details at [https://github.com/RealityBending/InteroceptionIAS](https://github.com/RealityBending/InteroceptionIAS)) and conclusions draw on both overall and dataset-specific results.
 
 <!-- EGA -->
-**EGA treats items as nodes in a network, linked by their associations, and identifies communities of closely connected items, analogous to factors [@golino2017exploratory; @christensen2021equivalency]. It also estimates the stability of this structure [@golino2020investigating] and recovers the number of dimensions more accurately than traditional methods [@jimenez2023dimensionality].** We used the EGAnet package [@christensen2021estimating] to fit a hierarchical EGA with the Leiden community detection algorithm **[@traag2019louvain], optimising modularity.**
+**EGA treats items as nodes in a network, linked by their associations, and identifies communities of closely connected items, analogous to factors [@golino2017exploratory; @christensen2021equivalency]. It also estimates the stability of this structure [@golino2020investigating] and recovers the number of dimensions more accurately than traditional methods [@jimenez2023dimensionality].** 
+We used the EGAnet package [@christensen2021estimating] to fit a hierarchical EGA**; we report its lower-order communities, identified with the Louvain algorithm (most common solution across 1,000 runs).**
 **Item stability was assessed with bootstrap EGA (500 resamples) as the proportion of resamples in which an item was assigned to its empirical community; values below .70 indicated an unstable item [@christensen2021estimating].**
 
 <!-- Factor Analysis -->
@@ -292,18 +293,18 @@ We then tested for "redundant" items (e.g., due to multicollinearity or local de
 **Primary loadings below .40 were considered weak, and a difference of less than .20 between an item's primary and secondary loadings was considered a split (cross-) loading [@howard2016review].**
 
 <!-- HCA -->
-**HCA iteratively groups items by their similarity into a hierarchy of clusters. We used 1 − Pearson correlation as the distance between items (so more strongly correlated items are closer) and complete linkage (clusters merge only when all their items are close), and assessed the stability of each cluster with multiscale bootstrap resampling (1,000 resamples; approximately unbiased p-values) using the pvclust package [@suzuki2006pvclust].**
+**HCA iteratively groups items by their similarity into a hierarchy of clusters. We used 1 − Pearson correlation as the distance between items (so more strongly correlated items are closer) and complete linkage (clusters merge only when all their items are close), and assessed the stability of each cluster with multiscale bootstrap resampling (1,000 resamples) using the pvclust package [@suzuki2006pvclust].**
 
 
 <!-- CFA -->
 Item selection **was done in two steps.** 
 **Items flagged by the UVA were removed first. Further items were removed when the HCA and EGA converged: the item did not form a reciprocal pair in the HCA (i.e., it and its most strongly correlated item were not each other’s strongest correlate) and was unstable in the EGA in several individual samples. EFA loadings served as corroborating evidence. The analyses were then re-run on the retained items.**
 **Finally**, various solutions (e.g., adding general factors) were compared using Confirmatory Factor Analysis (CFA). **CFA used robust maximum likelihood [MLR, *lavaan*, @rosseel2012lavaan], to account for non-normality and because three samples used continuous (analogue) scales, precluding a single ordinal estimator across datasets; latent variances were fixed to 1.**
-**Model fit was evaluated with the robust CFI, TLI and RMSEA (with 90% CI), the SRMR as an absolute fit index, and the BIC; the χ² test is reported for completeness only, as it is significant for virtually any model at this sample size.**
+**Model fit was evaluated with the robust CFI, TLI and RMSEA (with 90% CI), the SRMR as an absolute fit index, and the BIC, supplemented by BIC-approximated Bayes factors; the χ² test is reported for completeness only, as it is significant for virtually any model at this sample size.**
 Of note, datasets with missing items were excluded from analyses requiring the complete set of scale items.
 
 <!-- Sensitive Analysis -->
-**Lastly, to assess whether the pooled results were driven by individual datasets, particularly Sample 9 (61% of the pooled sample), we conducted three sensitivity analyses. First, the pooled EFA, HCA, EGA and CFA were refitted after leaving out each dataset in turn. Second, we counted how many individual datasets recovered each item pair in their HCA and EGA. Third, a multigroup CFA with datasets as groups tested whether the factor loadings were equal across datasets (metric invariance).**
+**Lastly, to assess whether the pooled results were driven by individual datasets, particularly Sample 9 (61% of the pooled sample), we conducted three sensitivity analyses. First, the pooled EFA, HCA, EGA and CFA were refitted after leaving out each dataset in turn. Second, we counted how many individual datasets recovered each item pair in their HCA (as a reciprocal pair, as defined above) and EGA (in the same community). Third, a multigroup CFA with datasets as groups tested whether the factor loadings were equal across datasets (metric invariance).**
 
 ## Results
 
@@ -311,7 +312,7 @@ Of note, datasets with missing items were excluded from analyses requiring the c
 
 Item distributions were consistent across samples (@fig-distributions, top panel), with most participants responding 4/5 (agree) on all IAS items except "blood sugar" and "bruise", which showed a lower mode (~2/5).
 
-While not problematic per se, this contrast may reflect non-homogeneous psychometric "difficulty", possibly due to challenges in inferring and reporting these sensations. Lower modes were also observed for "affective touch" in Chinese-language samples, suggesting translation or cultural discrepancies [@sorokowska2021affective]. More generally, response spread was narrow — with few extreme values (1 and 5) and most responses clustering around 4 (assuming the IAS is implemented as a 5-point Likert scale following its validation), potentially limiting psychometric sensitivity. Samples using an analogue scale (samples **11, 12, 13** in @fig-distributions) showed greater spread and inter-individual variability, though a secondary mode at ~2 hints at potential participant clusters. The correlation matrix (@fig-distributions, bottom panel) reveals an overall positive pattern, with notably correlated pairs (e.g., Tickle–Itch, Urinate–Defecate, Pain–Wind, Hungry–Thirsty) and triplets (e.g., Vomit–Sneeze–Cough, Temperature–Muscles–Pain).
+While not problematic per se, this contrast may reflect non-homogeneous psychometric "difficulty", possibly due to challenges in inferring and reporting these sensations. Lower modes were also observed for "affective touch" in Chinese-language samples, suggesting translation or cultural discrepancies [@sorokowska2021affective]. More generally, response spread was narrow — with few extreme values (1 and 5) and most responses clustering around 4 (assuming the IAS is implemented as a 5-point Likert scale following its validation), potentially limiting psychometric sensitivity. Samples using an analogue scale (samples **11, 12, 13** in @fig-distributions) showed greater spread and inter-individual variability, though a secondary mode at ~2 hints at potential participant clusters. The correlation matrix (@fig-distributions, bottom panel) reveals an overall positive pattern, with notably correlated pairs (e.g., Tickle–Itch, Urinate–Defecate, **Wind–Burp**, Hungry–Thirsty) and triplets (e.g., Vomit–Sneeze–Cough, Temperature–Muscles–Pain).
 
 
 ```{r}
@@ -332,7 +333,7 @@ UVA flagged "itch" and "tickle" as strongly redundant; "tickle" was removed from
 ## Structure Exploration
 
 <!-- Initial run -->
-HCA consistently grouped item pairs and triplets across samples: "wind"/"burp", "sneeze"/"cough", "itch"/"bruise", "urinate"/"defecate", and "pain"/"muscles"/"temperature". EGA largely replicated this, with an additional cluster comprising "sexual arousal", "affective touch", "temperature", "pain", "muscles", and "taste". EFA suggested an optimal 3-factor solution: expulsion-related items ("burp", "wind", "cough", "sneeze", "vomit"), visceroceptive items ("heart", "breathing", "hungry", "thirsty", "urinate", "defecate"), and items not directly accessible via internal sensation alone ("bruise", "blood sugar"). Full results are available via the GitHub repository above.
+HCA consistently grouped item pairs and triplets across samples: "wind"/"burp", **"hungry"/"thirsty", "heart"/"breathing", "bruise"/"blood sugar"**, "urinate"/"defecate", **"vomit"/"sneeze"/"cough"** and "pain"/"muscles"/"temperature". EGA largely replicated this, with an additional cluster comprising "sexual arousal", "affective touch", "temperature", "pain", "muscles", and "taste". EFA suggested an optimal 3-factor solution: expulsion-related items ("burp", "wind", "cough", "sneeze", "vomit"),**a broad factor comprising the remaining visceral and somatic items** ("heart", "breathing", "hungry", "thirsty", "urinate", "defecate", **"pain", "muscles", "temperature", "sexual arousal", "taste", "affective touch"**), and items not directly accessible via internal sensation alone ("bruise", "blood sugar", **"itch"**). Full results are available via the GitHub repository above.
 
 <!-- We discarded: -->
 
@@ -364,7 +365,7 @@ HCA and EGA yielded highly consistent results, identifying seven stable item pai
 
 <!-- CFA -->
 We used CFA to fit and compare candidate structures from the previous analyses: a 1-factor (G-model), 3-factor (EFA), 3+1 (EFA + general factor), 5-factor (HCA), 5+1 (HCA + general factor), 7-factor (EGA), and 7+1 (EGA + general factor) model **(item composition in @tbl-cfa-models)**.
-**In the pooled data, the 7-factor EGA model provided the best fit on all indices (including the BIC, which penalises additional parameters) followed by the 7-factor + general factor model (@tbl-cfa-models); all other models fitted poorly (CFI ≤ .909, RMSEA ≥ .078), and the χ² test was significant for all models, as expected given the sample size.**
+**In the pooled data, the 7-factor EGA model provided the best fit on all indices (including the BIC, which penalises additional parameters) followed by the 7-factor + general factor model; the remaining models fitted poorly (CFI ≤ .909, RMSEA ≥ .078), and the χ² test was significant for all models, as expected given the sample size.**
 
 ::: landscape 
 
@@ -403,9 +404,9 @@ Across individual datasets, the 7-factor EGA model provided the best fit **(lowe
 
 <!-- Sensitive analysis: leave-one-out  -->
 **Sensitivity analyses indicated that the pooled results were not driven by individual datasets.**
-**When each dataset was left out in turn, the 7-factor model remained the best-fitting model in all 25 refits (CFI = .984–.985, RMSEA = .031–.036), and the pooled HCA and EGA recovered all seven pairs in every refit (@tbl-loo).**
+**When each dataset was left out in turn, the 7-factor model remained the best-fitting model in all 25 refits (CFI = .984–.985, RMSEA = .031–.036), and the pooled EGA recovered all seven pairs in every refit. The pooled HCA recovered the other six pairs in every refit, but Bruise–Blood sugar formed a reciprocal pair in only 7 of the 25 refits: "bruise" correlated marginally more strongly with "pain" than with "blood sugar" (both *r* = .38), whereas "pain" correlated most strongly with "muscles" (@tbl-loo).**
 **The pooled EFA flagged the same items in every refit except the one without Sample 9 (@tbl-loo-efa).**
-**Within individual samples, EGA recovered the pairs in 89\% of pair–sample combinations and HCA in 77\%, with less consistent recovery for Muscles–Pain and Bruise–Blood sugar and in smaller samples (@tbl-pair-recovery).**
+**Within individual samples, EGA recovered the pairs in 89\% of pair–sample combinations and HCA in 68\%, with less consistent recovery for Muscles–Pain and especially Bruise–Blood sugar (HCA: 8 of 25 samples), and in smaller samples (@tbl-pair-recovery).**
 **Finally, constraining loadings to equality across datasets in a multigroup CFA did not reduce fit (ΔCFI = −.0004; configural CFI = .980, metric CFI = .980 [@chen2007]), supporting metric invariance, although some small datasets produced improper solutions (@tbl-multigroup).**
 
 ## Discussion
@@ -417,7 +418,7 @@ Study 1 aimed to systematically evaluate the structure of the IAS using a mega-a
 **All items were removed on statistical grounds. Post hoc, however, five of the seven (taste, tickle, affective touch, temperature, itch) involve signals processed wholly or partly through the skin surface or the classical senses, which fall outside the definition of interoception adopted here [@desmedt2025discrepancies, pp. 87–88], although broader, pathway-based definitions include temperature, itch and affective touch [@craig2002; @khalsa2018interoception]. This may partly explain their poor psychometric performance. Conversely, two retained items, bruise (e.g., seen) and pain (when cutaneous), may be partly detected through non-interoceptive cues.**
 Seven item pairs (Hungry–Thirsty, Bruise–Blood sugar, Urinate–Defecate, Muscles–Pain, Breathing–Heart, Cough–Sneeze, Wind–Burp) emerged across methods in the pooled data **and in most individual samples**, yielding a refined 14-item IAS **that fitted better than alternative models in the pooled data and in most samples**. Rather than measuring a broad "interoceptive accuracy" construct, the IAS appears to reflect clusters of tightly coupled items tied to specific bodily sensations - both directly felt and inferred or anticipatory (e.g., Bruise–Blood sugar). Notably, while $\chi^2$ is sensitive to large samples, conclusions are further supported by replication across analytic approaches and individual datasets.
 
-**The seven-pair structure therefore does not appear to be an artefact of pooling: it did not depend on any single dataset, metric invariance across datasets was supported, and it was recovered within most individual datasets. It was, however, replicated broadly rather than perfectly at the level of individual samples, particularly in small samples and for Muscles–Pain and Bruise–Blood sugar, which should be confirmed in future independent samples.**
+**The seven-pair structure therefore does not appear to be an artefact of pooling: it did not depend on any single dataset, metric invariance across datasets was supported, and it was recovered within most individual datasets. It was, however, replicated broadly rather than perfectly at the level of individual samples, particularly in small samples and for Muscles–Pain and especially Bruise–Blood sugar, as "bruise" was almost as strongly associated with "pain" as with "blood sugar"; these pairs should be confirmed in future independent samples.**
 
 <!-- Implications for scale interpretation -->
 Alternatively, item pairings may also reflect shared temporal or functional characteristics. For instance, Cough–Sneeze and Wind–Burp involve rapid reflexive responses and frequent co-occurrence, while Hungry–Thirsty and Urinate–Defecate reflect homeostatic regulation and recurrent need states, potentially eliciting similar response strategies despite distinct underlying physiology. These explanations need not exclude interpretation of pairings as intuitive bodily domains (e.g., visceral, expulsion, musculoskeletal). Indeed, temporal and functional similarities are themselves grounded in bodily organisation, suggesting multiple overlapping sources of structure. This convergence may contribute to the intuitive coherence of the item pairs while also increasing redundancy and instability when weakly discriminating items are retained, thereby complicating factor-analytic solutions and likely contributing to inconsistencies in prior findings [@campos2021; @lin2023].
@@ -631,7 +632,7 @@ Overall, findings support the validity of the original IAS **total** score**, wh
 Across two studies, we used a mega-analytic approach combining data from **23** datasets with over **35,000** participants to provide the most comprehensive evaluation to date of the IAS, including both its structure (Study 1) and dispositional correlates (Study 2). These studies offer new insights into the conceptual interpretation **of the IAS and how it might be used** in future research.
 
 <!-- Structural insights from Study 1 -->
-Study 1 challenges interpretations of the IAS as a single latent construct [@brand2023; @murphy2019], instead suggesting it captures multiple domain-specific clusters of bodily sensations. Seven stable item pairs (Hungry–Thirsty, Urinate–Defecate, Muscles–Pain, Breathing–Heart, Cough–Sneeze, Wind–Burp, Bruise–Blood sugar) yielded a refined 14-item structure **that fitted better than unidimensional and higher-order models in the pooled data and in most samples, although it was replicated broadly rather than perfectly across samples**. 
+Study 1 challenges interpretations of the IAS as a single latent construct [@brand2023; @murphy2019], instead suggesting it captures multiple domain-specific clusters of bodily sensations. Seven item pairs (Hungry–Thirsty, Urinate–Defecate, Muscles–Pain, Breathing–Heart, Cough–Sneeze, Wind–Burp, Bruise–Blood sugar) yielded a refined 14-item structure **that fitted better than unidimensional and higher-order models in the pooled data and in most samples, although it was replicated broadly rather than perfectly across samples, with Bruise–Blood sugar the least consistent pair.** 
 Redundant or unstable items (e.g., Tickle, Taste, Affective Touch) likely weaken interpretability and contribute to prior inconsistencies [@campos2021; @lin2023]. Unlike @lin2023, whose 12-item solution supported unidimensionality, we interpret local dependencies as reflecting meaningful coupling among functionally related signals (e.g., **Breathing–Heart**), mirroring the physiological or phenomenological co-occurrence of bodily sensations (e.g., hunger with thirst, coughing with sneezing). 
 **This interpretation is supported by the better fit of correlated pair factors than of a unidimensional model with correlated residuals within each pair, although the fit of two-indicator factors may partly reflect model flexibility (see Limitations).**
 Perceived accuracy in one bodily system may thus generalise to linked sensations, yielding **domain-clustered rather than unitary** continuous **self-perceived interoceptive accuracy**.
@@ -674,7 +675,7 @@ Methodologically, **the methods converged on the same item pairs despite resting
 
 **Several limitations should be considered when interpreting these findings. First, although the pooled sample was large, it was demographically limited. Most participants completed English-language versions of the IAS (approximately 81%), and a single dataset (Sample 9; @von2023) contributed approximately 61% of all participants. Ethnicity was reported for only 10 of the 23 datasets, and 92% of these participants identified as White. The findings may therefore not generalise to other linguistic and cultural contexts, where the structure remains to be tested.**
 
-**Second, the pooled structural analyses treated the aggregated data as a single dataset, without modelling differences between datasets in language, demographics, procedure, item availability or response format, and the largest datasets may have dominated the pooled covariance structure. A multilevel CFA was not feasible, as there were too few datasets relative to the number of model parameters to estimate it reliably. We therefore repeated the structural analyses within each dataset, refitted the pooled analyses leaving out each dataset in turn, and tested loading invariance across datasets with a multigroup CFA. HCA, EGA and CFA recovered the seven pairs in every leave-one-out refit, including without Sample 9, and metric invariance was supported, although some small datasets produced improper solutions in the multigroup model. Within individual samples, however, the pairs were replicated broadly rather than perfectly. Intercept invariance was not tested, so mean differences in pair scores across datasets or languages should be interpreted with caution.**
+**Second, the pooled structural analyses treated the aggregated data as a single dataset, without modelling differences between datasets in language, demographics, procedure, item availability or response format, and the largest datasets may have dominated the pooled covariance structure. A multilevel CFA was not feasible, as there were too few datasets relative to the number of model parameters to estimate it reliably. We therefore repeated the structural analyses within each dataset, refitted the pooled analyses leaving out each dataset in turn, and tested loading invariance across datasets with a multigroup CFA. EGA and CFA recovered the seven pairs in every leave-one-out refit, including without Sample 9, as did HCA except for the Bruise–Blood sugar pair, and metric invariance was supported, although some small datasets produced improper solutions in the multigroup model. Within individual samples, however, the pairs were replicated broadly rather than perfectly. Intercept invariance was not tested, so mean differences in pair scores across datasets or languages should be interpreted with caution.**
 
 **Third, the refined structure was derived through a data-driven process of model selection and item refinement, and the study was not pre-registered. The preferred model consists of two-item factors, which almost by definition reproduce the correlation between their two items, so their good fit may partly reflect this flexibility rather than a true underlying structure. Two-item scores are also less reliable than longer scales, particularly for broad constructs [@allen2022single], so the pairs are best treated as domain-specific composites rather than as latent traits, and interpreted alongside the more reliable total score. Whether the pairs reflect distinct dimensions or locally dependent items within a broader construct remains open, and the 14-item, seven-pair structure should be confirmed in independent samples before it is adopted for routine use.**
 
@@ -792,7 +793,7 @@ data.frame(Factor = paste0(1:7, ". ", rownames(m)), m, check.names = FALSE) |>
 ```{r}
 #| label: tbl-loo
 #| tbl-cap: "Leave-One-Dataset-Out Sensitivity Analyses of the Pooled Structure."
-#| apa-note: "Each row shows the pooled analyses refitted after leaving out the dataset in that row; only datasets with all 14 retained items are shown. CFA fit indices are for the 7-factor model, which had the lowest BIC in every refit; ΔBIC = BIC difference from the next-best model. HCA and EGA = number of the seven item pairs recovered by each method."
+#| apa-note: "Each row shows the pooled analyses refitted after leaving out the dataset in that row; only datasets with all 14 retained items are shown. CFA fit indices are for the 7-factor model, which had the lowest BIC in every refit; ΔBIC = BIC difference from the next-best model. HCA and EGA = number of the seven item pairs recovered by each method (HCA: reciprocal pair; EGA: same community)."
 #| error: false
 #| warning: false
 
@@ -822,7 +823,7 @@ loo_expl |>
 ```{r}
 #| label: tbl-multigroup
 #| tbl-cap: "Multigroup CFA of the 7-Factor Model Across Datasets."
-#| apa-note: "Datasets with all 14 retained items were treated as groups (MLR estimation). The configural model estimates loadings freely in each dataset; the metric model constrains them to be equal across datasets. A ΔCFI above −.01 supports invariance [@chen2007]. Both models converged, but some small datasets produced improper solutions (e.g., negative residual variances)."
+#| apa-note: "Datasets with all 14 retained items were treated as groups (MLR estimation). The configural model estimates loadings freely in each dataset; the metric model constrains them to be equal across datasets. A ΔCFI above −.01 supports invariance [@chen2007]. Both models converged, but some small datasets produced improper solutions (e.g., negative residual variances). N = 34,943. "
 #| error: false
 #| warning: false
 
@@ -832,7 +833,7 @@ readRDS("../../analysis/figures/tableS_cfa_multigroup.rds") |>
          across(c(CFI, TLI, SRMR), apa),
          BIC = format(round(BIC), big.mark = ",", trim = TRUE),
          Delta_CFI = ifelse(Delta_CFI == 0, "", sub("^-0[.]", "−.", sprintf("%.4f", Delta_CFI)))) |>
-  select(Model, Groups, N, Chi2_df, CFI, TLI, RMSEA_90CI, SRMR, BIC, Delta_CFI) |>
+  select(Model, Groups, Chi2_df, CFI, TLI, RMSEA_90CI, SRMR, BIC, Delta_CFI) |>
   flextable() |>
   set_header_labels(Chi2_df = "χ² (df)", RMSEA_90CI = "RMSEA [90% CI]", Delta_CFI = "ΔCFI") |>
   theme_apa() |>
@@ -864,10 +865,11 @@ readRDS("../../analysis/figures/tableS_loo_efa.rds") |>
   autofit()
 ```
 
+::: landscape 
 ```{r}
 #| label: tbl-pair-recovery
 #| tbl-cap: "Recovery of the Seven Item Pairs Within Each Sample."
-#| apa-note: "H = the two items formed a reciprocal pair in the sample's HCA (each was the other's first merge); E = the two items were placed in the same EGA community; – = recovered by neither method; n/a = one item of the pair was not administered. Totals = number of samples recovering the pair out of those in which it was available."
+#| apa-note: "H = the two items formed a reciprocal pair in the sample's HCA (each was the other's most strongly correlated item); E = the two items were placed in the same EGA community; – = recovered by neither method; n/a = one item of the pair was not administered. Totals = number of samples recovering the pair out of those in which it was available."
 #| error: false
 #| warning: false
 
@@ -897,6 +899,8 @@ pr |>
   fontsize(size = 9, part = "all") |>
   autofit()
 ```
+::: 
+
 
 ```{r}
 #| label: tbl-ias14
