@@ -5092,7 +5092,7 @@ saveRDS(table_s_mg, "figures/tableS_cfa_multigroup.rds")
 
 ### Pair Recovery per Sample
 
-Sensitivity of the exploratory methods to the pooled covariance structure: for each individual sample (final 14-item set), we check whether HCA merges the two items of each pair with each other first (i.e., as a two-item cluster before joining any other item), and whether EGA assigns them to the same (lower-order) community. EGA is re-estimated here with a fixed seed, so partitions can differ slightly from the bootstrap runs shown in the Structure Invariance tabs.
+Sensitivity of the exploratory methods to the pooled covariance structure: for each individual sample (final 14-item set), we check whether the two items of each pair form a reciprocal pair in the HCA (i.e., each is the other's most strongly correlated item, the criterion used for item selection; with complete linkage, such items always merge with each other first), and whether EGA assigns them to the same (lower-order) community. EGA is re-estimated here with a fixed seed, so partitions can differ slightly from the bootstrap runs shown in the Structure Invariance tabs.
 
 ```{r pair-recovery}
 #| warning: false
@@ -5111,9 +5111,11 @@ target_pairs <- list("Hungry–Thirsty" = c("Hungry", "Thirsty"), "Urinate–Def
 
 pair_recovery <- imap_dfr(final_sets, \(d, s) {
   d <- as.data.frame(d)
-  # HCA: same distance and linkage as make_hclust (1 - Pearson r, complete linkage)
-  h <- hclust(as.dist(1 - cor(d, use = "pairwise.complete.obs")), method = "complete")
-  leaf_pairs <- lapply(which(h$merge[, 1] < 0 & h$merge[, 2] < 0), \(j) sort(h$labels[-h$merge[j, ]]))
+  # HCA reciprocal pair: each item is the other's most strongly correlated item (item-selection criterion).
+  # With 1 - Pearson r distance and complete linkage (as in make_hclust), such pairs always merge first.
+  r <- cor(d, use = "pairwise.complete.obs")
+  diag(r) <- -Inf
+  best <- setNames(colnames(r)[apply(r, 1, which.max)], rownames(r))
   # EGA: empirical hierarchical EGA (lower-order communities), fixed seed
   set.seed(123)
   wc <- suppressWarnings(suppressMessages(
@@ -5122,7 +5124,7 @@ pair_recovery <- imap_dfr(final_sets, \(d, s) {
   imap_dfr(target_pairs, \(it, p) {
     avail <- all(it %in% names(d))
     data.frame(Sample = s, N = nrow(d), Pair = p, Available = avail,
-               HCA = if (avail) any(sapply(leaf_pairs, \(lp) identical(lp, sort(it)))) else NA,
+               HCA = if (avail) unname(best[it[1]] == it[2] && best[it[2]] == it[1]) else NA,
                EGA = if (avail) isTRUE(wc[it[1]] == wc[it[2]]) else NA)
   })
 })
@@ -5136,7 +5138,7 @@ pair_recovery |>
   summarise(HCA = frac(HCA), EGA = frac(EGA), .groups = "drop") |>
   bind_rows(tibble(Pair = "All pair × sample combinations", HCA = frac(pair_recovery$HCA), EGA = frac(pair_recovery$EGA))) |>
   gt() |>
-  cols_label(HCA = "HCA (merged first)", EGA = "EGA (same community)") |>
+  cols_label(HCA = "HCA (reciprocal pair)", EGA = "EGA (same community)") |>
   tab_header(title = "Recovery of Each Item Pair Across Individual Samples") |>
   tab_footnote("Counts are samples in which the pair was recovered / samples in which both items were administered.") |>
   gt_apastyle(font.size = 11)
@@ -5164,14 +5166,15 @@ Leave-one-dataset-out sensitivity analysis for the exploratory methods: the pool
 
 recover_pairs <- function(d) {
   d <- as.data.frame(d)
-  h <- hclust(as.dist(1 - cor(d)), method = "complete")
-  leaf_pairs <- lapply(which(h$merge[, 1] < 0 & h$merge[, 2] < 0), \(j) sort(h$labels[-h$merge[j, ]]))
+  r <- cor(d)
+  diag(r) <- -Inf
+  best <- setNames(colnames(r)[apply(r, 1, which.max)], rownames(r))  # HCA reciprocal pairs (as above)
   set.seed(123)
   wc <- suppressWarnings(suppressMessages(
     EGAnet::hierEGA(d, model = "glasso", loading.method = "original", plot.EGA = FALSE, verbose = FALSE)
   ))$lower_order$wc
   data.frame(
-    HCA = sum(sapply(target_pairs, \(it) any(sapply(leaf_pairs, \(lp) identical(lp, sort(it)))))),
+    HCA = sum(sapply(target_pairs, \(it) best[it[1]] == it[2] && best[it[2]] == it[1])),
     EGA = sum(sapply(target_pairs, \(it) isTRUE(wc[it[1]] == wc[it[2]]))),
     EGA_communities = length(unique(na.omit(wc))))
 }
@@ -5195,7 +5198,7 @@ loo_exploratory |>
   cols_label(Left_out = "Dataset left out", HCA = "Pairs recovered (HCA)", EGA = "Pairs recovered (EGA)",
              EGA_communities = "EGA communities") |>
   tab_header(title = "Leave-One-Dataset-Out Pooled HCA and EGA") |>
-  tab_footnote("Out of seven item pairs. HCA: the two items merge with each other first; EGA: the two items share a (lower-order) community.") |>
+  tab_footnote("Out of seven item pairs. HCA: the two items form a reciprocal pair (each is the other's most strongly correlated item); EGA: the two items share a (lower-order) community.") |>
   gt_apastyle(font.size = 11)
 ```
 

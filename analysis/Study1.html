@@ -3131,7 +3131,7 @@ Caused by warning:
 </div>
 <div id="tabset-1-20" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-20-tab">
 <ul>
-<li>Reid-Russell et al. (2026) - Heart Rate Matching Task, experiment 2
+<li>Moffatt et al. (2026) - Heart Rate Matching Task, experiment 2
 <ul>
 <li>https://osf.io/vgeq4 (masterdatabase_wave3.csv from hrm_validation_analysis.zip)</li>
 <li>Only participants passing all four attention checks are kept</li>
@@ -3140,7 +3140,7 @@ Caused by warning:
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>df20 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;../data/Reid-Russell2026/masterdatabase_wave3.csv&quot;</span>) <span class="sc">|&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>df20 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;../data/Moffatt2026/masterdatabase_wave3.csv&quot;</span>) <span class="sc">|&gt;</span></span>
 <span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(attentioncheck1 <span class="sc">==</span> <span class="dv">6</span>, attenctioncheck2 <span class="sc">==</span> <span class="dv">2</span>, attentioncheck3 <span class="sc">==</span> <span class="dv">1</span>, attentioncheck4 <span class="sc">==</span> <span class="dv">4</span>) <span class="sc">|&gt;</span></span>
 <span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Age =</span> <span class="fu">suppressWarnings</span>(<span class="fu">as.numeric</span>(Age)), <span class="co"># &quot;DATA_EXPIRED&quot; -&gt; NA</span></span>
 <span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>         <span class="at">Gender =</span> Sex) <span class="sc">|&gt;</span></span>
@@ -3369,7 +3369,7 @@ Caused by warning:
 <li><strong>Sample 17 </strong>: Data from <a href="https://osf.io/seru4">Petzke’s (2024)</a> study, downloaded from OSF, included 254 participants (Mean age = 31.5, SD = 10.7, range: [22, 69]; Gender: 68.5% women, 30.7% men, 0.79% non-binary).</li>
 <li><strong>Sample 18</strong>: Data from <a href="https://osf.io/vnb6m">Adams’s (2026)</a> study, downloaded from OSF, included 519 participants (Mean age = 36.6, SD = 15.2, range: [18, 82]; Gender: 70.5% women, 20.0% men, 9.44% non-binary).</li>
 <li><strong>Sample 19</strong>: Data from <a href="https://osf.io/z4fcp">Reid-Russell’s (2025)</a> study, downloaded from OSF, included 399 participants (Mean age = 36.6, SD = 10.5, range: [18, 65]; Gender: 48.4% women, 48.1% men, 2.76% non-binary, 0.75% missing).</li>
-<li><strong>Sample 20</strong>: Data from <a href="https://osf.io/vgeq4">Reid-Russell’s (2026)</a> study 2, downloaded from OSF, included 618 participants (Mean age = 45.0, SD = 14.8, range: [19, 79]; Gender: 49.4% women, 50.6% men, 0.00% non-binary).</li>
+<li><strong>Sample 20</strong>: Data from <a href="https://osf.io/vgeq4">Moffatt et al.’s (2026)</a> study 2, downloaded from OSF, included 618 participants (Mean age = 45.0, SD = 14.8, range: [19, 79]; Gender: 49.4% women, 50.6% men, 0.00% non-binary).</li>
 <li><strong>Sample 21</strong>: Data from <a href="https://osf.io/7he2j">Kvamme’s (2026)</a> study, downloaded from OSF, included 832 participants (Mean age = 40.5, SD = 13.4, range: [18, 83]; Gender: 51.1% women, 48.3% men, 0.00% non-binary, 0.60% missing).</li>
 <li><strong>Sample 22</strong>: Data from <a href="https://doi.org/10.34894/TOUSTD">Folz’s (2024)</a> study, downloaded from DataverseNL, included 204 participants (Mean age = 20.0, SD = 2.1, range: [18, 26], 49.5% missing; Gender: 44.1% women, 6.9% men, 0.00% non-binary, 49.02% missing).</li>
 <li><strong>Sample 23</strong>: Data from <a href="https://osf.io/eubt6">Koike’s (2026)</a> study, downloaded from OSF, included 46 participants (Mean age = 43.7, SD = 9.9, range: [23, 62], 2.2% missing; Gender: 2.2% women, 95.7% men, 0.00% non-binary, 2.17% missing).</li>
@@ -3484,7 +3484,7 @@ Caused by warning:
 <span id="cb34-51"><a href="#cb34-51" aria-hidden="true" tabindex="-1"></a><span class="co"># Create the dataframe</span></span>
 <span id="cb34-52"><a href="#cb34-52" aria-hidden="true" tabindex="-1"></a>table <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
 <span id="cb34-53"><a href="#cb34-53" aria-hidden="true" tabindex="-1"></a>  <span class="at">Sample =</span> <span class="fu">c</span>(<span class="st">&#39;&#39;</span>, <span class="st">&#39;Sample 1a&#39;</span>, <span class="st">&#39;Sample 1b&#39;</span>, <span class="st">&#39;Sample 2&#39;</span>, <span class="st">&#39;Sample 3&#39;</span>, <span class="st">&#39;Sample 4&#39;</span>, <span class="st">&#39;Sample 5&#39;</span>, <span class="st">&#39;Sample 6&#39;</span>, <span class="st">&#39;&#39;</span>, <span class="st">&#39;Sample 7a&#39;</span>, <span class="st">&#39;Sample 7b&#39;</span>, <span class="st">&#39;Sample 7c&#39;</span>, <span class="st">&#39;&#39;</span>, <span class="st">&#39;Sample 8a&#39;</span>, <span class="st">&#39;Sample 8b&#39;</span>, <span class="st">&#39;Sample 9&#39;</span>, <span class="st">&#39;Sample 10&#39;</span>, <span class="st">&#39;Sample 11&#39;</span>, <span class="st">&#39;Sample 12&#39;</span>, <span class="st">&#39;Sample 13&#39;</span>, <span class="st">&#39;Sample 14&#39;</span>, <span class="st">&#39;Sample 15&#39;</span>, <span class="st">&#39;Sample 16&#39;</span>, <span class="st">&#39;Sample 17&#39;</span>, <span class="st">&#39;Sample 18&#39;</span>, <span class="st">&#39;Sample 19&#39;</span>, <span class="st">&#39;Sample 20&#39;</span>, <span class="st">&#39;Sample 21&#39;</span>, <span class="st">&#39;Sample 22&#39;</span>, <span class="st">&#39;Sample 23&#39;</span>, <span class="st">&#39;&#39;</span>),   </span>
-<span id="cb34-54"><a href="#cb34-54" aria-hidden="true" tabindex="-1"></a>  <span class="at">Reference =</span> <span class="fu">c</span>(<span class="st">&#39;Murphy et al., (2020)&#39;</span>, <span class="st">&#39;&#39;</span>, <span class="st">&#39;&#39;</span>, <span class="st">&#39;Gaggero et al., (2021)&#39;</span>, <span class="st">&#39;Campos et al., (2022)&#39;</span>, <span class="st">&#39;Todd et al., (2022)&#39;</span>, <span class="st">&#39;Arslanova et al., (2022)&#39;</span>, <span class="st">&#39;Brand et al., (2022)&#39;</span>, <span class="st">&#39;Brand et al., (2023)&#39;</span>, <span class="st">&#39;&#39;</span>, <span class="st">&#39;&#39;</span>, <span class="st">&#39;&#39;</span>, <span class="st">&#39;Lin et al., (2023)&#39;</span>, <span class="st">&#39;&#39;</span>, <span class="st">&#39;&#39;</span>, <span class="st">&#39;VonMohr et al., (2023)&#39;</span>, <span class="st">&#39;Petzke et al., (2024)&#39;</span>, <span class="st">&#39;Makowski et al., (2023a)&#39;</span>, <span class="st">&#39;Makowski et al., (2023b)&#39;</span>, <span class="st">&#39;Makowski et al., (2023c)&#39;</span>, <span class="st">&#39;Makowski et al., (2024)&#39;</span>, <span class="st">&#39;Poerio et al., (2024)&#39;</span>, <span class="st">&#39;Poerio et al., unpublished&#39;</span>, <span class="st">&#39;Arjona et al., unpublished&#39;</span>, <span class="st">&#39;Adams et al., (2026)&#39;</span>, <span class="st">&#39;Reid-Russell et al., (2025)&#39;</span>, <span class="st">&#39;Reid-Russell et al., (2026)&#39;</span>, <span class="st">&#39;Kvamme et al., (2026)&#39;</span>, <span class="st">&#39;Folz et al., (2024)&#39;</span>, <span class="st">&#39;Koike et al., (2026)&#39;</span>, <span class="st">&#39;Total&#39;</span>),</span>
+<span id="cb34-54"><a href="#cb34-54" aria-hidden="true" tabindex="-1"></a>  <span class="at">Reference =</span> <span class="fu">c</span>(<span class="st">&#39;Murphy et al., (2020)&#39;</span>, <span class="st">&#39;&#39;</span>, <span class="st">&#39;&#39;</span>, <span class="st">&#39;Gaggero et al., (2021)&#39;</span>, <span class="st">&#39;Campos et al., (2022)&#39;</span>, <span class="st">&#39;Todd et al., (2022)&#39;</span>, <span class="st">&#39;Arslanova et al., (2022)&#39;</span>, <span class="st">&#39;Brand et al., (2022)&#39;</span>, <span class="st">&#39;Brand et al., (2023)&#39;</span>, <span class="st">&#39;&#39;</span>, <span class="st">&#39;&#39;</span>, <span class="st">&#39;&#39;</span>, <span class="st">&#39;Lin et al., (2023)&#39;</span>, <span class="st">&#39;&#39;</span>, <span class="st">&#39;&#39;</span>, <span class="st">&#39;VonMohr et al., (2023)&#39;</span>, <span class="st">&#39;Petzke et al., (2024)&#39;</span>, <span class="st">&#39;Makowski et al., (2023a)&#39;</span>, <span class="st">&#39;Makowski et al., (2023b)&#39;</span>, <span class="st">&#39;Makowski et al., (2023c)&#39;</span>, <span class="st">&#39;Makowski et al., (2024)&#39;</span>, <span class="st">&#39;Poerio et al., (2024)&#39;</span>, <span class="st">&#39;Poerio et al., unpublished&#39;</span>, <span class="st">&#39;Arjona et al., unpublished&#39;</span>, <span class="st">&#39;Adams et al., (2026)&#39;</span>, <span class="st">&#39;Reid-Russell et al., (2025)&#39;</span>, <span class="st">&#39;Moffatt et al., (2026)&#39;</span>, <span class="st">&#39;Kvamme et al., (2026)&#39;</span>, <span class="st">&#39;Folz et al., (2024)&#39;</span>, <span class="st">&#39;Koike et al., (2026)&#39;</span>, <span class="st">&#39;Total&#39;</span>),</span>
 <span id="cb34-55"><a href="#cb34-55" aria-hidden="true" tabindex="-1"></a>  <span class="at">Language =</span> <span class="fu">c</span>(<span class="st">&#39;&#39;</span>, <span class="st">&#39;English&#39;</span>, <span class="st">&#39;English&#39;</span> , <span class="st">&#39;English and Italian&#39;</span>, <span class="st">&#39;Portuguese&#39;</span>, <span class="st">&#39;English&#39;</span>, <span class="st">&#39;English&#39;</span>, <span class="st">&#39;German&#39;</span>, <span class="st">&#39;&#39;</span>, <span class="st">&#39;German&#39;</span>, <span class="st">&#39;German&#39;</span>, <span class="st">&#39;German&#39;</span>, <span class="st">&#39;&#39;</span>, <span class="st">&#39;Chinese&#39;</span>, <span class="st">&#39;Chinese&#39;</span>, <span class="st">&#39;English&#39;</span>, <span class="st">&#39;German&#39;</span>, <span class="st">&#39;English&#39;</span>, <span class="st">&#39;English&#39;</span>, <span class="st">&#39;English&#39;</span>, <span class="st">&#39;English&#39;</span>, <span class="st">&#39;English&#39;</span>, <span class="st">&#39;English&#39;</span>,<span class="st">&#39;English&#39;</span>, <span class="st">&#39;English&#39;</span>, <span class="st">&#39;English&#39;</span>, <span class="st">&#39;English&#39;</span>, <span class="st">&#39;English&#39;</span>, <span class="st">&#39;English&#39;</span>, <span class="st">&#39;Japanese&#39;</span>, <span class="st">&#39;&#39;</span>),</span>
 <span id="cb34-56"><a href="#cb34-56" aria-hidden="true" tabindex="-1"></a>  <span class="at">N =</span> <span class="fu">c</span>(<span class="st">&#39;&#39;</span>, <span class="fu">nrow</span>(df1a), <span class="fu">nrow</span>(df1b), <span class="fu">nrow</span>(df2), <span class="fu">nrow</span>(df3), <span class="fu">nrow</span>(df4), <span class="fu">nrow</span>(df5_attention), <span class="fu">nrow</span>(df6),<span class="st">&#39;&#39;</span>, <span class="fu">nrow</span>(df7a), <span class="fu">nrow</span>(df7b), <span class="fu">nrow</span>(df7c),<span class="st">&#39;&#39;</span>, <span class="fu">nrow</span>(df8a), <span class="fu">nrow</span>(df8b), <span class="fu">nrow</span>(df9), <span class="fu">nrow</span>(df17), <span class="fu">nrow</span>(df10), <span class="fu">nrow</span>(df11), <span class="fu">nrow</span>(df12), <span class="fu">nrow</span>(df13), <span class="fu">nrow</span>(df14), <span class="fu">nrow</span>(df15), <span class="fu">nrow</span>(df16), <span class="fu">nrow</span>(df18), <span class="fu">nrow</span>(df19), <span class="fu">nrow</span>(df20), <span class="fu">nrow</span>(df21), <span class="fu">nrow</span>(df22), <span class="fu">nrow</span>(df23), <span class="st">&#39;&#39;</span>),</span>
 <span id="cb34-57"><a href="#cb34-57" aria-hidden="true" tabindex="-1"></a>  <span class="st">&#39;Difference&#39;</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="st">&#39;&#39;</span>,<span class="st">&#39;&#39;</span>, <span class="st">&#39;&#39;</span>, <span class="st">&#39;&#39;</span>, <span class="st">&#39;&#39;</span>, <span class="st">&#39;&#39;</span>, <span class="st">&#39;&#39;</span>, <span class="st">&#39;&#39;</span>, <span class="st">&#39;&#39;</span>, <span class="st">&#39;&#39;</span>, <span class="st">&#39;&#39;</span>, <span class="st">&#39;&#39;</span>, <span class="st">&#39;&#39;</span>, <span class="st">&#39;Itch/Tickle</span><span class="sc">\n</span><span class="st">collapsed&#39;</span>, <span class="st">&#39;Itch/Tickle</span><span class="sc">\n</span><span class="st">collapsed&#39;</span>, <span class="st">&#39;&#39;</span>, <span class="st">&#39;&#39;</span>,<span class="st">&#39;Analog scale;</span><span class="sc">\n</span><span class="st">no Taste, Cough,</span><span class="sc">\n</span><span class="st">Blood sugar&#39;</span>, <span class="st">&#39;Analog scale&#39;</span>, <span class="st">&#39;Analog scale&#39;</span>, <span class="st">&#39;&#39;</span>, <span class="st">&#39;&#39;</span>, <span class="st">&#39;&#39;</span>, <span class="st">&#39;&#39;</span>, <span class="st">&#39;&#39;</span>, <span class="st">&#39;&#39;</span>, <span class="st">&#39;&#39;</span>, <span class="st">&#39;&#39;</span>, <span class="st">&#39;&#39;</span>, <span class="st">&#39;No Taste,</span><span class="sc">\n</span><span class="st">Blood sugar†&#39;</span>,<span class="st">&#39;&#39;</span>),</span>
@@ -52051,7 +52051,7 @@ height: 0px !important;
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-61-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-61-1" role="tab" aria-controls="tabset-61-1" aria-selected="true" href>Local Parameters (7-Factor Model)</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-61-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-61-2" role="tab" aria-controls="tabset-61-2" aria-selected="false" href>CFA Model Comparison (Pooled Data)</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-61-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-61-3" role="tab" aria-controls="tabset-61-3" aria-selected="false" href>CFA Model Comparison per Sample</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-61-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-61-4" role="tab" aria-controls="tabset-61-4" aria-selected="false" href>Leave-One-Dataset-Out CFA</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-61-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-61-5" role="tab" aria-controls="tabset-61-5" aria-selected="false" href>Multigroup CFA Across Datasets</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-61-6-tab" data-bs-toggle="tab" data-bs-target="#tabset-61-6" role="tab" aria-controls="tabset-61-6" aria-selected="false" href>Pair Recovery per Sample</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-61-7-tab" data-bs-toggle="tab" data-bs-target="#tabset-61-7" role="tab" aria-controls="tabset-61-7" aria-selected="false" href>Leave-One-Dataset-Out HCA and EGA</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-61-8-tab" data-bs-toggle="tab" data-bs-target="#tabset-61-8" role="tab" aria-controls="tabset-61-8" aria-selected="false" href>Leave-One-Dataset-Out EFA</a></li></ul>
 <div class="tab-content">
 <div id="tabset-61-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-61-1-tab">
-<p>Standardised loadings and factor correlations of the pooled 7-factor model, as local evidence complementing global fit (Reviewer 1).</p>
+<p>Standardised loadings and factor correlations of the pooled 7-factor model, as local evidence complementing global fit.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -55724,7 +55724,7 @@ height: 0px !important;
 </div>
 </div>
 <div id="tabset-61-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-61-4-tab">
-<p>Sensitivity analysis for the influence of individual datasets on the pooled CFA (Reviewer 3): all models are refitted on the pooled data after removing one dataset at a time.</p>
+<p>Sensitivity analysis for the influence of individual datasets on the pooled CFA: all models are refitted on the pooled data after removing one dataset at a time.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -57009,7 +57009,7 @@ height: 0px !important;
 </div>
 </div>
 <div id="tabset-61-6" class="tab-pane" role="tabpanel" aria-labelledby="tabset-61-6-tab">
-<p>Sensitivity of the exploratory methods to the pooled covariance structure (Reviewer 3): for each individual sample (final 14-item set), we check whether HCA merges the two items of each pair with each other first (i.e., as a two-item cluster before joining any other item), and whether EGA assigns them to the same (lower-order) community. EGA is re-estimated here with a fixed seed, so partitions can differ slightly from the bootstrap runs shown in the Structure Invariance tabs.</p>
+<p>Sensitivity of the exploratory methods to the pooled covariance structure: for each individual sample (final 14-item set), we check whether the two items of each pair form a reciprocal pair in the HCA (i.e., each is the other’s most strongly correlated item, the criterion used for item selection; with complete linkage, such items always merge with each other first), and whether EGA assigns them to the same (lower-order) community. EGA is re-estimated here with a fixed seed, so partitions can differ slightly from the bootstrap runs shown in the Structure Invariance tabs.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -57026,35 +57026,37 @@ height: 0px !important;
 <span id="cb528-11"><a href="#cb528-11" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb528-12"><a href="#cb528-12" aria-hidden="true" tabindex="-1"></a>pair_recovery <span class="ot">&lt;-</span> <span class="fu">imap_dfr</span>(final_sets, \(d, s) {</span>
 <span id="cb528-13"><a href="#cb528-13" aria-hidden="true" tabindex="-1"></a>  d <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(d)</span>
-<span id="cb528-14"><a href="#cb528-14" aria-hidden="true" tabindex="-1"></a>  <span class="co"># HCA: same distance and linkage as make_hclust (1 - Pearson r, complete linkage)</span></span>
-<span id="cb528-15"><a href="#cb528-15" aria-hidden="true" tabindex="-1"></a>  h <span class="ot">&lt;-</span> <span class="fu">hclust</span>(<span class="fu">as.dist</span>(<span class="dv">1</span> <span class="sc">-</span> <span class="fu">cor</span>(d, <span class="at">use =</span> <span class="st">&quot;pairwise.complete.obs&quot;</span>)), <span class="at">method =</span> <span class="st">&quot;complete&quot;</span>)</span>
-<span id="cb528-16"><a href="#cb528-16" aria-hidden="true" tabindex="-1"></a>  leaf_pairs <span class="ot">&lt;-</span> <span class="fu">lapply</span>(<span class="fu">which</span>(h<span class="sc">$</span>merge[, <span class="dv">1</span>] <span class="sc">&lt;</span> <span class="dv">0</span> <span class="sc">&amp;</span> h<span class="sc">$</span>merge[, <span class="dv">2</span>] <span class="sc">&lt;</span> <span class="dv">0</span>), \(j) <span class="fu">sort</span>(h<span class="sc">$</span>labels[<span class="sc">-</span>h<span class="sc">$</span>merge[j, ]]))</span>
-<span id="cb528-17"><a href="#cb528-17" aria-hidden="true" tabindex="-1"></a>  <span class="co"># EGA: empirical hierarchical EGA (lower-order communities), fixed seed</span></span>
-<span id="cb528-18"><a href="#cb528-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
-<span id="cb528-19"><a href="#cb528-19" aria-hidden="true" tabindex="-1"></a>  wc <span class="ot">&lt;-</span> <span class="fu">suppressWarnings</span>(<span class="fu">suppressMessages</span>(</span>
-<span id="cb528-20"><a href="#cb528-20" aria-hidden="true" tabindex="-1"></a>    EGAnet<span class="sc">::</span><span class="fu">hierEGA</span>(d, <span class="at">model =</span> <span class="st">&quot;glasso&quot;</span>, <span class="at">loading.method =</span> <span class="st">&quot;original&quot;</span>, <span class="at">plot.EGA =</span> <span class="cn">FALSE</span>, <span class="at">verbose =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb528-21"><a href="#cb528-21" aria-hidden="true" tabindex="-1"></a>  ))<span class="sc">$</span>lower_order<span class="sc">$</span>wc</span>
-<span id="cb528-22"><a href="#cb528-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">imap_dfr</span>(target_pairs, \(it, p) {</span>
-<span id="cb528-23"><a href="#cb528-23" aria-hidden="true" tabindex="-1"></a>    avail <span class="ot">&lt;-</span> <span class="fu">all</span>(it <span class="sc">%in%</span> <span class="fu">names</span>(d))</span>
-<span id="cb528-24"><a href="#cb528-24" aria-hidden="true" tabindex="-1"></a>    <span class="fu">data.frame</span>(<span class="at">Sample =</span> s, <span class="at">N =</span> <span class="fu">nrow</span>(d), <span class="at">Pair =</span> p, <span class="at">Available =</span> avail,</span>
-<span id="cb528-25"><a href="#cb528-25" aria-hidden="true" tabindex="-1"></a>               <span class="at">HCA =</span> <span class="cf">if</span> (avail) <span class="fu">any</span>(<span class="fu">sapply</span>(leaf_pairs, \(lp) <span class="fu">identical</span>(lp, <span class="fu">sort</span>(it)))) <span class="cf">else</span> <span class="cn">NA</span>,</span>
-<span id="cb528-26"><a href="#cb528-26" aria-hidden="true" tabindex="-1"></a>               <span class="at">EGA =</span> <span class="cf">if</span> (avail) <span class="fu">isTRUE</span>(wc[it[<span class="dv">1</span>]] <span class="sc">==</span> wc[it[<span class="dv">2</span>]]) <span class="cf">else</span> <span class="cn">NA</span>)</span>
-<span id="cb528-27"><a href="#cb528-27" aria-hidden="true" tabindex="-1"></a>  })</span>
-<span id="cb528-28"><a href="#cb528-28" aria-hidden="true" tabindex="-1"></a>})</span>
-<span id="cb528-29"><a href="#cb528-29" aria-hidden="true" tabindex="-1"></a><span class="fu">saveRDS</span>(pair_recovery, <span class="st">&quot;figures/tableS_pair_recovery.rds&quot;</span>)</span>
-<span id="cb528-30"><a href="#cb528-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb528-31"><a href="#cb528-31" aria-hidden="true" tabindex="-1"></a>frac <span class="ot">&lt;-</span> \(v) <span class="fu">paste0</span>(<span class="fu">sum</span>(v, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="st">&quot;/&quot;</span>, <span class="fu">sum</span>(<span class="sc">!</span><span class="fu">is.na</span>(v)))</span>
+<span id="cb528-14"><a href="#cb528-14" aria-hidden="true" tabindex="-1"></a>  <span class="co"># HCA reciprocal pair: each item is the other&#39;s most strongly correlated item (item-selection criterion).</span></span>
+<span id="cb528-15"><a href="#cb528-15" aria-hidden="true" tabindex="-1"></a>  <span class="co"># With 1 - Pearson r distance and complete linkage (as in make_hclust), such pairs always merge first.</span></span>
+<span id="cb528-16"><a href="#cb528-16" aria-hidden="true" tabindex="-1"></a>  r <span class="ot">&lt;-</span> <span class="fu">cor</span>(d, <span class="at">use =</span> <span class="st">&quot;pairwise.complete.obs&quot;</span>)</span>
+<span id="cb528-17"><a href="#cb528-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">diag</span>(r) <span class="ot">&lt;-</span> <span class="sc">-</span><span class="cn">Inf</span></span>
+<span id="cb528-18"><a href="#cb528-18" aria-hidden="true" tabindex="-1"></a>  best <span class="ot">&lt;-</span> <span class="fu">setNames</span>(<span class="fu">colnames</span>(r)[<span class="fu">apply</span>(r, <span class="dv">1</span>, which.max)], <span class="fu">rownames</span>(r))</span>
+<span id="cb528-19"><a href="#cb528-19" aria-hidden="true" tabindex="-1"></a>  <span class="co"># EGA: empirical hierarchical EGA (lower-order communities), fixed seed</span></span>
+<span id="cb528-20"><a href="#cb528-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
+<span id="cb528-21"><a href="#cb528-21" aria-hidden="true" tabindex="-1"></a>  wc <span class="ot">&lt;-</span> <span class="fu">suppressWarnings</span>(<span class="fu">suppressMessages</span>(</span>
+<span id="cb528-22"><a href="#cb528-22" aria-hidden="true" tabindex="-1"></a>    EGAnet<span class="sc">::</span><span class="fu">hierEGA</span>(d, <span class="at">model =</span> <span class="st">&quot;glasso&quot;</span>, <span class="at">loading.method =</span> <span class="st">&quot;original&quot;</span>, <span class="at">plot.EGA =</span> <span class="cn">FALSE</span>, <span class="at">verbose =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb528-23"><a href="#cb528-23" aria-hidden="true" tabindex="-1"></a>  ))<span class="sc">$</span>lower_order<span class="sc">$</span>wc</span>
+<span id="cb528-24"><a href="#cb528-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">imap_dfr</span>(target_pairs, \(it, p) {</span>
+<span id="cb528-25"><a href="#cb528-25" aria-hidden="true" tabindex="-1"></a>    avail <span class="ot">&lt;-</span> <span class="fu">all</span>(it <span class="sc">%in%</span> <span class="fu">names</span>(d))</span>
+<span id="cb528-26"><a href="#cb528-26" aria-hidden="true" tabindex="-1"></a>    <span class="fu">data.frame</span>(<span class="at">Sample =</span> s, <span class="at">N =</span> <span class="fu">nrow</span>(d), <span class="at">Pair =</span> p, <span class="at">Available =</span> avail,</span>
+<span id="cb528-27"><a href="#cb528-27" aria-hidden="true" tabindex="-1"></a>               <span class="at">HCA =</span> <span class="cf">if</span> (avail) <span class="fu">unname</span>(best[it[<span class="dv">1</span>]] <span class="sc">==</span> it[<span class="dv">2</span>] <span class="sc">&amp;&amp;</span> best[it[<span class="dv">2</span>]] <span class="sc">==</span> it[<span class="dv">1</span>]) <span class="cf">else</span> <span class="cn">NA</span>,</span>
+<span id="cb528-28"><a href="#cb528-28" aria-hidden="true" tabindex="-1"></a>               <span class="at">EGA =</span> <span class="cf">if</span> (avail) <span class="fu">isTRUE</span>(wc[it[<span class="dv">1</span>]] <span class="sc">==</span> wc[it[<span class="dv">2</span>]]) <span class="cf">else</span> <span class="cn">NA</span>)</span>
+<span id="cb528-29"><a href="#cb528-29" aria-hidden="true" tabindex="-1"></a>  })</span>
+<span id="cb528-30"><a href="#cb528-30" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb528-31"><a href="#cb528-31" aria-hidden="true" tabindex="-1"></a><span class="fu">saveRDS</span>(pair_recovery, <span class="st">&quot;figures/tableS_pair_recovery.rds&quot;</span>)</span>
 <span id="cb528-32"><a href="#cb528-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb528-33"><a href="#cb528-33" aria-hidden="true" tabindex="-1"></a><span class="co"># Per pair</span></span>
-<span id="cb528-34"><a href="#cb528-34" aria-hidden="true" tabindex="-1"></a>pair_recovery <span class="sc">|&gt;</span></span>
-<span id="cb528-35"><a href="#cb528-35" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(Pair) <span class="sc">|&gt;</span></span>
-<span id="cb528-36"><a href="#cb528-36" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">HCA =</span> <span class="fu">frac</span>(HCA), <span class="at">EGA =</span> <span class="fu">frac</span>(EGA), <span class="at">.groups =</span> <span class="st">&quot;drop&quot;</span>) <span class="sc">|&gt;</span></span>
-<span id="cb528-37"><a href="#cb528-37" aria-hidden="true" tabindex="-1"></a>  <span class="fu">bind_rows</span>(<span class="fu">tibble</span>(<span class="at">Pair =</span> <span class="st">&quot;All pair × sample combinations&quot;</span>, <span class="at">HCA =</span> <span class="fu">frac</span>(pair_recovery<span class="sc">$</span>HCA), <span class="at">EGA =</span> <span class="fu">frac</span>(pair_recovery<span class="sc">$</span>EGA))) <span class="sc">|&gt;</span></span>
-<span id="cb528-38"><a href="#cb528-38" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gt</span>() <span class="sc">|&gt;</span></span>
-<span id="cb528-39"><a href="#cb528-39" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cols_label</span>(<span class="at">HCA =</span> <span class="st">&quot;HCA (merged first)&quot;</span>, <span class="at">EGA =</span> <span class="st">&quot;EGA (same community)&quot;</span>) <span class="sc">|&gt;</span></span>
-<span id="cb528-40"><a href="#cb528-40" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_header</span>(<span class="at">title =</span> <span class="st">&quot;Recovery of Each Item Pair Across Individual Samples&quot;</span>) <span class="sc">|&gt;</span></span>
-<span id="cb528-41"><a href="#cb528-41" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_footnote</span>(<span class="st">&quot;Counts are samples in which the pair was recovered / samples in which both items were administered.&quot;</span>) <span class="sc">|&gt;</span></span>
-<span id="cb528-42"><a href="#cb528-42" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gt_apastyle</span>(<span class="at">font.size =</span> <span class="dv">11</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb528-33"><a href="#cb528-33" aria-hidden="true" tabindex="-1"></a>frac <span class="ot">&lt;-</span> \(v) <span class="fu">paste0</span>(<span class="fu">sum</span>(v, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="st">&quot;/&quot;</span>, <span class="fu">sum</span>(<span class="sc">!</span><span class="fu">is.na</span>(v)))</span>
+<span id="cb528-34"><a href="#cb528-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb528-35"><a href="#cb528-35" aria-hidden="true" tabindex="-1"></a><span class="co"># Per pair</span></span>
+<span id="cb528-36"><a href="#cb528-36" aria-hidden="true" tabindex="-1"></a>pair_recovery <span class="sc">|&gt;</span></span>
+<span id="cb528-37"><a href="#cb528-37" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(Pair) <span class="sc">|&gt;</span></span>
+<span id="cb528-38"><a href="#cb528-38" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">HCA =</span> <span class="fu">frac</span>(HCA), <span class="at">EGA =</span> <span class="fu">frac</span>(EGA), <span class="at">.groups =</span> <span class="st">&quot;drop&quot;</span>) <span class="sc">|&gt;</span></span>
+<span id="cb528-39"><a href="#cb528-39" aria-hidden="true" tabindex="-1"></a>  <span class="fu">bind_rows</span>(<span class="fu">tibble</span>(<span class="at">Pair =</span> <span class="st">&quot;All pair × sample combinations&quot;</span>, <span class="at">HCA =</span> <span class="fu">frac</span>(pair_recovery<span class="sc">$</span>HCA), <span class="at">EGA =</span> <span class="fu">frac</span>(pair_recovery<span class="sc">$</span>EGA))) <span class="sc">|&gt;</span></span>
+<span id="cb528-40"><a href="#cb528-40" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gt</span>() <span class="sc">|&gt;</span></span>
+<span id="cb528-41"><a href="#cb528-41" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cols_label</span>(<span class="at">HCA =</span> <span class="st">&quot;HCA (reciprocal pair)&quot;</span>, <span class="at">EGA =</span> <span class="st">&quot;EGA (same community)&quot;</span>) <span class="sc">|&gt;</span></span>
+<span id="cb528-42"><a href="#cb528-42" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_header</span>(<span class="at">title =</span> <span class="st">&quot;Recovery of Each Item Pair Across Individual Samples&quot;</span>) <span class="sc">|&gt;</span></span>
+<span id="cb528-43"><a href="#cb528-43" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_footnote</span>(<span class="st">&quot;Counts are samples in which the pair was recovered / samples in which both items were administered.&quot;</span>) <span class="sc">|&gt;</span></span>
+<span id="cb528-44"><a href="#cb528-44" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gt_apastyle</span>(<span class="at">font.size =</span> <span class="dv">11</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div id="qfdeewywtc" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
@@ -57461,19 +57463,19 @@ height: 0px !important;
 </tr>
 <tr class="gt_col_headings even">
 <th id="Pair" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Pair</th>
-<th id="HCA" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">HCA (merged first)</th>
+<th id="HCA" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">HCA (reciprocal pair)</th>
 <th id="EGA" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">EGA (same community)</th>
 </tr>
 </thead>
 <tbody class="gt_table_body">
 <tr class="odd">
 <td class="gt_row gt_left" headers="Pair">Bruise–Blood sugar</td>
-<td class="gt_row gt_right" headers="HCA">16/25</td>
+<td class="gt_row gt_right" headers="HCA">8/25</td>
 <td class="gt_row gt_right" headers="EGA">21/25</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="Pair">Cough–Sneeze</td>
-<td class="gt_row gt_right" headers="HCA">24/26</td>
+<td class="gt_row gt_right" headers="HCA">22/26</td>
 <td class="gt_row gt_right" headers="EGA">25/26</td>
 </tr>
 <tr class="odd">
@@ -57483,27 +57485,27 @@ height: 0px !important;
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="Pair">Hungry–Thirsty</td>
-<td class="gt_row gt_right" headers="HCA">23/27</td>
+<td class="gt_row gt_right" headers="HCA">21/27</td>
 <td class="gt_row gt_right" headers="EGA">23/27</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="Pair">Muscles–Pain</td>
-<td class="gt_row gt_right" headers="HCA">17/27</td>
+<td class="gt_row gt_right" headers="HCA">15/27</td>
 <td class="gt_row gt_right" headers="EGA">21/27</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="Pair">Urinate–Defecate</td>
-<td class="gt_row gt_right" headers="HCA">23/27</td>
+<td class="gt_row gt_right" headers="HCA">22/27</td>
 <td class="gt_row gt_right" headers="EGA">26/27</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="Pair">Wind–Burp</td>
-<td class="gt_row gt_right" headers="HCA">21/27</td>
+<td class="gt_row gt_right" headers="HCA">19/27</td>
 <td class="gt_row gt_right" headers="EGA">23/27</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="Pair">All pair × sample combinations</td>
-<td class="gt_row gt_right" headers="HCA">144/186</td>
+<td class="gt_row gt_right" headers="HCA">127/186</td>
 <td class="gt_row gt_right" headers="EGA">165/186</td>
 </tr>
 </tbody><tfoot>
@@ -57953,35 +57955,35 @@ height: 0px !important;
 <td class="gt_row gt_center" headers="Sample">1b</td>
 <td class="gt_row gt_right" headers="N">375</td>
 <td class="gt_row gt_right" headers="Pairs">7</td>
-<td class="gt_row gt_right" headers="HCA">6</td>
+<td class="gt_row gt_right" headers="HCA">5</td>
 <td class="gt_row gt_right" headers="EGA">7</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_center" headers="Sample">2</td>
 <td class="gt_row gt_right" headers="N">814</td>
 <td class="gt_row gt_right" headers="Pairs">7</td>
-<td class="gt_row gt_right" headers="HCA">7</td>
+<td class="gt_row gt_right" headers="HCA">6</td>
 <td class="gt_row gt_right" headers="EGA">7</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_center" headers="Sample">3</td>
 <td class="gt_row gt_right" headers="N">515</td>
 <td class="gt_row gt_right" headers="Pairs">7</td>
-<td class="gt_row gt_right" headers="HCA">7</td>
+<td class="gt_row gt_right" headers="HCA">6</td>
 <td class="gt_row gt_right" headers="EGA">7</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_center" headers="Sample">4</td>
 <td class="gt_row gt_right" headers="N">802</td>
 <td class="gt_row gt_right" headers="Pairs">7</td>
-<td class="gt_row gt_right" headers="HCA">7</td>
+<td class="gt_row gt_right" headers="HCA">6</td>
 <td class="gt_row gt_right" headers="EGA">7</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_center" headers="Sample">5</td>
 <td class="gt_row gt_right" headers="N">143</td>
 <td class="gt_row gt_right" headers="Pairs">7</td>
-<td class="gt_row gt_right" headers="HCA">1</td>
+<td class="gt_row gt_right" headers="HCA">0</td>
 <td class="gt_row gt_right" headers="EGA">2</td>
 </tr>
 <tr class="odd">
@@ -57995,7 +57997,7 @@ height: 0px !important;
 <td class="gt_row gt_center" headers="Sample">7a</td>
 <td class="gt_row gt_right" headers="N">522</td>
 <td class="gt_row gt_right" headers="Pairs">7</td>
-<td class="gt_row gt_right" headers="HCA">5</td>
+<td class="gt_row gt_right" headers="HCA">4</td>
 <td class="gt_row gt_right" headers="EGA">6</td>
 </tr>
 <tr class="odd">
@@ -58016,21 +58018,21 @@ height: 0px !important;
 <td class="gt_row gt_center" headers="Sample">8a</td>
 <td class="gt_row gt_right" headers="N">666</td>
 <td class="gt_row gt_right" headers="Pairs">7</td>
-<td class="gt_row gt_right" headers="HCA">7</td>
+<td class="gt_row gt_right" headers="HCA">5</td>
 <td class="gt_row gt_right" headers="EGA">7</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_center" headers="Sample">8b</td>
 <td class="gt_row gt_right" headers="N">500</td>
 <td class="gt_row gt_right" headers="Pairs">7</td>
-<td class="gt_row gt_right" headers="HCA">7</td>
+<td class="gt_row gt_right" headers="HCA">6</td>
 <td class="gt_row gt_right" headers="EGA">7</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_center" headers="Sample">9</td>
 <td class="gt_row gt_right" headers="N">21843</td>
 <td class="gt_row gt_right" headers="Pairs">7</td>
-<td class="gt_row gt_right" headers="HCA">7</td>
+<td class="gt_row gt_right" headers="HCA">6</td>
 <td class="gt_row gt_right" headers="EGA">7</td>
 </tr>
 <tr class="even">
@@ -58051,14 +58053,14 @@ height: 0px !important;
 <td class="gt_row gt_center" headers="Sample">12</td>
 <td class="gt_row gt_right" headers="N">836</td>
 <td class="gt_row gt_right" headers="Pairs">7</td>
-<td class="gt_row gt_right" headers="HCA">5</td>
+<td class="gt_row gt_right" headers="HCA">4</td>
 <td class="gt_row gt_right" headers="EGA">5</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_center" headers="Sample">13</td>
 <td class="gt_row gt_right" headers="N">146</td>
 <td class="gt_row gt_right" headers="Pairs">7</td>
-<td class="gt_row gt_right" headers="HCA">2</td>
+<td class="gt_row gt_right" headers="HCA">1</td>
 <td class="gt_row gt_right" headers="EGA">3</td>
 </tr>
 <tr class="even">
@@ -58072,14 +58074,14 @@ height: 0px !important;
 <td class="gt_row gt_center" headers="Sample">15</td>
 <td class="gt_row gt_right" headers="N">107</td>
 <td class="gt_row gt_right" headers="Pairs">7</td>
-<td class="gt_row gt_right" headers="HCA">7</td>
+<td class="gt_row gt_right" headers="HCA">6</td>
 <td class="gt_row gt_right" headers="EGA">7</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_center" headers="Sample">16</td>
 <td class="gt_row gt_right" headers="N">131</td>
 <td class="gt_row gt_right" headers="Pairs">7</td>
-<td class="gt_row gt_right" headers="HCA">3</td>
+<td class="gt_row gt_right" headers="HCA">2</td>
 <td class="gt_row gt_right" headers="EGA">5</td>
 </tr>
 <tr class="odd">
@@ -58100,14 +58102,14 @@ height: 0px !important;
 <td class="gt_row gt_center" headers="Sample">19</td>
 <td class="gt_row gt_right" headers="N">399</td>
 <td class="gt_row gt_right" headers="Pairs">7</td>
-<td class="gt_row gt_right" headers="HCA">7</td>
+<td class="gt_row gt_right" headers="HCA">6</td>
 <td class="gt_row gt_right" headers="EGA">7</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_center" headers="Sample">20</td>
 <td class="gt_row gt_right" headers="N">618</td>
 <td class="gt_row gt_right" headers="Pairs">7</td>
-<td class="gt_row gt_right" headers="HCA">7</td>
+<td class="gt_row gt_right" headers="HCA">5</td>
 <td class="gt_row gt_right" headers="EGA">7</td>
 </tr>
 <tr class="odd">
@@ -58139,45 +58141,46 @@ height: 0px !important;
 </div>
 </div>
 <div id="tabset-61-7" class="tab-pane" role="tabpanel" aria-labelledby="tabset-61-7-tab">
-<p>Leave-one-dataset-out sensitivity analysis for the exploratory methods (Reviewer 3): the pooled HCA and EGA are re-estimated after removing one dataset at a time (same complete-case samples as the CFA leave-one-out), and we count how many of the seven item pairs each method recovers (same criteria as in the previous tab).</p>
+<p>Leave-one-dataset-out sensitivity analysis for the exploratory methods: the pooled HCA and EGA are re-estimated after removing one dataset at a time (same complete-case samples as the CFA leave-one-out), and we count how many of the seven item pairs each method recovers (same criteria as in the previous tab).</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb530"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb530-1"><a href="#cb530-1" aria-hidden="true" tabindex="-1"></a>recover_pairs <span class="ot">&lt;-</span> <span class="cf">function</span>(d) {</span>
 <span id="cb530-2"><a href="#cb530-2" aria-hidden="true" tabindex="-1"></a>  d <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(d)</span>
-<span id="cb530-3"><a href="#cb530-3" aria-hidden="true" tabindex="-1"></a>  h <span class="ot">&lt;-</span> <span class="fu">hclust</span>(<span class="fu">as.dist</span>(<span class="dv">1</span> <span class="sc">-</span> <span class="fu">cor</span>(d)), <span class="at">method =</span> <span class="st">&quot;complete&quot;</span>)</span>
-<span id="cb530-4"><a href="#cb530-4" aria-hidden="true" tabindex="-1"></a>  leaf_pairs <span class="ot">&lt;-</span> <span class="fu">lapply</span>(<span class="fu">which</span>(h<span class="sc">$</span>merge[, <span class="dv">1</span>] <span class="sc">&lt;</span> <span class="dv">0</span> <span class="sc">&amp;</span> h<span class="sc">$</span>merge[, <span class="dv">2</span>] <span class="sc">&lt;</span> <span class="dv">0</span>), \(j) <span class="fu">sort</span>(h<span class="sc">$</span>labels[<span class="sc">-</span>h<span class="sc">$</span>merge[j, ]]))</span>
-<span id="cb530-5"><a href="#cb530-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
-<span id="cb530-6"><a href="#cb530-6" aria-hidden="true" tabindex="-1"></a>  wc <span class="ot">&lt;-</span> <span class="fu">suppressWarnings</span>(<span class="fu">suppressMessages</span>(</span>
-<span id="cb530-7"><a href="#cb530-7" aria-hidden="true" tabindex="-1"></a>    EGAnet<span class="sc">::</span><span class="fu">hierEGA</span>(d, <span class="at">model =</span> <span class="st">&quot;glasso&quot;</span>, <span class="at">loading.method =</span> <span class="st">&quot;original&quot;</span>, <span class="at">plot.EGA =</span> <span class="cn">FALSE</span>, <span class="at">verbose =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb530-8"><a href="#cb530-8" aria-hidden="true" tabindex="-1"></a>  ))<span class="sc">$</span>lower_order<span class="sc">$</span>wc</span>
-<span id="cb530-9"><a href="#cb530-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(</span>
-<span id="cb530-10"><a href="#cb530-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">HCA =</span> <span class="fu">sum</span>(<span class="fu">sapply</span>(target_pairs, \(it) <span class="fu">any</span>(<span class="fu">sapply</span>(leaf_pairs, \(lp) <span class="fu">identical</span>(lp, <span class="fu">sort</span>(it)))))),</span>
-<span id="cb530-11"><a href="#cb530-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">EGA =</span> <span class="fu">sum</span>(<span class="fu">sapply</span>(target_pairs, \(it) <span class="fu">isTRUE</span>(wc[it[<span class="dv">1</span>]] <span class="sc">==</span> wc[it[<span class="dv">2</span>]]))),</span>
-<span id="cb530-12"><a href="#cb530-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">EGA_communities =</span> <span class="fu">length</span>(<span class="fu">unique</span>(<span class="fu">na.omit</span>(wc))))</span>
-<span id="cb530-13"><a href="#cb530-13" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb530-14"><a href="#cb530-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb530-15"><a href="#cb530-15" aria-hidden="true" tabindex="-1"></a>d_complete <span class="ot">&lt;-</span> data_allf[<span class="fu">complete.cases</span>(data_allf), ]</span>
-<span id="cb530-16"><a href="#cb530-16" aria-hidden="true" tabindex="-1"></a>id_complete <span class="ot">&lt;-</span> sample_id[<span class="fu">complete.cases</span>(data_allf)]</span>
-<span id="cb530-17"><a href="#cb530-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb530-18"><a href="#cb530-18" aria-hidden="true" tabindex="-1"></a>loo_exploratory <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(</span>
-<span id="cb530-19"><a href="#cb530-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">recover_pairs</span>(d_complete) <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">Left_out =</span> <span class="st">&quot;None (full pooled data)&quot;</span>, <span class="at">N =</span> <span class="fu">nrow</span>(d_complete)),</span>
-<span id="cb530-20"><a href="#cb530-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">map_dfr</span>(complete_ids, \(s) {</span>
-<span id="cb530-21"><a href="#cb530-21" aria-hidden="true" tabindex="-1"></a>    d <span class="ot">&lt;-</span> d_complete[id_complete <span class="sc">!=</span> s, ]</span>
-<span id="cb530-22"><a href="#cb530-22" aria-hidden="true" tabindex="-1"></a>    <span class="fu">recover_pairs</span>(d) <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">Left_out =</span> <span class="fu">loo_label</span>(s), <span class="at">N =</span> <span class="fu">nrow</span>(d))</span>
-<span id="cb530-23"><a href="#cb530-23" aria-hidden="true" tabindex="-1"></a>  })</span>
-<span id="cb530-24"><a href="#cb530-24" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
-<span id="cb530-25"><a href="#cb530-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(Left_out, N, HCA, EGA, EGA_communities)</span>
-<span id="cb530-26"><a href="#cb530-26" aria-hidden="true" tabindex="-1"></a><span class="fu">saveRDS</span>(loo_exploratory, <span class="st">&quot;figures/tableS_loo_exploratory.rds&quot;</span>)</span>
-<span id="cb530-27"><a href="#cb530-27" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb530-28"><a href="#cb530-28" aria-hidden="true" tabindex="-1"></a>loo_exploratory <span class="sc">|&gt;</span></span>
-<span id="cb530-29"><a href="#cb530-29" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gt</span>() <span class="sc">|&gt;</span></span>
-<span id="cb530-30"><a href="#cb530-30" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fmt_integer</span>(N) <span class="sc">|&gt;</span></span>
-<span id="cb530-31"><a href="#cb530-31" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cols_label</span>(<span class="at">Left_out =</span> <span class="st">&quot;Dataset left out&quot;</span>, <span class="at">HCA =</span> <span class="st">&quot;Pairs recovered (HCA)&quot;</span>, <span class="at">EGA =</span> <span class="st">&quot;Pairs recovered (EGA)&quot;</span>,</span>
-<span id="cb530-32"><a href="#cb530-32" aria-hidden="true" tabindex="-1"></a>             <span class="at">EGA_communities =</span> <span class="st">&quot;EGA communities&quot;</span>) <span class="sc">|&gt;</span></span>
-<span id="cb530-33"><a href="#cb530-33" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_header</span>(<span class="at">title =</span> <span class="st">&quot;Leave-One-Dataset-Out Pooled HCA and EGA&quot;</span>) <span class="sc">|&gt;</span></span>
-<span id="cb530-34"><a href="#cb530-34" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_footnote</span>(<span class="st">&quot;Out of seven item pairs. HCA: the two items merge with each other first; EGA: the two items share a (lower-order) community.&quot;</span>) <span class="sc">|&gt;</span></span>
-<span id="cb530-35"><a href="#cb530-35" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gt_apastyle</span>(<span class="at">font.size =</span> <span class="dv">11</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb530-3"><a href="#cb530-3" aria-hidden="true" tabindex="-1"></a>  r <span class="ot">&lt;-</span> <span class="fu">cor</span>(d)</span>
+<span id="cb530-4"><a href="#cb530-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">diag</span>(r) <span class="ot">&lt;-</span> <span class="sc">-</span><span class="cn">Inf</span></span>
+<span id="cb530-5"><a href="#cb530-5" aria-hidden="true" tabindex="-1"></a>  best <span class="ot">&lt;-</span> <span class="fu">setNames</span>(<span class="fu">colnames</span>(r)[<span class="fu">apply</span>(r, <span class="dv">1</span>, which.max)], <span class="fu">rownames</span>(r))  <span class="co"># HCA reciprocal pairs (as above)</span></span>
+<span id="cb530-6"><a href="#cb530-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
+<span id="cb530-7"><a href="#cb530-7" aria-hidden="true" tabindex="-1"></a>  wc <span class="ot">&lt;-</span> <span class="fu">suppressWarnings</span>(<span class="fu">suppressMessages</span>(</span>
+<span id="cb530-8"><a href="#cb530-8" aria-hidden="true" tabindex="-1"></a>    EGAnet<span class="sc">::</span><span class="fu">hierEGA</span>(d, <span class="at">model =</span> <span class="st">&quot;glasso&quot;</span>, <span class="at">loading.method =</span> <span class="st">&quot;original&quot;</span>, <span class="at">plot.EGA =</span> <span class="cn">FALSE</span>, <span class="at">verbose =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb530-9"><a href="#cb530-9" aria-hidden="true" tabindex="-1"></a>  ))<span class="sc">$</span>lower_order<span class="sc">$</span>wc</span>
+<span id="cb530-10"><a href="#cb530-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(</span>
+<span id="cb530-11"><a href="#cb530-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">HCA =</span> <span class="fu">sum</span>(<span class="fu">sapply</span>(target_pairs, \(it) best[it[<span class="dv">1</span>]] <span class="sc">==</span> it[<span class="dv">2</span>] <span class="sc">&amp;&amp;</span> best[it[<span class="dv">2</span>]] <span class="sc">==</span> it[<span class="dv">1</span>])),</span>
+<span id="cb530-12"><a href="#cb530-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">EGA =</span> <span class="fu">sum</span>(<span class="fu">sapply</span>(target_pairs, \(it) <span class="fu">isTRUE</span>(wc[it[<span class="dv">1</span>]] <span class="sc">==</span> wc[it[<span class="dv">2</span>]]))),</span>
+<span id="cb530-13"><a href="#cb530-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">EGA_communities =</span> <span class="fu">length</span>(<span class="fu">unique</span>(<span class="fu">na.omit</span>(wc))))</span>
+<span id="cb530-14"><a href="#cb530-14" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb530-15"><a href="#cb530-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb530-16"><a href="#cb530-16" aria-hidden="true" tabindex="-1"></a>d_complete <span class="ot">&lt;-</span> data_allf[<span class="fu">complete.cases</span>(data_allf), ]</span>
+<span id="cb530-17"><a href="#cb530-17" aria-hidden="true" tabindex="-1"></a>id_complete <span class="ot">&lt;-</span> sample_id[<span class="fu">complete.cases</span>(data_allf)]</span>
+<span id="cb530-18"><a href="#cb530-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb530-19"><a href="#cb530-19" aria-hidden="true" tabindex="-1"></a>loo_exploratory <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(</span>
+<span id="cb530-20"><a href="#cb530-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">recover_pairs</span>(d_complete) <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">Left_out =</span> <span class="st">&quot;None (full pooled data)&quot;</span>, <span class="at">N =</span> <span class="fu">nrow</span>(d_complete)),</span>
+<span id="cb530-21"><a href="#cb530-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">map_dfr</span>(complete_ids, \(s) {</span>
+<span id="cb530-22"><a href="#cb530-22" aria-hidden="true" tabindex="-1"></a>    d <span class="ot">&lt;-</span> d_complete[id_complete <span class="sc">!=</span> s, ]</span>
+<span id="cb530-23"><a href="#cb530-23" aria-hidden="true" tabindex="-1"></a>    <span class="fu">recover_pairs</span>(d) <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">Left_out =</span> <span class="fu">loo_label</span>(s), <span class="at">N =</span> <span class="fu">nrow</span>(d))</span>
+<span id="cb530-24"><a href="#cb530-24" aria-hidden="true" tabindex="-1"></a>  })</span>
+<span id="cb530-25"><a href="#cb530-25" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb530-26"><a href="#cb530-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(Left_out, N, HCA, EGA, EGA_communities)</span>
+<span id="cb530-27"><a href="#cb530-27" aria-hidden="true" tabindex="-1"></a><span class="fu">saveRDS</span>(loo_exploratory, <span class="st">&quot;figures/tableS_loo_exploratory.rds&quot;</span>)</span>
+<span id="cb530-28"><a href="#cb530-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb530-29"><a href="#cb530-29" aria-hidden="true" tabindex="-1"></a>loo_exploratory <span class="sc">|&gt;</span></span>
+<span id="cb530-30"><a href="#cb530-30" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gt</span>() <span class="sc">|&gt;</span></span>
+<span id="cb530-31"><a href="#cb530-31" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fmt_integer</span>(N) <span class="sc">|&gt;</span></span>
+<span id="cb530-32"><a href="#cb530-32" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cols_label</span>(<span class="at">Left_out =</span> <span class="st">&quot;Dataset left out&quot;</span>, <span class="at">HCA =</span> <span class="st">&quot;Pairs recovered (HCA)&quot;</span>, <span class="at">EGA =</span> <span class="st">&quot;Pairs recovered (EGA)&quot;</span>,</span>
+<span id="cb530-33"><a href="#cb530-33" aria-hidden="true" tabindex="-1"></a>             <span class="at">EGA_communities =</span> <span class="st">&quot;EGA communities&quot;</span>) <span class="sc">|&gt;</span></span>
+<span id="cb530-34"><a href="#cb530-34" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_header</span>(<span class="at">title =</span> <span class="st">&quot;Leave-One-Dataset-Out Pooled HCA and EGA&quot;</span>) <span class="sc">|&gt;</span></span>
+<span id="cb530-35"><a href="#cb530-35" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_footnote</span>(<span class="st">&quot;Out of seven item pairs. HCA: the two items form a reciprocal pair (each is the other&#39;s most strongly correlated item); EGA: the two items share a (lower-order) community.&quot;</span>) <span class="sc">|&gt;</span></span>
+<span id="cb530-36"><a href="#cb530-36" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gt_apastyle</span>(<span class="at">font.size =</span> <span class="dv">11</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div id="wcltyjptib" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
@@ -58594,42 +58597,42 @@ height: 0px !important;
 <tr class="odd">
 <td class="gt_row gt_left" headers="Left_out">None (full pooled data)</td>
 <td class="gt_row gt_right" headers="N">34,943</td>
-<td class="gt_row gt_right" headers="HCA">7</td>
+<td class="gt_row gt_right" headers="HCA">6</td>
 <td class="gt_row gt_right" headers="EGA">7</td>
 <td class="gt_row gt_right" headers="EGA_communities">7</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="Left_out">Sample 1a (Murphy et al., 2020)</td>
 <td class="gt_row gt_right" headers="N">34,492</td>
-<td class="gt_row gt_right" headers="HCA">7</td>
+<td class="gt_row gt_right" headers="HCA">6</td>
 <td class="gt_row gt_right" headers="EGA">7</td>
 <td class="gt_row gt_right" headers="EGA_communities">7</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="Left_out">Sample 1b (Murphy et al., 2020)</td>
 <td class="gt_row gt_right" headers="N">34,568</td>
-<td class="gt_row gt_right" headers="HCA">7</td>
+<td class="gt_row gt_right" headers="HCA">6</td>
 <td class="gt_row gt_right" headers="EGA">7</td>
 <td class="gt_row gt_right" headers="EGA_communities">7</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="Left_out">Sample 2 (Gaggero et al., 2021)</td>
 <td class="gt_row gt_right" headers="N">34,129</td>
-<td class="gt_row gt_right" headers="HCA">7</td>
+<td class="gt_row gt_right" headers="HCA">6</td>
 <td class="gt_row gt_right" headers="EGA">7</td>
 <td class="gt_row gt_right" headers="EGA_communities">7</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="Left_out">Sample 3 (Campos et al., 2022)</td>
 <td class="gt_row gt_right" headers="N">34,428</td>
-<td class="gt_row gt_right" headers="HCA">7</td>
+<td class="gt_row gt_right" headers="HCA">6</td>
 <td class="gt_row gt_right" headers="EGA">7</td>
 <td class="gt_row gt_right" headers="EGA_communities">7</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="Left_out">Sample 4 (Todd et al., 2022)</td>
 <td class="gt_row gt_right" headers="N">34,141</td>
-<td class="gt_row gt_right" headers="HCA">7</td>
+<td class="gt_row gt_right" headers="HCA">6</td>
 <td class="gt_row gt_right" headers="EGA">7</td>
 <td class="gt_row gt_right" headers="EGA_communities">7</td>
 </tr>
@@ -58650,7 +58653,7 @@ height: 0px !important;
 <tr class="odd">
 <td class="gt_row gt_left" headers="Left_out">Sample 7a (Brand et al., 2023)</td>
 <td class="gt_row gt_right" headers="N">34,421</td>
-<td class="gt_row gt_right" headers="HCA">7</td>
+<td class="gt_row gt_right" headers="HCA">6</td>
 <td class="gt_row gt_right" headers="EGA">7</td>
 <td class="gt_row gt_right" headers="EGA_communities">7</td>
 </tr>
@@ -58664,7 +58667,7 @@ height: 0px !important;
 <tr class="odd">
 <td class="gt_row gt_left" headers="Left_out">Sample 7c (Brand et al., 2023)</td>
 <td class="gt_row gt_right" headers="N">34,301</td>
-<td class="gt_row gt_right" headers="HCA">7</td>
+<td class="gt_row gt_right" headers="HCA">6</td>
 <td class="gt_row gt_right" headers="EGA">7</td>
 <td class="gt_row gt_right" headers="EGA_communities">7</td>
 </tr>
@@ -58678,7 +58681,7 @@ height: 0px !important;
 <tr class="odd">
 <td class="gt_row gt_left" headers="Left_out">Sample 8b (Lin et al., 2023)</td>
 <td class="gt_row gt_right" headers="N">34,443</td>
-<td class="gt_row gt_right" headers="HCA">7</td>
+<td class="gt_row gt_right" headers="HCA">6</td>
 <td class="gt_row gt_right" headers="EGA">7</td>
 <td class="gt_row gt_right" headers="EGA_communities">7</td>
 </tr>
@@ -58692,42 +58695,42 @@ height: 0px !important;
 <tr class="odd">
 <td class="gt_row gt_left" headers="Left_out">Sample 12 (Makowski et al., 2023b)</td>
 <td class="gt_row gt_right" headers="N">34,107</td>
-<td class="gt_row gt_right" headers="HCA">7</td>
+<td class="gt_row gt_right" headers="HCA">6</td>
 <td class="gt_row gt_right" headers="EGA">7</td>
 <td class="gt_row gt_right" headers="EGA_communities">7</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="Left_out">Sample 13 (Makowski et al., 2023c)</td>
 <td class="gt_row gt_right" headers="N">34,797</td>
-<td class="gt_row gt_right" headers="HCA">7</td>
+<td class="gt_row gt_right" headers="HCA">6</td>
 <td class="gt_row gt_right" headers="EGA">7</td>
 <td class="gt_row gt_right" headers="EGA_communities">7</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="Left_out">Sample 14 (Makowski et al., 2024)</td>
 <td class="gt_row gt_right" headers="N">34,206</td>
-<td class="gt_row gt_right" headers="HCA">7</td>
+<td class="gt_row gt_right" headers="HCA">6</td>
 <td class="gt_row gt_right" headers="EGA">7</td>
 <td class="gt_row gt_right" headers="EGA_communities">7</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="Left_out">Sample 15 (Poerio et al., 2024)</td>
 <td class="gt_row gt_right" headers="N">34,836</td>
-<td class="gt_row gt_right" headers="HCA">7</td>
+<td class="gt_row gt_right" headers="HCA">6</td>
 <td class="gt_row gt_right" headers="EGA">7</td>
 <td class="gt_row gt_right" headers="EGA_communities">7</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="Left_out">Sample 16 (Poerio et al., unpublished)</td>
 <td class="gt_row gt_right" headers="N">34,812</td>
-<td class="gt_row gt_right" headers="HCA">7</td>
+<td class="gt_row gt_right" headers="HCA">6</td>
 <td class="gt_row gt_right" headers="EGA">7</td>
 <td class="gt_row gt_right" headers="EGA_communities">7</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="Left_out">Sample 17 (Arjona et al., unpublished)</td>
 <td class="gt_row gt_right" headers="N">34,668</td>
-<td class="gt_row gt_right" headers="HCA">7</td>
+<td class="gt_row gt_right" headers="HCA">6</td>
 <td class="gt_row gt_right" headers="EGA">7</td>
 <td class="gt_row gt_right" headers="EGA_communities">7</td>
 </tr>
@@ -58748,34 +58751,34 @@ height: 0px !important;
 <tr class="odd">
 <td class="gt_row gt_left" headers="Left_out">Sample 19 (Reid-Russell et al., 2025)</td>
 <td class="gt_row gt_right" headers="N">34,544</td>
-<td class="gt_row gt_right" headers="HCA">7</td>
+<td class="gt_row gt_right" headers="HCA">6</td>
 <td class="gt_row gt_right" headers="EGA">7</td>
 <td class="gt_row gt_right" headers="EGA_communities">7</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="Left_out">Sample 20 (Reid-Russell et al., 2026)</td>
 <td class="gt_row gt_right" headers="N">34,325</td>
-<td class="gt_row gt_right" headers="HCA">7</td>
+<td class="gt_row gt_right" headers="HCA">6</td>
 <td class="gt_row gt_right" headers="EGA">7</td>
 <td class="gt_row gt_right" headers="EGA_communities">7</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="Left_out">Sample 21 (Kvamme et al., 2026)</td>
 <td class="gt_row gt_right" headers="N">34,111</td>
-<td class="gt_row gt_right" headers="HCA">7</td>
+<td class="gt_row gt_right" headers="HCA">6</td>
 <td class="gt_row gt_right" headers="EGA">7</td>
 <td class="gt_row gt_right" headers="EGA_communities">7</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="Left_out">Sample 22 (Folz et al., 2024)</td>
 <td class="gt_row gt_right" headers="N">34,739</td>
-<td class="gt_row gt_right" headers="HCA">7</td>
+<td class="gt_row gt_right" headers="HCA">6</td>
 <td class="gt_row gt_right" headers="EGA">7</td>
 <td class="gt_row gt_right" headers="EGA_communities">7</td>
 </tr>
 </tbody><tfoot>
 <tr class="gt_footnotes odd">
-<td colspan="5" class="gt_footnote">Out of seven item pairs. HCA: the two items merge with each other first; EGA: the two items share a (lower-order) community.</td>
+<td colspan="5" class="gt_footnote">Out of seven item pairs. HCA: the two items form a reciprocal pair (each is the other&#39;s most strongly correlated item); EGA: the two items share a (lower-order) community.</td>
 </tr>
 </tfoot>
 
@@ -58786,7 +58789,7 @@ height: 0px !important;
 </div>
 </div>
 <div id="tabset-61-8" class="tab-pane" role="tabpanel" aria-labelledby="tabset-61-8-tab">
-<p>Leave-one-dataset-out sensitivity analysis for the EFA (Reviewer 3): the pooled 3-factor EFA on the 20 items (before item removal; oblimin rotation, as in the main analysis) is re-estimated after removing one dataset at a time (all 27 samples, pairwise correlations as in the main EFA). For each item we record the primary and secondary absolute loadings and whether the item is flagged by the same criteria as in the main analysis: weak primary loading (&lt; .40) or split loading (primary − secondary &lt; .20).</p>
+<p>Leave-one-dataset-out sensitivity analysis for the EFA: the pooled 3-factor EFA on the 20 items (before item removal; oblimin rotation, as in the main analysis) is re-estimated after removing one dataset at a time (all 27 samples, pairwise correlations as in the main EFA). For each item we record the primary and secondary absolute loadings and whether the item is flagged by the same criteria as in the main analysis: weak primary loading (&lt; .40) or split loading (primary − secondary &lt; .20).</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
