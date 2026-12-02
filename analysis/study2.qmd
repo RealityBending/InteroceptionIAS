@@ -1031,6 +1031,7 @@ p <- data |>
   # Opaque = FDR-corrected p < .05; transparent = not significant after correction
   mutate(sig = factor(ifelse(p_fdr < .05, "FDR p < .05", "N.S."), levels = c("N.S.", "FDR p < .05")),
          dir = sign(r),
+         var_Correlate = str_replace(var_Correlate, "Boderline", "Borderline"),
          var_Interoception = str_replace(var_Interoception, "CoughSneeze", "Cough/Sneeze"),
          var_Interoception = str_replace(var_Interoception, "HungryThirsty", "Hungry/Thirsty"),
          var_Interoception = str_replace(var_Interoception, "BruiseBlood", "Bruise/Blood sugar"),
@@ -1039,11 +1040,15 @@ p <- data |>
          var_Interoception = str_replace(var_Interoception, "UrinateDefecate", "Urinate/Defecate"),
          var_Interoception = str_replace(var_Interoception, "WindBurp", "Wind/Burp"),
          var_Interoception = fct_relevel(var_Interoception, "Original", "Hungry/Thirsty", "Bruise/Blood sugar", "Muscles/Pain", "Cough/Sneeze", "Wind/Burp", "Breathing/Heart", "Urinate/Defecate"),
+         # Labels follow the manuscript's Study 2 Materials headings
          Category = fct_recode(
            Category,
-      " " = "Demographics"),
+      " " = "Demographics",
+      "Mood, Anxiety and\nSomatic Symptoms" = "Mood",
+      "Psychopathological and\nNeurodevelopmental Traits" = "Psychopathology and Neurodevelopmental Traits",
+      "Beliefs and\nMisbeliefs" = "Beliefs"),
          Category = fct_relevel(
-           Category, " ", "Interoception", "Mood", "Psychopathology and Neurodevelopmental Traits", "Personality", "Beliefs"),
+           Category, " ", "Interoception", "Mood, Anxiety and\nSomatic Symptoms", "Psychopathological and\nNeurodevelopmental Traits", "Personality", "Beliefs and\nMisbeliefs"),
          Component = fct_relevel(Component, "Demographic", "Interoception", "MAIA", "Anxiety", "Depression", "Affect", "Schizotypic", "Autistic", "Maladaptive", "Personality", "World Beliefs", "Conspiracy Beliefs", "Lying Profile")) |> 
   group_by(Component) |> 
   mutate(var_Correlate = fct_reorder(var_Correlate, r, .fun=mean)) |>
@@ -1079,6 +1084,15 @@ p <- data |>
         strip.background.x = element_rect(fill = "#F8BBD0", color = "white"))
 p
 ggsave("figures/Figure3.png", p, width=25*0.55, height=42*0.4, dpi=300, bg="white")
+
+# Supplementary tables: pair coefficients, plus Figure 3's row order (top to bottom) so that the
+# manuscript tables list the measures in the same order as the figure
+saveRDS(rev(levels(p$data$var_Correlate)), "figures/figure3_order.rds")
+data |>
+  filter(var_Interoception != "Original") |>
+  mutate(var_Correlate = str_replace(var_Correlate, "Boderline", "Borderline")) |>
+  select(Category, var_Correlate, var_Interoception, r, CI_low, CI_high, p_fdr, N, k) |>
+  saveRDS("figures/tableS_pairs.rds")
 ```
 
 ## Correlation Matrix Between Dimensions
