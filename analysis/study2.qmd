@@ -208,6 +208,19 @@ df7c$ASI_Sum <- df7c$ASI_sum   # ASI-3 anxiety sensitivity (only the Potsdam sub
                                # report r = -.15 with the Potsdam IAS translation; Study 2 uses the Vienna translation
 # df8a$EDI_IA: EDI-2 Interoceptive Awareness, already reverse-scored (higher = better perceived interoceptive awareness)
 
+# CATI subscales (Sample 18, Adams et al., 2026; 7 items each, 1-5, mean item score), scoring key from English et al. (2021).
+# Checked in this sample: every item correlates more with its own subscale than with any other (42/42), within- vs
+# between-subscale mean r = .51 vs .32, alpha = .82-.92, no reverse-keyed items, items sum to the file's CATITotal.
+# Exploratory and supplementary only: analysed in the "CATI Subscales" section, not in Figure 3 or the main counts.
+cati_key <- list(
+  CATI_SocialInteractions = c(8, 10, 15, 17, 28, 30, 35),
+  CATI_Communication = c(13, 19, 23, 26, 33, 37, 42),
+  CATI_SocialCamouflage = c(3, 6, 9, 16, 22, 29, 39),
+  CATI_SelfRegulatory = c(1, 7, 12, 20, 25, 32, 41),
+  CATI_CognitiveInflexibility = c(2, 5, 14, 21, 27, 34, 38),
+  CATI_SensorySensitivity = c(4, 11, 18, 24, 31, 36, 40))
+for (s in names(cati_key)) df18[[s]] <- rowMeans(df18[paste0("CAIT", cati_key[[s]])])
+
 vars_intero <- names(select(scores$sample1a, -Sample))
 
 # names(df1a)
@@ -676,212 +689,9 @@ data <- rbind(
 ```
 
 
-## Average Correlations
-
--   BPQ - sf - Body perception questionnaire short form 
--   BPQ - vsf - Body perception questionnaire very short form
--   BVAQ - Bermond–Vorst Alexithymia Questionnaire
--   MAIA-2 - Multidimensional Assessment of Interoceptive Awareness , Version-2
--   ICQ - Interocpetive Confusion Questionnaire
--   TAS - Toronto Alexithymia Scale
--   BAQ - Body awareness questionnaire
--   PBCS - The Private Body Consciousness Scale
--   BRS - The Body Responsiveness Scale
--   PHQ-2 - Patient Health Questionnaire 2 items on major depressive episodes
--   PHQ-4 - atient Health Questionnaire 4 items assessing anxiety and depression
--   PHQ-9 - Patient Health Questionnaire 9-Item Version assesses depressive symptoms
--   PHQ-15 - Patient Health Questionnaire 15-Item Version assesses Somatic symptom distress
-<!-- -   SSS-8 - Somatic Symptom Scale -->
-<!-- -   IATS - Interoceptive Attention Scale -->
--   GAD-2 - Generalized Anxiety Disorder Scale 2 items on anxiety disorder
--   STAIT - State-Trait-Anxiety Inventory Trait subscale
--   FFMQ - Observation and Description subscales of the Five Facet Mindfulness Questionnaire
--   NEOFFI - Neuroticism Neo Five-Factor Inventory Neuroticism subscale
--   ASI-3 - Anxiety Sensitivity Index 3
--   BDI - The Beck Depression Inventory
--   EDI-2 IA - Eating Disorder Inventory 2, interoceptive awareness subscale
--   BFI - Big Five inventory-10
--   ASQ - Autism-Spectrum Quotient
-<!-- -   MSI-BPD - Mclean Screening Instrument for Borderline Personality Disorder -->
--   GCB - Generic Conspiracist Beliefs scale
--   IPIP6 - Mini International Personality Item Pool
--   PI - Primal Inventory 18 items and 99 items
--   PID5-sf - Personality Inventory for DSM-5 Short Form
--   SPQ-BRU - Schizotypal Personality Questionnaire, brief revised updated
--   LIE - Lying Profile Questionnaire
-
-
-```{r}
-# names(df1a)
-# names(df1b)
-# names(df2)  #TAS, MAIA, ICQ, BPQ, BVAQ
-# names(df3)  # TAS, BPQ
-# names(df4)  # BPQ, PBCS (private bodily consciousness?), MAIA, BAQ, BRS
-# names(df5)  
-# names(df6)  # PHQ2, GAD2, SSS8, IATS
-# names(df7a)  # STAIT, MAIA, CES (not reported in the paper), FFMQ, NEOFFI
-# names(df7b)  # BPQ, PHQ15, PHQ9, MAIA, STAIT, 
-# names(df7c)  # CI01 (not reported in the paper), TAS, BPQ, MAIA, ASI, ICQ 
-# names(df8a)  # EDI, BPQ
-# names(df8b)  # PHQ9, PHQ15, TAS
-# names(df9)  # ECR (Experience in Close Relationship Scale), TEAQ (touch experiences and attitudes questionnaire), STQ, TACSEN, UCLA, BFI, DBIA, BO, EQ
-# names(df10)  # ASQ, BPD, GCBS, IPIP6, LIE, MAIA, PHQ4, PI, PID, SPQ
-# names(df11)  # PHQ4, STAIT5, BDI, MAIA
-# names(df12) # MAIA, PI, 
-# names(df14) # MAIA, TAS, MFQ(DEP), STAI(ANX)
-# names(df15) #
-# names(df16) # 
-
-average_corr <- data |>
-  summarise(min_r = min(r, na.rm = TRUE), 
-            mean_r = mean(r, na.rm = TRUE),
-            max_r = max(r, na.rm = TRUE), 
-            Max = var_Interoception[which.max(abs(r))],
-            .by=c("Component", "var_Correlate")) 
-#   
-# average_corr <- data |>
-#   summarise(
-#     min_r = min(r, na.rm = TRUE), 
-#     mean_r = mean(r, na.rm = TRUE),
-#     max_r = max(r, na.rm = TRUE), 
-#     Max = var_Interoception[which.max(abs(r))],
-#     n_sig_001 = sum(p < .001, na.rm = TRUE),
-#     n_sig_01  = sum(p < .01 & p >= .001, na.rm = TRUE),
-#     n_ns      = sum(p >= .01 | is.na(p)),
-#     total     = dplyr::n(),
-#     .by=c("Component", "var_Correlate")
-#   ) |>
-#   mutate(
-#     perc_sig = (n_sig_001 + n_sig_01) / total
-#   )
-
-sort(table(average_corr$Max), decreasing = TRUE)
-
-average_corr |> 
-  gt::gt() |> 
-  gt::data_color(
-    columns = c(mean_r, min_r, max_r),
-    palette = c("#2196F3", "white", "#FF5722"),
-    domain = c(-0.7, 0, 0.7)
-  ) |>
-  gt::data_color(
-    columns = c(Component, Max)
-  ) |> 
-  gt::fmt_auto()
-```
-
-## Sample sizes
-
-```{r}
-nk <- data |>
-  summarise(N = max(N), k = max(k), .by = c(Category, var_Correlate)) |>
-  arrange(Category, desc(N))
-
-# Range for the text and the table note
-nk_range <- paste0(format(min(nk$N), big.mark = ","), "–", format(max(nk$N), big.mark = ","),
-                   "; k = ", min(nk$k), "–", max(nk$k))
-
-nk_table <- nk |>
-  mutate(var_Correlate = str_replace(var_Correlate, "Boderline", "Borderline"),
-         Category = fct_relevel(Category, "Demographics", "Interoception", "Mood", "Personality",
-                                "Psychopathology and Neurodevelopmental Traits", "Beliefs")) |>
-  # "Subscale - Questionnaire" -> two columns (labels without a questionnaire, e.g. "Gender (Female - Male)", stay whole)
-  mutate(Questionnaire = replace_na(str_match(var_Correlate, " - ([^()]+)$")[, 2], ""),
-         Subscale = str_remove(var_Correlate, " - [^()]+$"),
-         .keep = "unused") |>
-  arrange(Category, desc(N)) |>
-  select(Category, Questionnaire, Subscale, N, k)
-
-# Saved as data (rebuilt as a flextable in the manuscript's supplementary materials, Table S1)
-saveRDS(nk_table, "figures/table3.rds")
-
-nk_table |>
-  gt(groupname_col = "Category") |>
-  cols_move_to_start(c(Questionnaire, Subscale)) |>
-  cols_label(Questionnaire = "Questionnaire", Subscale = "Dimension", N = "N", k = "k") |>
-  fmt_integer(N) |>
-  cols_align("left", c(Questionnaire, Subscale)) |>
-  cols_align("center", c(N, k)) |>
-  tab_style(style = cell_fill(color = "#FFF8E1"), locations = cells_body(rows = k == 1)) |>
-  tab_style(style = cell_text(weight = "bold"), locations = cells_row_groups()) |>
-  tab_header(title = "Sample size per association") |>
-  tab_footnote(paste0("Note. N = largest number of participants across the IAS outcomes; k = number of samples. ",
-                      "Across all associations, N = ", nk_range, ". ",
-                      "Shaded rows are based on a single sample (k = 1).")) |>
-  gt_apastyle(font.size = 11)
-```
-
-## Multiple Comparisons and Effect Sizes
-
-All pooled coefficients (every correlate × the original IAS total and the seven item pairs) are corrected for multiple comparisons with the Benjamini–Hochberg false discovery rate (FDR). Coefficients are interpreted by magnitude: |β| < .10 negligible, .10–.29 small, .30–.49 moderate, ≥ .50 large.
-
-```{r}
-#| warning: false
-
-data <- data |>
-  mutate(p_fdr = p.adjust(p, method = "BH"),
-         Magnitude = cut(abs(r), c(-Inf, .10, .30, .50, Inf), right = FALSE,
-                         labels = c("Negligible", "Small", "Moderate", "Large")))
-
-# Overall counts (for the text)
-fdr_summary <- data |>
-  summarise(n_coef = n(),
-            n_sig_raw = sum(p < .05, na.rm = TRUE),
-            n_sig_fdr = sum(p_fdr < .05, na.rm = TRUE),
-            n_sig_fdr_min_small = sum(p_fdr < .05 & abs(r) >= .10, na.rm = TRUE),
-            n_min_moderate = sum(abs(r) >= .30, na.rm = TRUE))
-fdr_summary
-
-# One row per correlate: original IAS total, plus the range across the seven pairs
-effects <- data |>
-  group_by(Category, var_Correlate) |>
-  summarise(k = max(k), N = max(N),
-            beta_IAS = r[var_Interoception == "Original"],
-            CI_low_IAS = CI_low[var_Interoception == "Original"],
-            CI_high_IAS = CI_high[var_Interoception == "Original"],
-            p_fdr_IAS = p_fdr[var_Interoception == "Original"],
-            pairs_min = min(r[var_Interoception != "Original"]),
-            pairs_max = max(r[var_Interoception != "Original"]),
-            strongest_pair = var_Interoception[var_Interoception != "Original"][which.max(abs(r[var_Interoception != "Original"]))],
-            n_pairs_fdr = sum(p_fdr[var_Interoception != "Original"] < .05),
-            .groups = "drop") |>
-  mutate(Magnitude_IAS = cut(abs(beta_IAS), c(-Inf, .10, .30, .50, Inf), right = FALSE,
-                             labels = c("Negligible", "Small", "Moderate", "Large"))) |>
-  mutate(var_Correlate = str_replace(var_Correlate, "Boderline", "Borderline"),
-         Category = fct_relevel(Category, "Demographics", "Interoception", "Mood", "Personality",
-                                "Psychopathology and Neurodevelopmental Traits", "Beliefs")) |>
-  arrange(Category, desc(abs(beta_IAS)))
-
-saveRDS(effects, "figures/study2_effects.rds")
-
-effects |>
-  mutate(IAS = sprintf("%.2f [%.2f, %.2f]%s", beta_IAS, CI_low_IAS, CI_high_IAS, ifelse(p_fdr_IAS < .05, "*", "")),
-         Pairs = sprintf("%.2f to %.2f", pairs_min, pairs_max)) |>
-  # Magnitude cell colour: hue = sign of the IAS total β (blue negative, orange-red positive),
-  # intensity = magnitude category (barely tinted for negligible, strongest for large)
-  mutate(mag_fill = {
-    base <- ifelse(beta_IAS < 0, "#2196F3", "#FF5722")
-    alpha <- c(Negligible = .06, Small = .30, Moderate = .60, Large = .95)[as.character(Magnitude_IAS)]
-    rgb_base <- col2rgb(base) / 255
-    rgb(t(1 - sweep(1 - rgb_base, 2, alpha, `*`)))
-  }) |>
-  select(Category, var_Correlate, k, N, IAS, Magnitude_IAS, Pairs, n_pairs_fdr, mag_fill) |>
-  gt(groupname_col = "Category") |>
-  cols_label(var_Correlate = "Measure", IAS = "IAS total β [95% CI]", Magnitude_IAS = "Magnitude",
-             Pairs = "Range across pairs", n_pairs_fdr = "Pairs (FDR p < .05)") |>
-  fmt_integer(N) |>
-  data_color(columns = mag_fill, target_columns = Magnitude_IAS, fn = identity) |>
-  cols_hide(mag_fill) |>
-  tab_footnote("* FDR-corrected p < .05 (Benjamini–Hochberg, across all coefficients). Magnitude refers to the IAS total β: |β| < .10 negligible, .10–.29 small, .30–.49 moderate, ≥ .50 large; cell colour shows direction (blue = negative, red = positive) and is stronger for larger magnitudes.") |>
-  gt_apastyle(font.size = 10) |>
-  tab_style(style = list(cell_text(weight = "bold"),
-                         cell_borders(sides = c("top", "bottom"), color = "black", weight = px(1))),
-            locations = cells_row_groups())
-```
-
 ## IAS-14 Total Score
 
-The IAS-14 total is the mean of the 14 items retained in Study 1 (in samples without the Blood sugar or Cough item, the mean of the available retained items). It is related to the same correlates with the same models as the other IAS scores. Its 86 coefficients are FDR-corrected as a separate set, so the 688 coefficients above are unchanged.
+The IAS-14 total is the mean of the 14 items retained in Study 1 (in samples without the Blood sugar or Cough item, the mean of the available retained items). It is related to the same correlates with the same models as the other IAS scores. Its coefficients are FDR-corrected as a separate set, so the main coefficients are unchanged. This section comes before the summary tables so that the IAS-14 can be included in them.
 
 ```{r ias14}
 #| warning: false
@@ -1001,6 +811,7 @@ ias14$p_fdr <- p.adjust(ias14$p, method = "BH")
 # Original and IAS-14 totals side by side
 # N and k as reported in the text (largest across the IAS scores)
 tableS_ias14 <- data |>
+  mutate(p_fdr = p.adjust(p, method = "BH")) |>  # main FDR, as in "Multiple Comparisons" below
   filter(var_Interoception == "Original") |>
   select(Category, var_Correlate, r_orig = r, low_orig = CI_low, high_orig = CI_high, p_fdr_orig = p_fdr) |>
   left_join(summarise(data, N = max(N), k = max(k), .by = var_Correlate), by = "var_Correlate") |>
@@ -1018,6 +829,255 @@ tableS_ias14 |>
   summarise(n = n(), sig_orig = sum(p_fdr_orig < .05), sig_14 = sum(p_fdr_14 < .05),
             max_abs_diff = max(abs(r_14 - r_orig)), cor_coefficients = cor(r_orig, r_14),
             reduced_models = sum(type_14 == "Reduced"))
+```
+
+## Average Correlations
+
+-   BPQ - sf - Body perception questionnaire short form 
+-   BPQ - vsf - Body perception questionnaire very short form
+-   BVAQ - Bermond–Vorst Alexithymia Questionnaire
+-   MAIA-2 - Multidimensional Assessment of Interoceptive Awareness , Version-2
+-   ICQ - Interocpetive Confusion Questionnaire
+-   TAS - Toronto Alexithymia Scale
+-   BAQ - Body awareness questionnaire
+-   PBCS - The Private Body Consciousness Scale
+-   BRS - The Body Responsiveness Scale
+-   PHQ-2 - Patient Health Questionnaire 2 items on major depressive episodes
+-   PHQ-4 - atient Health Questionnaire 4 items assessing anxiety and depression
+-   PHQ-9 - Patient Health Questionnaire 9-Item Version assesses depressive symptoms
+-   PHQ-15 - Patient Health Questionnaire 15-Item Version assesses Somatic symptom distress
+<!-- -   SSS-8 - Somatic Symptom Scale -->
+<!-- -   IATS - Interoceptive Attention Scale -->
+-   GAD-2 - Generalized Anxiety Disorder Scale 2 items on anxiety disorder
+-   STAIT - State-Trait-Anxiety Inventory Trait subscale
+-   FFMQ - Observation and Description subscales of the Five Facet Mindfulness Questionnaire
+-   NEOFFI - Neuroticism Neo Five-Factor Inventory Neuroticism subscale
+-   ASI-3 - Anxiety Sensitivity Index 3
+-   BDI - The Beck Depression Inventory
+-   EDI-2 IA - Eating Disorder Inventory 2, interoceptive awareness subscale
+-   BFI - Big Five inventory-10
+-   ASQ - Autism-Spectrum Quotient
+<!-- -   MSI-BPD - Mclean Screening Instrument for Borderline Personality Disorder -->
+-   GCB - Generic Conspiracist Beliefs scale
+-   IPIP6 - Mini International Personality Item Pool
+-   PI - Primal Inventory 18 items and 99 items
+-   PID5-sf - Personality Inventory for DSM-5 Short Form
+-   SPQ-BRU - Schizotypal Personality Questionnaire, brief revised updated
+-   LIE - Lying Profile Questionnaire
+
+
+```{r}
+# names(df1a)
+# names(df1b)
+# names(df2)  #TAS, MAIA, ICQ, BPQ, BVAQ
+# names(df3)  # TAS, BPQ
+# names(df4)  # BPQ, PBCS (private bodily consciousness?), MAIA, BAQ, BRS
+# names(df5)  
+# names(df6)  # PHQ2, GAD2, SSS8, IATS
+# names(df7a)  # STAIT, MAIA, CES (not reported in the paper), FFMQ, NEOFFI
+# names(df7b)  # BPQ, PHQ15, PHQ9, MAIA, STAIT, 
+# names(df7c)  # CI01 (not reported in the paper), TAS, BPQ, MAIA, ASI, ICQ 
+# names(df8a)  # EDI, BPQ
+# names(df8b)  # PHQ9, PHQ15, TAS
+# names(df9)  # ECR (Experience in Close Relationship Scale), TEAQ (touch experiences and attitudes questionnaire), STQ, TACSEN, UCLA, BFI, DBIA, BO, EQ
+# names(df10)  # ASQ, BPD, GCBS, IPIP6, LIE, MAIA, PHQ4, PI, PID, SPQ
+# names(df11)  # PHQ4, STAIT5, BDI, MAIA
+# names(df12) # MAIA, PI, 
+# names(df14) # MAIA, TAS, MFQ(DEP), STAI(ANX)
+# names(df15) #
+# names(df16) # 
+
+# Includes the IAS-14 (computed in the "IAS-14 Total Score" section), so `Max` can be the original total,
+# the IAS-14 or a specific pair
+average_corr <- bind_rows(data, ias14) |>
+  summarise(min_r = min(r, na.rm = TRUE),
+            mean_r = mean(r, na.rm = TRUE),
+            max_r = max(r, na.rm = TRUE), 
+            Max = var_Interoception[which.max(abs(r))],
+            .by=c("Component", "var_Correlate")) 
+#   
+# average_corr <- data |>
+#   summarise(
+#     min_r = min(r, na.rm = TRUE), 
+#     mean_r = mean(r, na.rm = TRUE),
+#     max_r = max(r, na.rm = TRUE), 
+#     Max = var_Interoception[which.max(abs(r))],
+#     n_sig_001 = sum(p < .001, na.rm = TRUE),
+#     n_sig_01  = sum(p < .01 & p >= .001, na.rm = TRUE),
+#     n_ns      = sum(p >= .01 | is.na(p)),
+#     total     = dplyr::n(),
+#     .by=c("Component", "var_Correlate")
+#   ) |>
+#   mutate(
+#     perc_sig = (n_sig_001 + n_sig_01) / total
+#   )
+
+sort(table(average_corr$Max), decreasing = TRUE)
+
+average_corr |> 
+  gt::gt() |> 
+  gt::data_color(
+    columns = c(mean_r, min_r, max_r),
+    palette = c("#2196F3", "white", "#FF5722"),
+    domain = c(-0.7, 0, 0.7)
+  ) |>
+  gt::data_color(
+    columns = c(Component, Max)
+  ) |> 
+  gt::fmt_auto()
+```
+
+```{r}
+# Sample size (N) and number of samples (k) per association. Not displayed: N and k are shown in the
+# "Multiple Comparisons and Effect Sizes" table below. Still saved for the supplementary Table S1.
+nk <- data |>
+  summarise(N = max(N), k = max(k), .by = c(Category, var_Correlate)) |>
+  arrange(Category, desc(N))
+
+# Range for the text and the table note
+nk_range <- paste0(format(min(nk$N), big.mark = ","), "–", format(max(nk$N), big.mark = ","),
+                   "; k = ", min(nk$k), "–", max(nk$k))
+
+nk_table <- nk |>
+  mutate(var_Correlate = str_replace(var_Correlate, "Boderline", "Borderline"),
+         Category = fct_relevel(Category, "Demographics", "Interoception", "Mood", "Personality",
+                                "Psychopathology and Neurodevelopmental Traits", "Beliefs")) |>
+  # "Subscale - Questionnaire" -> two columns (labels without a questionnaire, e.g. "Gender (Female - Male)", stay whole)
+  mutate(Questionnaire = replace_na(str_match(var_Correlate, " - ([^()]+)$")[, 2], ""),
+         Subscale = str_remove(var_Correlate, " - [^()]+$"),
+         .keep = "unused") |>
+  arrange(Category, desc(N)) |>
+  select(Category, Questionnaire, Subscale, N, k)
+
+# Saved as data (rebuilt as a flextable in the manuscript's supplementary materials, Table S1)
+saveRDS(nk_table, "figures/table3.rds")
+```
+
+## Multiple Comparisons and Effect Sizes
+
+All pooled coefficients (every correlate × the original IAS total and the seven item pairs) are corrected for multiple comparisons with the Benjamini–Hochberg false discovery rate (FDR). Coefficients are interpreted by magnitude: |β| < .10 negligible, .10–.29 small, .30–.49 moderate, ≥ .50 large.
+
+```{r}
+#| warning: false
+
+data <- data |>
+  mutate(p_fdr = p.adjust(p, method = "BH"),
+         Magnitude = cut(abs(r), c(-Inf, .10, .30, .50, Inf), right = FALSE,
+                         labels = c("Negligible", "Small", "Moderate", "Large")))
+
+# Overall counts (for the text)
+fdr_summary <- data |>
+  summarise(n_coef = n(),
+            n_sig_raw = sum(p < .05, na.rm = TRUE),
+            n_sig_fdr = sum(p_fdr < .05, na.rm = TRUE),
+            n_sig_fdr_min_small = sum(p_fdr < .05 & abs(r) >= .10, na.rm = TRUE),
+            n_min_moderate = sum(abs(r) >= .30, na.rm = TRUE))
+fdr_summary
+
+# One row per correlate: original IAS total, plus the range across the seven pairs
+effects <- data |>
+  group_by(Category, var_Correlate) |>
+  summarise(k = max(k), N = max(N),
+            beta_IAS = r[var_Interoception == "Original"],
+            CI_low_IAS = CI_low[var_Interoception == "Original"],
+            CI_high_IAS = CI_high[var_Interoception == "Original"],
+            p_fdr_IAS = p_fdr[var_Interoception == "Original"],
+            pairs_min = min(r[var_Interoception != "Original"]),
+            pairs_max = max(r[var_Interoception != "Original"]),
+            strongest_pair = var_Interoception[var_Interoception != "Original"][which.max(abs(r[var_Interoception != "Original"]))],
+            n_pairs_fdr = sum(p_fdr[var_Interoception != "Original"] < .05),
+            .groups = "drop") |>
+  mutate(Magnitude_IAS = cut(abs(beta_IAS), c(-Inf, .10, .30, .50, Inf), right = FALSE,
+                             labels = c("Negligible", "Small", "Moderate", "Large"))) |>
+  mutate(var_Correlate = str_replace(var_Correlate, "Boderline", "Borderline"),
+         Category = fct_relevel(Category, "Demographics", "Interoception", "Mood", "Personality",
+                                "Psychopathology and Neurodevelopmental Traits", "Beliefs")) |>
+  arrange(Category, desc(abs(beta_IAS)))
+
+saveRDS(effects, "figures/study2_effects.rds")
+
+# CATI subscales (Sample 18 only; exploratory). Kept out of `data`, so they do not enter the FDR correction or the
+# counts above; FDR is applied within these six subscales x eight IAS scores. Shown in the table below, directly
+# after the CATI total (not saved to study2_effects.rds).
+cati_vars <- c("CATI_SocialInteractions" = "Social Interactions - CATI",
+               "CATI_Communication" = "Communication - CATI",
+               "CATI_SocialCamouflage" = "Social Camouflage - CATI",
+               "CATI_SelfRegulatory" = "Self-Regulatory Behaviours - CATI",
+               "CATI_CognitiveInflexibility" = "Cognitive (In)Flexibility - CATI",
+               "CATI_SensorySensitivity" = "Sensory Sensitivity - CATI")
+
+rez_cati <- imap(cati_vars, \(name, var) pool_coef(with = var, component = "Autistic",
+                                                   category = "Psychopathology and Neurodevelopmental Traits",
+                                                   name = name, unequalrange = TRUE)) |>
+  bind_rows() |>
+  mutate(p_fdr = p.adjust(p, method = "BH"))
+
+effects_cati <- rez_cati |>
+  group_by(Category, var_Correlate) |>
+  summarise(k = max(k), N = max(N),
+            beta_IAS = r[var_Interoception == "Original"],
+            CI_low_IAS = CI_low[var_Interoception == "Original"],
+            CI_high_IAS = CI_high[var_Interoception == "Original"],
+            p_fdr_IAS = p_fdr[var_Interoception == "Original"],
+            pairs_min = min(r[var_Interoception != "Original"]),
+            pairs_max = max(r[var_Interoception != "Original"]),
+            strongest_pair = var_Interoception[var_Interoception != "Original"][which.max(abs(r[var_Interoception != "Original"]))],
+            n_pairs_fdr = sum(p_fdr[var_Interoception != "Original"] < .05),
+            .groups = "drop") |>
+  mutate(Magnitude_IAS = cut(abs(beta_IAS), c(-Inf, .10, .30, .50, Inf), right = FALSE,
+                             labels = c("Negligible", "Small", "Moderate", "Large"))) |>
+  arrange(desc(abs(beta_IAS)))
+
+# IAS-14 total (from the "IAS-14 Total Score" section; FDR within its own set)
+ias14_cols <- ias14 |>
+  mutate(var_Correlate = str_replace(var_Correlate, "Boderline", "Borderline")) |>
+  select(var_Correlate, beta_14 = r, CI_low_14 = CI_low, CI_high_14 = CI_high, p_fdr_14 = p_fdr)
+
+# Strongest association per measure: original total, IAS-14 or a specific pair (largest |β|)
+score_labels <- c(Original = "IAS total", IAS14 = "IAS-14", HungryThirsty = "Hungry–Thirsty",
+                  MusclesPain = "Muscles–Pain", WindBurp = "Wind–Burp", UrinateDefecate = "Urinate–Defecate",
+                  BreathingHeart = "Breathing–Heart", BruiseBlood = "Bruise–Blood sugar", CoughSneeze = "Cough–Sneeze")
+strongest <- bind_rows(data, ias14, rez_cati) |>
+  mutate(var_Correlate = str_replace(var_Correlate, "Boderline", "Borderline")) |>
+  summarise(Strongest = paste0(score_labels[var_Interoception[which.max(abs(r))]],
+                               " (", sprintf("%.2f", r[which.max(abs(r))]), ")"),
+            .by = var_Correlate)
+
+# Display: CATI subscales (marked with a dagger) placed directly after the CATI total, in the same group
+cati_total_row <- which(effects$var_Correlate == "Autistic Traits - CATI")
+bind_rows(effects[seq_len(cati_total_row), ],
+          mutate(effects_cati, Category = factor(Category, levels = levels(effects$Category))),
+          effects[-seq_len(cati_total_row), ]) |>
+  left_join(ias14_cols, by = "var_Correlate") |>
+  left_join(strongest, by = "var_Correlate") |>
+  mutate(var_Correlate = ifelse(var_Correlate %in% cati_vars, paste0(var_Correlate, " †"), var_Correlate)) |>
+  mutate(IAS = sprintf("%.2f [%.2f, %.2f]%s", beta_IAS, CI_low_IAS, CI_high_IAS, ifelse(p_fdr_IAS < .05, "*", "")),
+         IAS14 = ifelse(is.na(beta_14), "–",
+                        sprintf("%.2f [%.2f, %.2f]%s", beta_14, CI_low_14, CI_high_14, ifelse(p_fdr_14 < .05, "*", ""))),
+         Pairs = sprintf("%.2f to %.2f", pairs_min, pairs_max)) |>
+  # Magnitude cell colour: hue = sign of the IAS total β (blue negative, orange-red positive),
+  # intensity = magnitude category (barely tinted for negligible, strongest for large)
+  mutate(mag_fill = {
+    base <- ifelse(beta_IAS < 0, "#2196F3", "#FF5722")
+    alpha <- c(Negligible = .06, Small = .30, Moderate = .60, Large = .95)[as.character(Magnitude_IAS)]
+    rgb_base <- col2rgb(base) / 255
+    rgb(t(1 - sweep(1 - rgb_base, 2, alpha, `*`)))
+  }) |>
+  select(Category, var_Correlate, k, N, IAS, Magnitude_IAS, IAS14, Pairs, n_pairs_fdr, Strongest, mag_fill) |>
+  gt(groupname_col = "Category") |>
+  cols_label(var_Correlate = "Measure", IAS = "IAS total β [95% CI]", Magnitude_IAS = "Magnitude",
+             IAS14 = "IAS-14 β [95% CI]", Pairs = "Range across pairs", n_pairs_fdr = "Pairs (FDR p < .05)",
+             Strongest = "Strongest association (β)") |>
+  fmt_integer(N) |>
+  data_color(columns = mag_fill, target_columns = Magnitude_IAS, fn = identity) |>
+  cols_hide(mag_fill) |>
+  tab_footnote("* FDR-corrected p < .05 (Benjamini–Hochberg, across all coefficients; IAS-14 corrected as a separate set). † Exploratory CATI subscales (one sample only), not included in the main FDR correction or summary counts; FDR applied within the six subscales; not fitted with the IAS-14. Magnitude refers to the IAS total β: |β| < .10 negligible, .10–.29 small, .30–.49 moderate, ≥ .50 large; cell colour shows direction (blue = negative, red = positive) and is stronger for larger magnitudes. Strongest association = the IAS score (original total, IAS-14 or item pair) with the largest |β|. Shaded rows are based on a single sample (k = 1).") |>
+  gt_apastyle(font.size = 10) |>
+  # Shade single-sample rows (all columns except Magnitude, which keeps its direction/size colour)
+  tab_style(style = cell_fill(color = "#FFF8E1"), locations = cells_body(columns = !Magnitude_IAS, rows = k == 1)) |>
+  tab_style(style = list(cell_text(weight = "bold"),
+                         cell_borders(sides = c("top", "bottom"), color = "black", weight = px(1))),
+            locations = cells_row_groups())
 ```
 
 ## Summary
@@ -1284,6 +1344,28 @@ make_lit_table("Psychopathology and neurodevelopmental traits", "IAS correlation
 make_lit_table("Personality", "IAS correlations reported in the literature: personality")
 make_lit_table("Beliefs", "IAS correlations reported in the literature: beliefs")
 make_lit_table("Other", "IAS correlations reported in the literature: other measures")
+```
+
+## CATI Subscales (exploratory)
+
+Associations between the IAS scores and the six subscales of the Comprehensive Autistic Trait Inventory (CATI; English et al., 2021), available in one sample only (Sample 18, Adams et al., 2026; N = 519). These are within-study estimates, kept separate from the main results (not included in Figure 3, the summary counts, or the main FDR correction). The subscale models are fitted in the "Multiple Comparisons and Effect Sizes" section (`rez_cati`), with FDR applied within the six subscales; the CATI total (from the main analysis, main FDR) is shown for comparison.
+
+```{r}
+#| warning: false
+
+bind_rows(filter(data, var_Correlate == "Autistic Traits - CATI") |> mutate(var_Correlate = "Total - CATI"),
+          rez_cati) |>
+  mutate(cell = paste0(insight::format_value(r, zap_small = TRUE, lead_zero = FALSE),
+                       " [", insight::format_value(CI_low, lead_zero = FALSE), ", ",
+                       insight::format_value(CI_high, lead_zero = FALSE), "]",
+                       ifelse(p_fdr < .05, "*", "")),
+         var_Correlate = factor(var_Correlate, levels = c("Total - CATI", cati_vars))) |>
+  select(Subscale = var_Correlate, var_Interoception, cell) |>
+  pivot_wider(names_from = var_Interoception, values_from = cell) |>
+  arrange(Subscale) |>
+  gt::gt() |>
+  gt::tab_header(title = "IAS scores and CATI subscales (Sample 18)",
+                 subtitle = "Standardised coefficients [95% CI]; * FDR-corrected p < .05")
 ```
 
 ## Discussion
