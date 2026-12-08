@@ -234,13 +234,13 @@ First (Study 1), we clarify the structure of the IAS using a mega-analytic appro
 
 # Study 1
 
-Study 1 re-analyses the factor structure of the IAS using raw data across **23 datasets** [@brand2023; @campos2021; @lin2023; @murphy2019; @arslanova2022; @todd2022; @gaggero2021; @brand2022; @von2023; @poerio2024interoceptive; @petzke2024somatic; **@adams2026associations; @moffatt2026validity; @reid2025interoceptive; @kvamme2026interoceptive; @folz2024individual; @koike2026improved**]. Combining studies yields a more robust and generalizable understanding of the IAS' factor structure. However, as studies differ in sample size, demographic characteristics, language, and procedure, we also analyse each sample individually to add nuance to the general picture.
+Study 1 re-analyses the factor structure of the IAS using raw data across **23 datasets** [@brand2023; @campos2021; @lin2023; @murphy2019; @arslanova2022; @todd2022; @gaggero2021; @brand2022; @von2023; @poerio2024interoceptive; @petzke2024somatic; **@adams2026associations; @moffatt2026validity; @reid2025interoceptive; @kvamme2026interoceptive; @folz2024individual; @koike2026improved; @makowski2025measuring; @makowski2025mint**]. Combining studies yields a more robust and generalizable understanding of the IAS' factor structure. However, as studies differ in sample size, demographic characteristics, language, and procedure, we also analyse each sample individually to add nuance to the general picture.
 
 ## Methods
 
 ### Datasets
 
-We searched papers citing the original IAS validation paper [@murphy2019], identifying *293* (as of **3 October 2026**). Inclusion required open-access raw data with individual IAS item scores; datasets shared directly by authors were also included. Consequently, **23** datasets were used, including five from unpublished studies (see @tbl-table1), totaling **35,644** participants (Mean **age** = **47.4** $\pm$ **18.2**, **69.4**\% Female). **Overall, of the 23,701 people with ethnicity data (10 samples), 92.2% are White, 2.9% Asian, 2.1% Mixed, 1.5% Black, 0.6% Other, 0.5% Hispanic/Latino and 0.3% Middle Eastern/North African.**
+We searched papers citing the original IAS validation paper [@murphy2019], identifying *293* (as of **3 October 2026**). Inclusion required open-access raw data with individual IAS item scores; datasets shared directly by authors were also included. Consequently, **23** datasets were used, including **four** from unpublished studies (see @tbl-table1), totaling **35,644** participants (Mean **age** = **47.4** $\pm$ **18.2**, **69.4**\% Female). **Overall, of the 23,701 people with ethnicity data (10 samples), 92.2% are White, 2.9% Asian, 2.1% Mixed, 1.5% Black, 0.6% Other, 0.5% Hispanic/Latino and 0.3% Middle Eastern/North African.**
 **The study was not pre-registered.**
 
 <!-- Note: this table is generated during data analysis -->
@@ -250,7 +250,7 @@ We searched papers citing the original IAS validation paper [@murphy2019], ident
 ```{r}
 #| label: tbl-table1
 #| tbl-cap: "Description of the samples used in Study 1 mega-analysis."
-#| apa-note: "*Information taken from the sample description of relevant paper rather than recomputed. Samples 11–13 (Makowski et al., 2023a, b, c) used analogue scales and were rescaled from a 0–1 range to a 1–5 scale to ensure comparability with the other samples. †In the Japanese IAS used in Sample 23, the Blood sugar item was replaced by \"tired\" [@koike2023]; this item was therefore not used."
+#| apa-note: "*Information taken from the sample description of relevant paper rather than recomputed. Samples 11–13 used analogue scales and were rescaled from a 0–1 range to a 1–5 scale to ensure comparability with the other samples. †In the Japanese IAS used in Sample 23, the Blood sugar item was replaced by \"tired\" [@koike2023]; this item was therefore not used."
 ##| apa-twocolumn: true
 #| error: false
 #| warning: false
