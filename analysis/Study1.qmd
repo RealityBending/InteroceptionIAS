@@ -1131,16 +1131,14 @@ make_female <- function(df) {
 # Create the dataframe
 table <- data.frame(
   Sample = c('', 'Sample 1a', 'Sample 1b', 'Sample 2', 'Sample 3', 'Sample 4', 'Sample 5', 'Sample 6', '', 'Sample 7a', 'Sample 7b', 'Sample 7c', '', 'Sample 8a', 'Sample 8b', 'Sample 9', 'Sample 10', 'Sample 11', 'Sample 12', 'Sample 13', 'Sample 14', 'Sample 15', 'Sample 16', 'Sample 17', 'Sample 18', 'Sample 19', 'Sample 20', 'Sample 21', 'Sample 22', 'Sample 23', ''),   
-  Reference = c('Murphy et al., (2020)', '', '', 'Gaggero et al., (2021)', 'Campos et al., (2022)', 'Todd et al., (2022)', 'Arslanova et al., (2022)', 'Brand et al., (2022)', 'Brand et al., (2023)', '', '', '', 'Lin et al., (2023)', '', '', 'VonMohr et al., (2023)', 'Petzke et al., (2024)', 'Makowski et al., (2023a)', 'Makowski et al., (2023b)', 'Makowski et al., (2023c)', 'Makowski et al., (2024)', 'Poerio et al., (2024)', 'Poerio et al., unpublished', 'Arjona et al., unpublished', 'Adams et al., (2026)', 'Reid-Russell et al., (2025)', 'Moffatt et al., (2026)', 'Kvamme et al., (2026)', 'Folz et al., (2024)', 'Koike et al., (2026)', 'Total'),
-  Language = c('', 'English', 'English' , 'English and Italian', 'Portuguese', 'English', 'English', 'German', '', 'German', 'German', 'German', '', 'Chinese', 'Chinese', 'English', 'German', 'English', 'English', 'English', 'English', 'English', 'English','English', 'English', 'English', 'English', 'English', 'English', 'Japanese', ''),
-  N = c('', nrow(df1a), nrow(df1b), nrow(df2), nrow(df3), nrow(df4), nrow(df5_attention), nrow(df6),'', nrow(df7a), nrow(df7b), nrow(df7c),'', nrow(df8a), nrow(df8b), nrow(df9), nrow(df17), nrow(df10), nrow(df11), nrow(df12), nrow(df13), nrow(df14), nrow(df15), nrow(df16), nrow(df18), nrow(df19), nrow(df20), nrow(df21), nrow(df22), nrow(df23), ''),
-  'Difference' = c('','', '', '', '', '', '', '', '', '', '', '', '', 'Itch/Tickle\ncollapsed', 'Itch/Tickle\ncollapsed', '', '','Analog scale;\nno Taste, Cough,\nBlood sugar', 'Analog scale', 'Analog scale', '', '', '', '', '', '', '', '', '', 'No Taste,\nBlood sugar†',''),
-  Age = c('', make_age(df1a$Age), make_age(df1b$Age), make_age(df2$Age), make_age(df3$Age), "48.6 ± 14.1*", make_age(df5_attention$Age), make_age(df6$Age),'', make_age(df7a$Age), make_age(df7b$Age), make_age(df7c$Age),'', make_age(df8a$Age), make_age(df8b$Age), make_age(df9$Age), make_age(df17$Age), make_age(df10$Age), make_age(df11$Age), make_age(df12$Age), make_age(df13$Age), make_age(df14$Age), make_age(df15$Age), make_age(df16$Age), make_age(df18$Age), make_age(df19$Age), make_age(df20$Age), make_age(df21$Age), make_age(df22$Age), make_age(df23$Age), ''),
-  Range = c('', '18-69', '18-91', '18-58', '18-72', '18-92*', '18-73', '18-78', '', '18-79', '16-81', '18-72','', '16-59', '20-60', '18-93', '18-73', '17-76','18-50', '17-87', '18-57', '18-60', '18-79', '22-69', make_range(df18$Age), make_range(df19$Age), make_range(df20$Age), make_range(df21$Age), make_range(df22$Age), make_range(df23$Age), ''),
-  Female_Percentage = c('', '69.4%', '70.1%', '60.3%', '59.6%', '50%*', '46.8%', '78.7%', '', '79.5%', '77.7%', '68.9%', '', '57.7%', '56.2%', '73.2%', '68.5%', '50.3%', '53.0%', '76%', '57.3%', '74.8%', '75.9%', '67.7%', make_female(df18), make_female(df19), make_female(df20), make_female(df21), make_female(df22), make_female(df23), ''),
-  Availability= c('osf.io/3m5nh', '', '', 'osf.io/5x9sg', 'osf.io/j6ef3', 'osf.io/ms354', 'osf.io/mp3cy', 'osf.io/xwz6g', 'osf.io/3f2h6', '', '', '','osf.io/3eztd','', '', 'osf.io/7p9u5', 'osf.io/seru4','github.com/RealityBending/IllusionGameReliability', 'github.com/DominiqueMakowski/PHQ4R', 'github.com/RealityBending/InteroceptionPrimals', 
-'github.com/RealityBending/InteroceptionScale',
-'osf.io/49wbv', '','', 'osf.io/vnb6m', 'osf.io/z4fcp', 'osf.io/vgeq4', 'osf.io/7he2j', 'doi.org/10.34894/TOUSTD', 'osf.io/eubt6', '')
+  Reference = c('Murphy et al., (2020)', '', '', 'Gaggero et al., (2021)', 'Campos et al., (2022)', 'Todd et al., (2022)', 'Arslanova et al., (2022)', 'Brand et al., (2022)', 'Brand et al., (2023)', '', '', '', 'Lin et al., (2023)', '', '', 'VonMohr et al., (2023)', 'Makowski et al., unpublished', 'Makowski et al., (2025)', 'Makowski et al., unpublished', 'Makowski et al., (2026)', 'Poerio et al., (2024)', 'Poerio et al., unpublished', 'Arjona et al., unpublished', 'Petzke et al., (2024)', 'Adams et al., (2026)', 'Reid-Russell et al., (2025)', 'Moffatt et al., (2026)', 'Kvamme et al., (2026)', 'Folz et al., (2024)', 'Koike et al., (2026)', 'Total'),
+  Language = c('', 'English', 'English', 'English and Italian', 'Portuguese', 'English', 'English', 'German', '', 'German', 'German', 'German', '', 'Chinese', 'Chinese', 'English', 'English', 'English', 'English', 'English', 'English', 'English', 'English', 'German', 'English', 'English', 'English', 'English', 'English', 'Japanese', ''),
+  N = c('', nrow(df1a), nrow(df1b), nrow(df2), nrow(df3), nrow(df4), nrow(df5_attention), nrow(df6), '', nrow(df7a), nrow(df7b), nrow(df7c), '', nrow(df8a), nrow(df8b), nrow(df9), nrow(df10), nrow(df11), nrow(df12), nrow(df13), nrow(df14), nrow(df15), nrow(df16), nrow(df17), nrow(df18), nrow(df19), nrow(df20), nrow(df21), nrow(df22), nrow(df23), ''),
+  'Difference' = c('', '', '', '', '', '', '', '', '', '', '', '', '', 'Itch/Tickle\ncollapsed', 'Itch/Tickle\ncollapsed', '', 'Analog scale;\nno Taste, Cough,\nBlood sugar', 'Analog scale', 'Analog scale', '', '', '', '', '', '', '', '', '', '', 'No Taste,\nBlood sugar†', ''),
+  Age = c('', make_age(df1a$Age), make_age(df1b$Age), make_age(df2$Age), make_age(df3$Age), "48.6 ± 14.1*", make_age(df5_attention$Age), make_age(df6$Age), '', make_age(df7a$Age), make_age(df7b$Age), make_age(df7c$Age), '', make_age(df8a$Age), make_age(df8b$Age), make_age(df9$Age), make_age(df10$Age), make_age(df11$Age), make_age(df12$Age), make_age(df13$Age), make_age(df14$Age), make_age(df15$Age), make_age(df16$Age), make_age(df17$Age), make_age(df18$Age), make_age(df19$Age), make_age(df20$Age), make_age(df21$Age), make_age(df22$Age), make_age(df23$Age), ''),
+  Range = c('', '18-69', '18-91', '18-58', '18-72', '18-92*', '18-73', '18-78', '', '18-79', '16-81', '18-72', '', '16-59', '20-60', '18-93', '17-76', '18-50', '17-87', '18-57', '18-60', '18-79', '22-69', '18-73', make_range(df18$Age), make_range(df19$Age), make_range(df20$Age), make_range(df21$Age), make_range(df22$Age), make_range(df23$Age), ''),
+  Female_Percentage = c('', '69.4%', '70.1%', '60.3%', '59.6%', '50%*', '46.8%', '78.7%', '', '79.5%', '77.7%', '68.9%', '', '57.7%', '56.2%', '73.2%', '50.3%', '53.0%', '76%', '57.3%', '74.8%', '75.9%', '67.7%', '68.5%', make_female(df18), make_female(df19), make_female(df20), make_female(df21), make_female(df22), make_female(df23), ''),
+  Availability= c('osf.io/3m5nh', '', '', 'osf.io/5x9sg', 'osf.io/j6ef3', 'osf.io/ms354', 'osf.io/mp3cy', 'osf.io/xwz6g', 'osf.io/3f2h6', '', '', '', 'osf.io/3eztd', '', '', 'osf.io/7p9u5', 'github.com/RealityBending/IllusionGameReliability', 'github.com/DominiqueMakowski/PHQ4R', 'github.com/RealityBending/InteroceptionPrimals', 'github.com/RealityBending/InteroceptionScale', 'osf.io/49wbv', '', '', 'osf.io/seru4', 'osf.io/vnb6m', 'osf.io/z4fcp', 'osf.io/vgeq4', 'osf.io/7he2j', 'doi.org/10.34894/TOUSTD', 'osf.io/eubt6', '')
 )
 
 # Total row, computed from the sample rows (not hard-coded):
@@ -4940,9 +4938,7 @@ saveRDS(table_s_cfa, "figures/tableS_cfa_pooled.rds")
 # All per-sample CFA results (rez_cfa1a, rez_cf4, ...); the pooled model (rez_cfa0) is reported above
 cfa_objects <- setdiff(ls(pattern = "^rez_cfa?[0-9]+[a-z]?$"), "rez_cfa0")
 
-# The data objects are numbered differently from Table 1 for samples 10-17 (df17 = Petzke = Table 1 Sample 10;
-# df10-df16 = Table 1 Samples 11-17), so relabel to the Table 1 numbering and add the reference
-code_to_table1 <- c("10" = "11", "11" = "12", "12" = "13", "13" = "14", "14" = "15", "15" = "16", "16" = "17", "17" = "10")
+# Add the Table 1 reference to each sample
 table1_refs <- readRDS("figures/table1.rds") |>
   mutate(Reference = na_if(Reference, ""),
          Reference = str_replace_all(Reference, "[()]", "")) |>
@@ -4952,7 +4948,6 @@ table1_refs <- readRDS("figures/table1.rds") |>
 
 table_s_cfa_samples <- map_dfr(cfa_objects, \(o) {
   id <- str_remove(o, "^rez_cfa?")
-  id <- ifelse(id %in% names(code_to_table1), code_to_table1[id], id)
   format_cfa(get(o)$fit_table) |>
     mutate(Sample = paste("Sample", id), Best = row_number() == 1, .before = 1)
 }) |>
@@ -4998,11 +4993,10 @@ loo <- map_dfr(complete_ids, \(s) {
     mutate(Left_out = s)
 })
 
-# Relabel the left-out dataset with the Table 1 numbering and reference
+# Label the left-out dataset with its sample number and reference
 loo_label <- \(s) {
-  id <- ifelse(s %in% names(code_to_table1), code_to_table1[s], s)
-  ref <- table1_refs$Reference[match(paste("Sample", id), table1_refs$Sample)]
-  paste0("Sample ", id, " (", ref, ")")
+  ref <- table1_refs$Reference[match(paste("Sample", s), table1_refs$Sample)]
+  paste0("Sample ", s, " (", ref, ")")
 }
 
 table_s_loo <- loo |>
@@ -5100,9 +5094,9 @@ Sensitivity of the exploratory methods to the pooled covariance structure: for e
 
 final_sets <- list("1a" = data1af, "1b" = data1bf, "2" = data2f, "3" = data3f, "4" = data4f, "5" = data5f,
                    "6" = data6f, "7a" = data7af, "7b" = data7bf, "7c" = data7cf, "8a" = data8af, "8b" = data8bf,
-                   "9" = data9f, "10" = data17f, "11" = data10f, "12" = data11f, "13" = data12f, "14" = data13f,
-                   "15" = data14f, "16" = data15f, "17" = data16f, "18" = data18f, "19" = data19f, "20" = data20f,
-                   "21" = data21f, "22" = data22f, "23" = data23f)  # names = Table 1 sample numbers
+                   "9" = data9f, "10" = data10f, "11" = data11f, "12" = data12f, "13" = data13f, "14" = data14f,
+                   "15" = data15f, "16" = data16f, "17" = data17f, "18" = data18f, "19" = data19f, "20" = data20f,
+                   "21" = data21f, "22" = data22f, "23" = data23f)
 
 target_pairs <- list("Hungry–Thirsty" = c("Hungry", "Thirsty"), "Urinate–Defecate" = c("Urinate", "Defecate"),
                      "Heart–Breathing" = c("Heart", "Breathing"), "Muscles–Pain" = c("Muscles", "Pain"),

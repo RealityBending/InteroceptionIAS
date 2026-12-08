@@ -250,7 +250,7 @@ We searched papers citing the original IAS validation paper [@murphy2019], ident
 ```{r}
 #| label: tbl-table1
 #| tbl-cap: "Description of the samples used in Study 1 mega-analysis."
-#| apa-note: "*Information taken from the sample description of relevant paper rather than recomputed. Samples 11–13 used analogue scales and were rescaled from a 0–1 range to a 1–5 scale to ensure comparability with the other samples. †In the Japanese IAS used in Sample 23, the Blood sugar item was replaced by \"tired\" [@koike2023]; this item was therefore not used."
+#| apa-note: "*Information taken from the sample description of relevant paper rather than recomputed. Samples 10–12 used analogue scales and were rescaled from a 0–1 range to a 1–5 scale to ensure comparability with the other samples. †In the Japanese IAS used in Sample 23, the Blood sugar item was replaced by \"tired\" [@koike2023]; this item was therefore not used."
 ##| apa-twocolumn: true
 #| error: false
 #| warning: false
