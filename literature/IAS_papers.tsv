@@ -1,0 +1,50 @@
+Paper	Group	Sample(s) in our mega-analysis (Table 1)	IAS associations reported in the paper?	Status	Rows in association sheet
+Gaggero et al. 2021	1. Sample in our mega-analysis – IAS associations REPORTED in the paper	Sample 2	Yes	Extracted	22
+Campos et al. 2022 (European Portuguese BPQ/IAS validation)	1. Sample in our mega-analysis – IAS associations REPORTED in the paper	Sample 3	Yes	Extracted	6
+Campos et al. 2023 (psychopathy, empathy)	1. Sample in our mega-analysis – IAS associations REPORTED in the paper	Sample 3 (same dataset as Campos 2022)	Yes	Extracted; not an independent sample	35
+Todd et al. 2022	1. Sample in our mega-analysis – IAS associations REPORTED in the paper	Sample 4	Yes	Extracted	13
+Arslanova et al. 2022	1. Sample in our mega-analysis – IAS associations REPORTED in the paper	Sample 5	Yes	Extracted	15
+Brand et al. 2023 (German multi-site validation)	1. Sample in our mega-analysis – IAS associations REPORTED in the paper	Samples 7a–c	Yes	Extracted (incl. MAIA-2/TAS-20/heartbeat values from the preprint supplement)	95
+Lin et al. 2023 (Chinese IAS)	1. Sample in our mega-analysis – IAS associations REPORTED in the paper	Samples 8a–b	Yes	Extracted	20
+Petzke et al. 2024	1. Sample in our mega-analysis – IAS associations REPORTED in the paper	Sample 10	Yes	Extracted	8
+Kvamme & Silvanto 2026 (preprint)	1. Sample in our mega-analysis – IAS associations REPORTED in the paper	Sample 21	Yes	Extracted (zero-order values only in a heatmap)	6
+Folz et al. 2024	1. Sample in our mega-analysis – IAS associations REPORTED in the paper	Sample 22	Yes	Extracted (some values only in supplement)	14
+Koike et al. 2026 (Noh performers)	1. Sample in our mega-analysis – IAS associations REPORTED in the paper	Sample 23	Yes (group comparison and years of experience; all ns)	Extracted from online full text; other correlations only in heatmaps/supplement	3
+Brand et al. 2022 (differential relationship with psychopathology)	1. Sample in our mega-analysis – IAS associations REPORTED in the paper	Sample 6	Yes	Extracted (zero-order r and SEM)	7
+Adams et al. 2026 (autism)	1. Sample in our mega-analysis – IAS associations REPORTED in the paper	Sample 18	Yes (regression and ANCOVA; zero-order r only in supplement)	Extracted	11
+Reid-Russell & Nock 2025 (suicidal thoughts and behaviours)	1. Sample in our mega-analysis – IAS associations REPORTED in the paper	Sample 19	Yes	Extracted; minus signs lost in PDF text – IATS sign needs checking	9
+Moffatt et al. 2026 (Heart Rate Matching Task)	1. Sample in our mega-analysis – IAS associations REPORTED in the paper	Sample 20	Yes (Experiment 2: HRM confidence; others ns, values in SI)	Extracted	3
+Poerio et al. 2024 (experience sampling, interoceptive attention and mood)	1. Sample in our mega-analysis – IAS associations REPORTED in the paper	Sample 15	Yes (trait IAS vs momentary states; all ns)	Extracted	6
+Murphy et al. 2019/2020 (IAS validation)	2. Sample in our mega-analysis – IAS associations NOT reported in the paper (we could compute them)	Sample 1a–b (Studies 1 and 6)	No for the pooled studies (factor analyses only); associations reported for Studies 2–5, which are NOT pooled	Extracted (Studies 2–5)	31
+von Mohr et al. 2023 (attachment and peripersonal space, iScience)	2. Sample in our mega-analysis – IAS associations NOT reported in the paper (we could compute them)	Sample 9	No (IAS not mentioned in paper or supplement)	Checked (local PDF)	0
+Makowski et al. 2025 – PHQ-4 adaptation (Collabra: Psychology)	2. Sample in our mega-analysis – IAS associations NOT reported in the paper (we could compute them)	Sample 12	No (IAS used only for data-quality checks)	Checked (published PDF)	0
+Makowski et al. – Illusion game reliability (unpublished)	2. Sample in our mega-analysis – IAS associations NOT reported in the paper (we could compute them)	Sample 11	No (unpublished)	Unpublished (the published Sci Rep 2023 illusion paper is a different dataset and does not use the IAS)	0
+Makowski et al. 2026 – Mint Scale validation (Assessment, accepted)	1. Sample in our mega-analysis – IAS associations REPORTED in the paper	Sample 14 (Study 2, N = 737; Table 1 previously labelled 'Makowski et al., 2024')	Partly (IAS–Interoceptive Awareness metacluster r = .63 printed; other IAS correlations only in figures)	Extracted	3
+Makowski et al. – Interoception & primal beliefs (unpublished)	2. Sample in our mega-analysis – IAS associations NOT reported in the paper (we could compute them)	Sample 13	No (unpublished)	Unpublished	0
+Poerio et al. (unpublished; sleep and sensitivity)	2. Sample in our mega-analysis – IAS associations NOT reported in the paper (we could compute them)	Sample 16	No (unpublished)	Unpublished	0
+Arjona & Scharte (unpublished)	2. Sample in our mega-analysis – IAS associations NOT reported in the paper (we could compute them)	Sample 17	No (unpublished)	Unpublished	0
+Murphy et al. 2019/2020 – Studies 2–5	3. Sample NOT in our mega-analysis	–	Yes	Extracted (same paper as above)	0
+Koike & Nomura 2023 (Japanese IAS/IATS)	3. Sample NOT in our mega-analysis	–	Yes	Extracted	15
+Gabriele et al. 2022 (IATS)	3. Sample NOT in our mega-analysis	–	Yes	Extracted	15
+Poerio et al. 2023 (ASMR)	3. Sample NOT in our mega-analysis	– (the pooled Poerio sample is the 2024 ESM study)	Yes	Extracted	16
+Brand et al. 2024 (German BPQ-SF)	3. Sample NOT in our mega-analysis	– (German sites may overlap with Brand 2022/2023)	Yes	Extracted	6
+Millman et al. (FND)	3. Sample NOT in our mega-analysis	–	Yes (values in supplement)	Extracted (direction/significance only)	11
+Mulder et al. 2026 (Dutch IAS)	3. Sample NOT in our mega-analysis	–	Yes	Extracted	4
+Benau 2023	3. Sample NOT in our mega-analysis	–	Yes	Extracted	15
+Ottley-Porter et al. 2025	3. Sample NOT in our mega-analysis	– (Study 1 includes Murphy et al. 2020 data)	Yes	Extracted	7
+Jakobson et al. 2026 (alexithymia facets, social perception)	3. Sample NOT in our mega-analysis	–	Yes	Extracted	7
+Jakobson & Rigby 2021 (sensory processing sensitivity)	3. Sample NOT in our mega-analysis	–	Yes	Extracted	18
+Gray et al. 2026 (two samples)	3. Sample NOT in our mega-analysis	–	Yes	Extracted	14
+Snell et al. 2026 (anxious traits)	3. Sample NOT in our mega-analysis	–	Yes	Extracted	19
+Bowling et al. (social touch, preprint)	3. Sample NOT in our mega-analysis	–	Yes (regression βs; zero-order in supplement)	Extracted	6
+Hartmann et al. (boredom, preprint)	3. Sample NOT in our mega-analysis	–	Yes	Extracted	9
+Tünte et al. 2024 (German IATS)	3. Sample NOT in our mega-analysis	–	Yes (via Jenkinson review)	Original PDF not provided; no item-level data	1
+Martin, Dourish & Higgs 2023 (ADHD, eating)	3. Sample NOT in our mega-analysis	–	Yes (via Bruton review)	Original PDF not provided	2
+Ventura-Bort et al. 2021	3. Sample NOT in our mega-analysis	–	Yes (via Van Bael review)	Original PDF not provided	1
+Van Bael et al. 2024 (alexithymia)	4. Reviews / meta-analyses	–	IAS-specific pooled estimates	Extracted	4
+Robinson et al. 2021 (BMI)	4. Reviews / meta-analyses	–	IAS-specific pooled estimate (k = 2)	Extracted	2
+Jenkinson et al. 2026 (depression)	4. Reviews / meta-analyses	–	No IAS-specific estimate	Extracted (context + 2 IAS studies)	1
+Bruton et al. 2025 (ADHD)	4. Reviews / meta-analyses	–	No IAS-specific estimate	Checked	0
+Brewer et al. 2021 (psychopathology review)	4. Reviews / meta-analyses	–	Narrative only	Extracted	3
+Clemente et al. 2024 (anxiety)	4. Reviews / meta-analyses	–	No IAS data	Checked	0
+Williams et al. 2023 (autism)	4. Reviews / meta-analyses	–	No IAS data	Checked	0
