@@ -1230,121 +1230,121 @@ p_cor
 ggsave("figures/FigureS_correlations.png", p_cor, width = 10, height = 10, dpi = 300, bg = "white")
 ```
 
-## Expected Correlations from the Literature
+<!-- ## Expected Correlations from the Literature -->
 
-Correlations between the IAS total score and other measures reported in published papers (and manuscripts) of the samples included here, plus independent studies, were extracted from the papers (`data/literature_correlations.csv`; one row per sample and correlation, with the source location and exclusion reasons). Zero-order Pearson or Spearman correlations were pooled per dimension with a DerSimonian–Laird random-effects model on Fisher-z values and compared with the Study 2 estimates for the original IAS total score.
+<!-- Correlations between the IAS total score and other measures reported in published papers (and manuscripts) of the samples included here, plus independent studies, were extracted from the papers (`data/literature_correlations.csv`; one row per sample and correlation, with the source location and exclusion reasons). Zero-order Pearson or Spearman correlations were pooled per dimension with a DerSimonian–Laird random-effects model on Fisher-z values and compared with the Study 2 estimates for the original IAS total score. -->
 
-```{r}
-#| warning: false
-#| message: false
-#| cache.extra: !expr tools::md5sum("../data/literature_correlations.csv")
+<!-- ```{r} -->
+<!-- #| warning: false -->
+<!-- #| message: false -->
+<!-- #| cache.extra: !expr tools::md5sum("../data/literature_correlations.csv") -->
 
-lit <- read_csv("../data/literature_correlations.csv", show_col_types = FALSE) |>
-  # Alexithymia and related (emotional awareness/mindfulness) measures get their own table
-  mutate(Category = if_else(Category == "Interoception and interoception-related" &
-                              str_detect(Dimension, "^TAS|^BVAQ|^Galex|^STS|^FFMQ"),
-                            "Alexithymia and related constructs", Category))
+<!-- lit <- read_csv("../data/literature_correlations.csv", show_col_types = FALSE) |> -->
+<!--   # Alexithymia and related (emotional awareness/mindfulness) measures get their own table -->
+<!--   mutate(Category = if_else(Category == "Interoception and interoception-related" & -->
+<!--                               str_detect(Dimension, "^TAS|^BVAQ|^Galex|^STS|^FFMQ"), -->
+<!--                             "Alexithymia and related constructs", Category)) -->
 
-pool_lit <- function(r, n) {
-  z <- atanh(r); v <- 1 / (n - 3); w <- 1 / v; k <- length(r)
-  zf <- sum(w * z) / sum(w); Q <- sum(w * (z - zf)^2)
-  tau2 <- if (k > 1) max(0, (Q - (k - 1)) / (sum(w) - sum(w^2) / sum(w))) else 0
-  ws <- 1 / (v + tau2); zr <- sum(ws * z) / sum(ws); se <- sqrt(1 / sum(ws))
-  tibble(k_lit = k, N_lit = sum(n), r_lit = tanh(zr), lo_lit = tanh(zr - 1.96 * se), hi_lit = tanh(zr + 1.96 * se),
-         I2 = if (k > 1 && Q > 0) max(0, (Q - (k - 1)) / Q) * 100 else NA_real_)
-}
+<!-- pool_lit <- function(r, n) { -->
+<!--   z <- atanh(r); v <- 1 / (n - 3); w <- 1 / v; k <- length(r) -->
+<!--   zf <- sum(w * z) / sum(w); Q <- sum(w * (z - zf)^2) -->
+<!--   tau2 <- if (k > 1) max(0, (Q - (k - 1)) / (sum(w) - sum(w^2) / sum(w))) else 0 -->
+<!--   ws <- 1 / (v + tau2); zr <- sum(ws * z) / sum(ws); se <- sqrt(1 / sum(ws)) -->
+<!--   tibble(k_lit = k, N_lit = sum(n), r_lit = tanh(zr), lo_lit = tanh(zr - 1.96 * se), hi_lit = tanh(zr + 1.96 * se), -->
+<!--          I2 = if (k > 1 && Q > 0) max(0, (Q - (k - 1)) / Q) * 100 else NA_real_) -->
+<!-- } -->
 
-study2_original <- data |>
-  filter(var_Interoception == "Original") |>
-  select(Study2_name = var_Correlate, r_s2 = r, lo_s2 = CI_low, hi_s2 = CI_high, k_s2 = k)
+<!-- study2_original <- data |> -->
+<!--   filter(var_Interoception == "Original") |> -->
+<!--   select(Study2_name = var_Correlate, r_s2 = r, lo_s2 = CI_low, hi_s2 = CI_high, k_s2 = k) -->
 
-lit_pooled <- lit |>
-  filter(is.na(exclude), !is.na(r), !is.na(N)) |>
-  group_by(Category, Dimension, Study2_name) |>
-  group_modify(\(g, ...) bind_cols(pool_lit(g$r, g$N),
-                                   tibble(k_independent = sum(g$independent),
-                                          Sources = paste(unique(g$citation), collapse = "; ")))) |>
-  ungroup() |>
-  left_join(study2_original, by = "Study2_name") |>
-  arrange(Category, desc(k_lit), Dimension)
+<!-- lit_pooled <- lit |> -->
+<!--   filter(is.na(exclude), !is.na(r), !is.na(N)) |> -->
+<!--   group_by(Category, Dimension, Study2_name) |> -->
+<!--   group_modify(\(g, ...) bind_cols(pool_lit(g$r, g$N), -->
+<!--                                    tibble(k_independent = sum(g$independent), -->
+<!--                                           Sources = paste(unique(g$citation), collapse = "; ")))) |> -->
+<!--   ungroup() |> -->
+<!--   left_join(study2_original, by = "Study2_name") |> -->
+<!--   arrange(Category, desc(k_lit), Dimension) -->
 
-saveRDS(lit_pooled, "figures/tableS_literature.rds")
+<!-- saveRDS(lit_pooled, "figures/tableS_literature.rds") -->
 
-fmt_r <- function(x) sub("^(-?)0[.]", "\\1.", sprintf("%.2f", x))
-fmt_ci <- function(r, lo, hi) ifelse(is.na(r), "", paste0(fmt_r(r), " [", fmt_r(lo), ", ", fmt_r(hi), "]"))
+<!-- fmt_r <- function(x) sub("^(-?)0[.]", "\\1.", sprintf("%.2f", x)) -->
+<!-- fmt_ci <- function(r, lo, hi) ifelse(is.na(r), "", paste0(fmt_r(r), " [", fmt_r(lo), ", ", fmt_r(hi), "]")) -->
 
-# Short column labels per paper (first author + year); samples not in the mega-analysis get ᵃ
-paper_label <- function(citation, independent) {
-  lab <- paste(str_extract(citation, "^[A-Za-z-]+"), coalesce(str_extract(citation, "(19|20)[0-9]{2}"), "(ms)"))
-  ifelse(independent, paste0(lab, "ᵃ"), lab)
-}
+<!-- # Short column labels per paper (first author + year); samples not in the mega-analysis get ᵃ -->
+<!-- paper_label <- function(citation, independent) { -->
+<!--   lab <- paste(str_extract(citation, "^[A-Za-z-]+"), coalesce(str_extract(citation, "(19|20)[0-9]{2}"), "(ms)")) -->
+<!--   ifelse(independent, paste0(lab, "ᵃ"), lab) -->
+<!-- } -->
 
-# Supplementary table: dimensions in rows, papers in columns (correlations as reported; one value per
-# sample, separated by "/"), followed by the pooled literature correlation and the Study 2 estimate
-make_lit_table <- function(cat, title) {
-  d <- lit |>
-    filter(is.na(exclude), !is.na(r), !is.na(N), Category == cat) |>
-    mutate(Paper = paper_label(citation, independent))
-  papers <- d |> group_by(Paper) |>
-    summarise(Ns = ifelse(min(N) == max(N), format(min(N), big.mark = ","),
-                          paste0(format(min(N), big.mark = ","), "–", format(max(N), big.mark = ","))), .groups = "drop") |>
-    mutate(year = coalesce(str_extract(Paper, "[0-9]{4}"), "9999")) |>
-    arrange(year, Paper)
-  cells <- d |>
-    group_by(Dimension, Paper) |>
-    summarise(val = paste(fmt_r(r), collapse = " / "), .groups = "drop") |>
-    pivot_wider(names_from = Paper, values_from = val, values_fill = "")
-  pooled_cat <- lit_pooled |>
-    filter(Category == cat) |>
-    transmute(Dimension, k = k_lit,
-              Pooled = paste0(fmt_ci(r_lit, lo_lit, hi_lit), ifelse(k_lit == 1, "*", ""), "<br>k = ", k_lit),
-              Study2 = fmt_ci(r_s2, lo_s2, hi_s2),
-              family = str_extract(Dimension, "^[^ ]+"))
-  tab <- cells |>
-    left_join(pooled_cat, by = "Dimension") |>
-    group_by(family) |> mutate(k_family = max(k)) |> ungroup() |>
-    arrange(desc(k_family), family, desc(k), Dimension) |>
-    select(Dimension, all_of(papers$Paper), Pooled, Study2)
+<!-- # Supplementary table: dimensions in rows, papers in columns (correlations as reported; one value per -->
+<!-- # sample, separated by "/"), followed by the pooled literature correlation and the Study 2 estimate -->
+<!-- make_lit_table <- function(cat, title) { -->
+<!--   d <- lit |> -->
+<!--     filter(is.na(exclude), !is.na(r), !is.na(N), Category == cat) |> -->
+<!--     mutate(Paper = paper_label(citation, independent)) -->
+<!--   papers <- d |> group_by(Paper) |> -->
+<!--     summarise(Ns = ifelse(min(N) == max(N), format(min(N), big.mark = ","), -->
+<!--                           paste0(format(min(N), big.mark = ","), "–", format(max(N), big.mark = ","))), .groups = "drop") |> -->
+<!--     mutate(year = coalesce(str_extract(Paper, "[0-9]{4}"), "9999")) |> -->
+<!--     arrange(year, Paper) -->
+<!--   cells <- d |> -->
+<!--     group_by(Dimension, Paper) |> -->
+<!--     summarise(val = paste(fmt_r(r), collapse = " / "), .groups = "drop") |> -->
+<!--     pivot_wider(names_from = Paper, values_from = val, values_fill = "") -->
+<!--   pooled_cat <- lit_pooled |> -->
+<!--     filter(Category == cat) |> -->
+<!--     transmute(Dimension, k = k_lit, -->
+<!--               Pooled = paste0(fmt_ci(r_lit, lo_lit, hi_lit), ifelse(k_lit == 1, "*", ""), "<br>k = ", k_lit), -->
+<!--               Study2 = fmt_ci(r_s2, lo_s2, hi_s2), -->
+<!--               family = str_extract(Dimension, "^[^ ]+")) -->
+<!--   tab <- cells |> -->
+<!--     left_join(pooled_cat, by = "Dimension") |> -->
+<!--     group_by(family) |> mutate(k_family = max(k)) |> ungroup() |> -->
+<!--     arrange(desc(k_family), family, desc(k), Dimension) |> -->
+<!--     select(Dimension, all_of(papers$Paper), Pooled, Study2) -->
 
-  gt_tab <- tab |>
-    gt() |>
-    text_transform(locations = cells_body(columns = Pooled), fn = \(x) map(x, html)) |>
-    cols_label(Pooled = "Pooled r [95% CI]", Study2 = "Study 2 β [95% CI]") |>
-    cols_align("center", -Dimension) |>
-    cols_align("left", Dimension) |>
-    tab_spanner(label = "Correlations reported per paper", columns = all_of(papers$Paper)) |>
-    tab_header(title = title) |>
-    tab_footnote(paste0("Note. Values are zero-order correlations between the IAS total score and each measure as reported in each paper; ",
-                        "papers with several samples show one value per sample, separated by \"/\"; N = sample size (range across samples). ",
-                        "Pooled r = random-effects pooled correlation across samples (DerSimonian–Laird estimator, Fisher z), with k = number of samples underneath; ",
-                        "Study 2 β = standardised association with the original IAS total score in the present mega-analysis.")) |>
-    tab_footnote("* Pooled correlations based on a single sample.") |>
-    gt_apastyle(font.size = 9)
-  # Independent samples (not in the mega-analysis): columns shaded in blue
-  indep_papers <- papers$Paper[str_detect(papers$Paper, "ᵃ$")]
-  if (length(indep_papers) > 0) {
-    gt_tab <- gt_tab |>
-      tab_style(style = cell_fill(color = "#E3F2FD"),
-                locations = list(cells_body(columns = all_of(indep_papers)),
-                                 cells_column_labels(columns = all_of(indep_papers)))) |>
-      tab_footnote("ᵃ Independent sample, not included in the present mega-analysis (shaded in blue).")
-  }
-  # Paper labels with the sample sizes underneath
-  for (i in seq_len(nrow(papers))) {
-    gt_tab <- gt_tab |> cols_label(!!papers$Paper[i] := html(paste0(papers$Paper[i], "<br><span style='font-weight:normal'>N = ", papers$Ns[i], "</span>")))
-  }
-  gt_tab
-}
+<!--   gt_tab <- tab |> -->
+<!--     gt() |> -->
+<!--     text_transform(locations = cells_body(columns = Pooled), fn = \(x) map(x, html)) |> -->
+<!--     cols_label(Pooled = "Pooled r [95% CI]", Study2 = "Study 2 β [95% CI]") |> -->
+<!--     cols_align("center", -Dimension) |> -->
+<!--     cols_align("left", Dimension) |> -->
+<!--     tab_spanner(label = "Correlations reported per paper", columns = all_of(papers$Paper)) |> -->
+<!--     tab_header(title = title) |> -->
+<!--     tab_footnote(paste0("Note. Values are zero-order correlations between the IAS total score and each measure as reported in each paper; ", -->
+<!--                         "papers with several samples show one value per sample, separated by \"/\"; N = sample size (range across samples). ", -->
+<!--                         "Pooled r = random-effects pooled correlation across samples (DerSimonian–Laird estimator, Fisher z), with k = number of samples underneath; ", -->
+<!--                         "Study 2 β = standardised association with the original IAS total score in the present mega-analysis.")) |> -->
+<!--     tab_footnote("* Pooled correlations based on a single sample.") |> -->
+<!--     gt_apastyle(font.size = 9) -->
+<!--   # Independent samples (not in the mega-analysis): columns shaded in blue -->
+<!--   indep_papers <- papers$Paper[str_detect(papers$Paper, "ᵃ$")] -->
+<!--   if (length(indep_papers) > 0) { -->
+<!--     gt_tab <- gt_tab |> -->
+<!--       tab_style(style = cell_fill(color = "#E3F2FD"), -->
+<!--                 locations = list(cells_body(columns = all_of(indep_papers)), -->
+<!--                                  cells_column_labels(columns = all_of(indep_papers)))) |> -->
+<!--       tab_footnote("ᵃ Independent sample, not included in the present mega-analysis (shaded in blue).") -->
+<!--   } -->
+<!--   # Paper labels with the sample sizes underneath -->
+<!--   for (i in seq_len(nrow(papers))) { -->
+<!--     gt_tab <- gt_tab |> cols_label(!!papers$Paper[i] := html(paste0(papers$Paper[i], "<br><span style='font-weight:normal'>N = ", papers$Ns[i], "</span>"))) -->
+<!--   } -->
+<!--   gt_tab -->
+<!-- } -->
 
-make_lit_table("Interoception and interoception-related", "IAS correlations reported in the literature: interoceptive questionnaires")
-make_lit_table("Alexithymia and related constructs", "IAS correlations reported in the literature: alexithymia and related constructs")
-make_lit_table("Interoceptive tasks", "IAS correlations reported in the literature: interoceptive tasks")
-make_lit_table("Mood", "IAS correlations reported in the literature: mood")
-make_lit_table("Psychopathology and neurodevelopmental traits", "IAS correlations reported in the literature: psychopathology and neurodevelopmental traits")
-make_lit_table("Personality", "IAS correlations reported in the literature: personality")
-make_lit_table("Beliefs", "IAS correlations reported in the literature: beliefs")
-make_lit_table("Other", "IAS correlations reported in the literature: other measures")
-```
+<!-- make_lit_table("Interoception and interoception-related", "IAS correlations reported in the literature: interoceptive questionnaires") -->
+<!-- make_lit_table("Alexithymia and related constructs", "IAS correlations reported in the literature: alexithymia and related constructs") -->
+<!-- make_lit_table("Interoceptive tasks", "IAS correlations reported in the literature: interoceptive tasks") -->
+<!-- make_lit_table("Mood", "IAS correlations reported in the literature: mood") -->
+<!-- make_lit_table("Psychopathology and neurodevelopmental traits", "IAS correlations reported in the literature: psychopathology and neurodevelopmental traits") -->
+<!-- make_lit_table("Personality", "IAS correlations reported in the literature: personality") -->
+<!-- make_lit_table("Beliefs", "IAS correlations reported in the literature: beliefs") -->
+<!-- make_lit_table("Other", "IAS correlations reported in the literature: other measures") -->
+<!-- ``` -->
 
 ## CATI Subscales (exploratory)
 
