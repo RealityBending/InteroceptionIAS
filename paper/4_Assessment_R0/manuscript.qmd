@@ -299,7 +299,7 @@ We used the EGAnet package [@christensen2021estimating] to fit a hierarchical EG
 Item selection **was done in two steps.** 
 **Items flagged by the UVA were removed first. Further items were removed when the HCA and EGA converged: the item did not form a reciprocal pair in the HCA (i.e., it and its most strongly correlated item were not each other’s strongest correlate) and was unstable in the EGA in several individual samples. EFA loadings served as corroborating evidence. The analyses were then re-run on the retained items.**
 **Finally**, various solutions (e.g., adding general factors) were compared using Confirmatory Factor Analysis (CFA). **CFA used robust maximum likelihood [MLR, *lavaan*, @rosseel2012lavaan], to account for non-normality and because three samples used continuous (analogue) scales.**
-**Model fit was evaluated with the robust Comparative Fit Index (CFI), Tucker-Lewis Index (TLI) and Root Mean Square Error of Approximation (RMSEA, with 90% CI), the Standardized Root Mean Square Residual (SRMR) as an absolute fit index, and the Bayesian information criterion (BIC), supplemented by BIC-approximated Bayes factors. The chi-square (χ²) test is reported for completeness only, as it is significant for virtually any model at this sample size.**
+**Model fit was evaluated with the robust Comparative Fit Index (CFI), Tucker-Lewis Index (TLI) and Root Mean Square Error of Approximation (RMSEA, with 90% CI), the Standardized Root Mean Square Residual (SRMR) as an absolute fit index, and the Bayesian information criterion (BIC). The chi-square (χ²) test is reported for completeness only, as it is significant for virtually any model at this sample size.**
 Of note, datasets with missing items were excluded from analyses requiring the complete set of scale items.
 
 <!-- Sensitive Analysis -->
@@ -393,7 +393,7 @@ readRDS("../../analysis/figures/table_cfa_models.rds") |>
 <!-- IS the IAS a unidimensional scale with factors correlated due to similarities -->
 
 **Comparing the 7-factor model with the 7-factor + higher-order model (statistically equivalent to a single factor in which paired items have correlated residuals) also tested whether the IAS is unidimensional once the pairs are accounted for. The higher-order model fitted worse than the 7-factor model in the pooled data and had the lowest BIC in only 3 of the 18 individual samples, indicating that the IAS is better represented as a set of correlated domains than as a unidimensional scale with local dependencies.**
-**We also examined the parameter estimates of the 7-factor model, as global fit can be good despite weak loadings [@mcneish2018thorny] and does not show whether factors are distinct [@ronkko2022updated]. Loadings were substantial, as expected for two-item factors, and factor correlations were moderate (see @tbl-faccor), below the .80 threshold for poor discriminant validity [@ronkko2022updated].**
+**We also examined the parameter estimates of the 7-factor model, as global fit can be good despite weak loadings [@mcneish2018thorny] and does not show whether factors are distinct [@ronkko2022updated]. Loadings were substantial, as expected for two-item factors (see @tbl-loadings), and factor correlations were moderate (see @tbl-faccor), below the .80 threshold for poor discriminant validity [@ronkko2022updated].**
 
 <!-- Individual datasets model fits -->
 
@@ -414,19 +414,19 @@ Across individual datasets, the 7-factor **model had the lowest BIC** in 11 of t
 Study 1 **evaluated the structure of the IAS in a mega-analysis of 23 datasets (over 35,000 participants), comparing factor-analytic (EFA, CFA), clustering (HCA) and network (EGA) methods across pooled and individual datasets.**
 
 <!-- Item pairs and optimal structure -->
-Seven item pairs (Hungry–Thirsty, Bruise–Blood sugar, Urinate–Defecate, Muscles–Pain, Breathing–Heart, Cough–Sneeze, Wind–Burp) emerged **in the HCA and EGA** in the pooled data **and in most individual samples (EFA grouped them into broader factors)**, yielding a refined 14-item IAS **that fitted better than alternative models in the pooled data and in most samples. This structure does not appear to be an artefact of pooling: it did not depend on any single dataset, loadings were invariant across datasets, and it was recovered within most individual datasets. Replication was, however, broad rather than perfect, particularly in small samples and for Muscles–Pain and Bruise–Blood sugar ("bruise" was almost as strongly associated with "pain"), so these pairs should be confirmed in independent samples. Overall, responses to the IAS appear to be organised around** specific bodily sensations, both directly felt and inferred or anticipatory (e.g., Bruise–Blood sugar), **rather than reflecting only a single, broad self-perceived accuracy.**
+Seven item pairs (Hungry–Thirsty, Bruise–Blood sugar, Urinate–Defecate, Muscles–Pain, Breathing–Heart, Cough–Sneeze, Wind–Burp) emerged **in the HCA and EGA** in the pooled data **and in most individual samples (EFA grouped them into broader factors)**, yielding a refined 14-item IAS **that fitted better than alternative models in the pooled data and in most samples. This structure does not appear to be an artefact of pooling: it did not depend on any single dataset, loadings were invariant across datasets, and it was recovered within most individual datasets. Replication was, however, broad rather than perfect, particularly in small samples and for Muscles–Pain and Bruise–Blood sugar ("bruise" was almost as strongly associated with "pain"), so these pairs should be confirmed in independent samples. Thus, responses to the IAS appear to be organised around** specific bodily sensations, both directly felt and inferred or anticipatory (e.g., Bruise–Blood sugar), **rather than reflecting only a single, broad self-perceived accuracy.**
 
 <!-- Removed items -->
 <!-- **The seven removed items were all excluded on statistical grounds. Post hoc, however, five (taste, tickle, affective touch, temperature, itch) involve signals sensed partly at the skin or through the classical senses, which fall outside the definition adopted here [@desmedt2025discrepancies] but within broader, pathway-based ones [e.g., @khalsa2018interoception], possibly explaining their poor performance. Two retained items share this issue: pain can combine exteroceptive and interoceptive processing [@desmedt2025discrepancies, p. 88], and bruises are often detected by sight [@murphy2020testing, p. 119].** -->
 
 
 <!-- Implications for scale interpretation -->
-Alternatively, item pairings may also reflect shared temporal or functional characteristics: Cough–Sneeze and Wind–Burp involve rapid**, often co-occurring reflexes, whereas** Hungry–Thirsty and Urinate–Defecate reflect **recurrent homeostatic** need states, potentially eliciting similar response strategies despite distinct underlying physiology. **These explanations need not exclude interpreting the pairs as intuitive bodily domains (e.g., visceral, expulsion, musculoskeletal), as** temporal and functional similarities are themselves grounded in bodily organisation. **This convergence may make the pairs intuitively coherent, but retaining weakly discriminating items alongside them likely added instability to previous factor solutions** [@campos2021; @lin2023].
+Alternatively, item pairings may also reflect shared temporal or functional characteristics: Cough–Sneeze and Wind–Burp involve rapid**, often co-occurring reflexes, whereas** Hungry–Thirsty and Urinate–Defecate reflect **recurrent homeostatic** need states, potentially eliciting similar response strategies despite distinct underlying physiology. **These explanations need not exclude interpreting the pairs as intuitive bodily domains (e.g., visceral, expulsion, musculoskeletal), as** temporal and functional similarities are themselves grounded in bodily organisation. <!-- **This convergence may make the pairs intuitively coherent, but retaining weakly discriminating items alongside them likely added instability to previous factor solutions** [@campos2021; @lin2023]. -->
 
 <!-- **The findings also highlight the need for** context-sensitive interoception measures. Many bodily sensations are inherently ambiguous (e.g., a racing heart may signal exertion, anxiety, or excitement), making it unclear which state participants reference when responding:  context-specific phrasing may **better** capture **self-perceived interoceptive accuracy** and reduce measurement noise [e.g., @vlemincx2023novel; @makowski2025mint]. -->
 
 <!-- Summary -->
-Overall, Study 1 suggests that, after removal of problematic items, the IAS is best conceptualised as a set of **correlated, domain-specific item clusters rather than a unidimensional scale, although the clusters are moderately correlated. Study 2 therefore examines both the item pairs and the total score**, to further evaluate the IAS's construct validity.
+Overall, Study 1 suggests that, after removal of problematic items, the IAS is best conceptualised as a set of **domain-specific item clusters rather than a unidimensional scale, although the clusters are moderately correlated. Study 2 therefore examines both the item pairs and the total score**, to further evaluate the IAS's construct validity.
 
 # Study 2
 
@@ -524,7 +524,7 @@ Akin to a meta-analytic framework, datasets were treated as clusters (random gro
 <!-- When models failed to converge, a reduced structure with random intercepts only will be used.  -->
 
 <!-- Extraction of parameters -->
-From each fitted model, we extracted standardised regression coefficients (interpretable as a correlation index), and 95\% confidence intervals (additional details on *p*-values, convergence status, and sample sizes are available in the GitHub repository). Results are summarized in @fig-correlations**; in the text, β refers to the IAS total score, with the range across the seven pairs where relevant. Lastly, the number of samples (*k*) and participants (*N*) contributing to each association are reported in the text.**
+From each fitted model, we extracted standardised regression coefficients (interpretable as a correlation index), and 95\% confidence intervals (additional details on *p*-values, convergence status, and sample sizes are available in the GitHub repository). Results are summarized in @fig-correlations (pair-level coefficients in @tbl-pairs)**; in the text, β refers to the IAS total score, with the range across the seven pairs where relevant. Lastly, the number of samples (*k*) and participants (*N*) contributing to each association are reported in the text.**
 
 
 <!-- Note that for Participants identifying as "Other" will be excluded from analyses due to limited representation. -->
@@ -559,7 +559,7 @@ Depression (**five measures, *k* = 1–5, *N* = 106–2,484;** β = **−.13 to 
 
 The MFQ **(*k* = 1, *N* = 106)** was largely non-significant except for a negative association with Breathing–Heart, while somatic concerns (PHQ-15; ***k* = 3, *N* = 2,747**) were **not significantly associated with the IAS total (β = −.19; pairs = −.22 to −.04), but were significant for** the Hungry–Thirsty, Bruise–Blood sugar, **Breathing–Heart** and Urinate–Defecate pairs.
 
-Other mood indices (PHQ-9, ***k* = 5, *N* = 2,484**; PHQ-4, ***k* = 4, *N* = 2,194**; GAD-7, ***k* = 2, *N* = 1,111**)** showed negative associations with the IAS total (β = −.12 to −.26)**, though effects sometimes appeared only for specific pairs (e.g., PHQ-4 was significant for all pairs except Wind–Burp, Breathing–Heart** and Cough–Sneeze**).
+Other mood indices (PHQ-9, **_k_ = 5, _N_ = 2,484**; PHQ-4, **_k_ = 4, _N_ = 2,194**; GAD-7, **_k_ = 2, _N_ = 1,111**) showed negative associations with the IAS total (β = −.12 to −.26), though effects sometimes appeared only for specific pairs (e.g., PHQ-4 was significant for all pairs except Wind–Burp, Breathing–Heart **and Cough–Sneeze**).
 
 **Among the remaining mood measures, the DASS-21 (*k* = 1, *N* = 519) showed small negative associations with the IAS total for both depression (β = −.22; significant for six pairs) and anxiety (β = −.23; significant for five pairs). PANAS negative affect (*k* = 1, *N* = 396; β = −.32; pairs = −.29 to −.14) and positive affect (*k* = 1, *N* = 392; β = .30; pairs = .15 to .28) were associated with the IAS total and all pairs. Somatic symptoms (SSS-8; *k* = 2, *N* = 1,449) showed a negligible negative association with the IAS total (β = −.08), significant for only two pairs, whereas social anxiety (LSAS; *k* = 1, *N* = 103; β = −.12) and anxiety sensitivity (ASI-3; *k* = 1, *N* = 60; β = −.06) were not significantly associated with any IAS score, possibly reflecting their small samples.**
 
@@ -667,8 +667,8 @@ Although this study focused on the IAS, future research should re-evaluate the s
 **Future measures could also specify the context of each judgement.** Many bodily sensations are inherently ambiguous (e.g., a racing heart may signal exertion, anxiety, or excitement), making it unclear which state participants reference when responding**. Context-specific phrasing** may **better** capture **self-perceived interoceptive accuracy** and reduce measurement noise [e.g., @vlemincx2023novel; @makowski2025mint].
 
 <!-- Conclusion -->
-In summary, our research **shows** that the IAS is a solid measure of self-perceived interoceptive accuracy, with **expected** associations with external measures. However, our findings **question its original structure, suggesting** that a refined 14-item version with seven item pairs **corresponding to** intuitive bodily domains **may better capture domain-specific self-perceived interoceptive accuracy without loss of validity. We therefore recommend reporting the IAS-14 total score alongside the pair scores.** 
-More broadly, our results highlight the value of **measuring self-perceived interoceptive accuracy at the level of specific bodily domains** rather **than with a single score**, and underscore the need for targeted scale refinement and the development of **multimodal, context-sensitive** interoception measures, **such as the Multimodal Interoception Questionnaire [Mint; @makowski2025mint]**.
+In summary, our **findings support** the IAS as a **valid self-report measure** of self-perceived interoceptive accuracy, with **expected** associations with **other** measures. However, our findings **question its original structure, suggesting that a refined 14-item version with seven correlated item pairs corresponding to intuitive bodily domains reproduces the associations of the original total score while offering domain-specific information, pending confirmation in independent samples. We therefore recommend reporting the IAS-14 total score alongside the pair scores.** 
+More broadly, our results highlight the value of **considering specific bodily domains alongside overall scores when measuring self-perceived interoceptive accuracy**, and underscore the need for targeted scale refinement and the development of **multimodal, context-sensitive** interoception measures, **such as the Multimodal Interoception Questionnaire [Mint; @makowski2025mint]**.
 
 # References
 
@@ -888,7 +888,7 @@ pr |>
 ```{r}
 #| label: tbl-pairs
 #| tbl-cap: "Associations of the Seven IAS Item Pairs With Dispositional Measures."
-#| apa-note: "Standardised coefficients [95% CI] from the mixed models described in the Study 2 Data Analysis; each pair score is the mean of its two items. Measures are listed in the order of @fig-correlations. * FDR-corrected *p* < .05 (Benjamini–Hochberg, across all 688 coefficients). *k* = number of samples; *N* = number of participants."
+#| apa-note: "Standardised coefficients [95% CI] from the mixed models described in the Study 2 Data Analysis; each pair score is the mean of its two items. Measures are listed in the order of Figure 4. * FDR-corrected *p* < .05 (Benjamini–Hochberg, across all 688 coefficients). *k* = number of samples; *N* = number of participants."
 #| error: false
 #| warning: false
 
@@ -943,7 +943,7 @@ readRDS("../../analysis/figures/tableS_pairs.rds") |>
 ```{r}
 #| label: tbl-ias14
 #| tbl-cap: "Associations of the Original IAS Total and the IAS-14 Total With Dispositional Measures."
-#| apa-note: "Standardised coefficients [95% CI] from the mixed models described in the Study 2 Data Analysis. The original total is the mean of all administered items; the IAS-14 total is the mean of the 14 items retained in Study 1 (in samples without the Blood sugar or Cough item, the mean of the available retained items). Measures are listed in the order of @fig-correlations. * FDR-corrected *p* < .05 (Benjamini–Hochberg; original total corrected across all 688 coefficients, IAS-14 total corrected across its 86 coefficients). *k* = number of samples; *N* = number of participants."
+#| apa-note: "Standardised coefficients [95% CI] from the mixed models described in the Study 2 Data Analysis. The original total is the mean of all administered items; the IAS-14 total is the mean of the 14 items retained in Study 1 (in samples without the Blood sugar or Cough item, the mean of the available retained items). Measures are listed in the order of Figure 4. * FDR-corrected *p* < .05 (Benjamini–Hochberg; original total corrected across all 688 coefficients, IAS-14 total corrected across its 86 coefficients). *k* = number of samples; *N* = number of participants."
 #| error: false
 #| warning: false
 
