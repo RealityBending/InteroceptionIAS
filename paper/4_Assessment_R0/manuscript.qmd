@@ -199,6 +199,7 @@ Convergence is also **weak among behavioural tasks themselves**.
 <!-- Introducing the IAS -->
 
 Focusing on self-perceived *accuracy* **(i.e., individuals’ beliefs about how accurately they detect internal sensations)**, the Interoceptive Accuracy Scale [IAS, @murphy2020testing] is a recently developed measure with rapidly growing popularity.
+**It was developed within a framework that separates what is measured (attention vs. accuracy) from how it is measured [self-report vs. performance, @murphy2020testing], in contrast to models that merge self-reported attention and accuracy into a single dimension [@garfinkel2015knowing; @khalsa2018interoception; @suksasilp2022towards], and consistent with the more recent hierarchical framework of @desmedt2025discrepancies, which likewise distinguishes interoceptive dimensions from the instruments used to measure them. Within this framework, the IAS targets interoceptive detection (a subfactor of interoceptive sensing, corresponding to what @garfinkel2015knowing termed interoceptive accuracy) across multiple bodily domains, although, as a self-report, it assesses beliefs about detection rather than detection itself.**
 **Such a distinction is warranted, as individuals may report attending closely to bodily signals while recognising that their perception of those signals is inaccurate.**
 **This positions the IAS as one of the few tools** specifically designed to assess **self-perceived interoceptive accuracy**, marking a conceptual advance in interoceptive measurement.
 
