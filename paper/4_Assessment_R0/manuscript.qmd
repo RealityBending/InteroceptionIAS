@@ -184,7 +184,7 @@ Although using self-report questionnaires to measure deeply embodied functions m
 For instance, **self-report questionnaires correlate weakly or not at all with behavioural tasks used to index cardiac interoceptive accuracy, such as the Heartbeat Counting Task** [HCT, @schandry1981heart] **and the Heartbeat Detection Task** [HDT, @kleckner2015methodological]**, even when both are intended to capture the same dimension (e.g., self-reported vs. task-based accuracy)**[@murphy2020testing; @brand2023; @arslanova2022].
 Convergence is also **weak among behavioural tasks themselves**. 
 **For instance, the HCT and HDT rely on different processes and show weak or no intercorrelations [@brand2023; @hickman2020relationship; @Desmedt2023accuracy; @legrand2022heart]**. 
-**Accuracy also does not generalise across bodily axes, with performance on cardiac and respiratory tasks unrelated [@garfinkel2016interoceptive; @banellis2026interoceptive].**
+**Finally, convergence is weak even when tasks designed to measure the same dimension target different bodily axes [e.g., task-based cardiac and respiratory accuracy are unrelated, @garfinkel2016interoceptive; @banellis2026interoceptive].**
 
 <!-- Weak correlations between questionnaires -->
 **Questionnaires labelled as measuring** interoceptive sensibility, the self-reported tendency to focus on (with or without correctly detecting) internal sensations [@garfinkel2015knowing; @khalsa2018interoception], **illustrate this further**.
@@ -199,23 +199,22 @@ Convergence is also **weak among behavioural tasks themselves**.
 <!-- Introducing the IAS -->
 
 Focusing on self-perceived *accuracy* **(i.e., individuals’ beliefs about how accurately they detect internal sensations)**, the Interoceptive Accuracy Scale [IAS, @murphy2020testing] is a recently developed measure with rapidly growing popularity.
-**It was developed within a framework that separates what is measured (attention vs. accuracy) from how it is measured [self-report vs. performance, @murphy2020testing], in contrast to models that merge self-reported attention and accuracy into a single dimension [@garfinkel2015knowing; @khalsa2018interoception; @suksasilp2022towards], and consistent with the more recent hierarchical framework of @desmedt2025discrepancies, which likewise distinguishes interoceptive dimensions from the instruments used to measure them. Within this framework, the IAS targets interoceptive detection (a subfactor of interoceptive sensing, corresponding to what @garfinkel2015knowing termed interoceptive accuracy) across multiple bodily domains, although, as a self-report, it assesses beliefs about detection rather than detection itself.**
-**Such a distinction is warranted, as individuals may report attending closely to bodily signals while recognising that their perception of those signals is inaccurate.**
-**This positions the IAS as one of the few tools** specifically designed to assess **self-perceived interoceptive accuracy**, marking a conceptual advance in interoceptive measurement.
+**It was developed within a framework that separates what is measured (attention vs. accuracy) from how it is measured [self-report vs. performance, @murphy2020testing], in contrast to models that merge self-reported attention and accuracy into a single dimension [@garfinkel2015knowing; @khalsa2018interoception; @suksasilp2022towards]. Separating attention from accuracy is warranted, as individuals may report attending closely to bodily signals while recognising that their perception of those signals is inaccurate. The more recent hierarchical framework of @desmedt2025discrepancies also treats attention and accuracy as separate dimensions, and does not equate a dimension with any single instrument used to measure it. Within this framework, the IAS targets interoceptive detection (a subfactor of interoceptive sensing) across multiple bodily domains, although, as a self-report, it assesses beliefs about detection rather than detection itself.**
+**The IAS is thus one of the few tools** specifically designed to assess **self-perceived interoceptive accuracy**, marking a conceptual advance in interoceptive measurement.
 
-The IAS comprises 21 Likert-scale items assessing perceived **accuracy for a range of bodily signals, each item targeting a different one**, such as respiration (*"I can always accurately perceive when I am breathing fast"*), heart (*"I can always accurately perceive when my heart is beating fast"*), skin (*"I can always accurately perceive when something is going to be ticklish"*), arousal or bodily functions like coughing (*"I can always accurately perceive when I am going to cough"*) or urinating (*"I can always accurately perceive when I need to urinate"*). 
+The IAS comprises 21 Likert-scale items assessing perceived **accuracy across bodily systems**, such as respiration (*"I can always accurately perceive when I am breathing fast"*), heart (*"I can always accurately perceive when my heart is beating fast"*), skin (*"I can always accurately perceive when something is going to be ticklish"*), arousal or bodily functions like coughing (*"I can always accurately perceive when I am going to cough"*) or urinating (*"I can always accurately perceive when I need to urinate"*). 
 Its items **thus refer to concrete bodily signals, albeit subjectively reported. In contrast,** other popular questionnaires such as the MAIA-2 include broader metacognitive items (e.g., “I trust my body sensations”; Trusting) and subscales capturing attentional control (Not-Distracting) and emotional reactions to bodily discomfort (Not-Worrying).
 
 <!-- IAS structure  -->
-The original IAS validation study suggested a two-factor structure: one reflecting the perception of interoceptive signals (urinate, hungry, defecate, thirsty, pain, heart, taste, breathing, temperature, muscles, affective touch, vomit, sexual arousal), and another comprising signals difficult to perceive through interoception alone or reflecting socially unacceptable functions (itch, tickle, cough, burp, bruise, blood sugar, sneeze, wind). The authors highlight the imperfect fit of this solution [@murphy2020testing, p. 127], with subsequent studies identifying different optimal structures. Specifically, @brand2023 reported a 1-factor solution as best fit, whereas @lin2023 and @campos2021 found bifactor solutions [i.e., one general factor above lower-level factors, @rodriguez2016evaluating]. Using Exploratory Factor Analysis (EFA), and constraining the solution to two factors, @koike2023 identified a different 2-factor structure distinguishing cutaneous (e.g., itching, tickling, affective touch, muscle sensations) from visceral sensations (e.g., hunger, thirst, heartbeat, breathing). **In a Dutch sample, @mulder2026reliability identified four factors, although this solution fitted poorly in confirmatory analysis. Resolving this structure matters beyond psychometrics: @desmedt2025discrepancies recommend specifying the bodily domain assessed unless measures converge across domains, so whether IAS items reflect one dimension or several domain-specific ones bears directly on how its scores should be interpreted.**
-<!-- **With each item targeting a different bodily signal, the IAS is well placed to test whether self-perceived accuracy reflects a single general ability or a set of domain-specific appraisals, a question its inconsistent factor structure has left unresolved.** -->
+The original IAS validation study suggested a two-factor structure: one reflecting the perception of interoceptive signals (urinate, hungry, defecate, thirsty, pain, heart, taste, breathing, temperature, muscles, affective touch, vomit, sexual arousal), and another comprising signals difficult to perceive through interoception alone or reflecting socially unacceptable functions (itch, tickle, cough, burp, bruise, blood sugar, sneeze, wind). The authors highlight the imperfect fit of this solution [@murphy2020testing, p. 127], with subsequent studies identifying different optimal structures. Specifically, @brand2023 reported a 1-factor solution as best fit, whereas @lin2023 and @campos2021 found bifactor solutions [i.e., one general factor above lower-level factors, @rodriguez2016evaluating]. Using Exploratory Factor Analysis (EFA), and constraining the solution to two factors, @koike2023 identified a different 2-factor structure distinguishing cutaneous (e.g., itching, tickling, affective touch, muscle sensations) from visceral sensations (e.g., hunger, thirst, heartbeat, breathing). **Finally, in a Dutch sample, @mulder2026reliability identified four factors, although this solution fitted poorly in confirmatory analysis.**
+<!-- Resolving this structure matters beyond psychometrics: @desmedt2025discrepancies recommend specifying the bodily domain assessed unless measures converge across domains, so whether IAS items reflect one dimension or several domain-specific ones bears directly on how its scores should be interpreted. -->
 
 Beyond factor structure, discussion has also concerned the specificity of individual IAS items. For instance, @murphy2020testing note that while some items measure direct interoceptive signals (e.g., cardioception), others capture phenomena detectable through non-interoceptive means (e.g., "bruising" via skin discoloration; p. 119). @lin2023 identify several psychometric limitations, including five locally dependent item pairs and three items (touch, blood sugar, bruise) with high difficulty and low discrimination, suggesting further refinement is needed. Localisation issues also arose, with "itch" and "tickle" mapping to the same Chinese character and thus collapsed into a single item [@lin2023]. @campos2021 further suggested the IAS is predominantly unidimensional, with all items except "tickle" reflecting a general factor.
 
 <!-- Relationship with other interoception measures -->
 
 **Regarding convergent validity, the IAS correlates positively with the total MAIA score** [@gaggero2021] **and with most MAIA-2 subscales, except Not-Distracting and Not-Worrying** [@brand2023], **two subscales only weakly related to the general factor underlying the others** [@ferentzi2021examining].
-Comparisons with the BPQ body awareness **subscale,**<!-- classified both as a measure of interoceptive sensibility** [@garfinkel2015knowing] **and of interoceptive attention** [@murphy2020testing; @suksasilp2022towards]-->, have been mixed, with studies reporting small positive [@brand2023; @koike2023; @gaggero2021], small negative [@lin2023], positive quadratic [@campos2021], or no correlations [@murphy2020testing; @gabriele2022dissociations], **possibly because participants differ in whether they interpret its items as referring to attention or to accuracy** [@gabriele2022dissociations].
+Comparisons with the BPQ body awareness **subscale,**<!-- classified both as a measure of interoceptive sensibility** [@garfinkel2015knowing] **and of interoceptive attention** [@murphy2020testing; @suksasilp2022towards]--> have been mixed, with studies reporting small positive [@brand2023; @koike2023; @gaggero2021], small negative [@lin2023], positive quadratic [@campos2021], or no correlations [@murphy2020testing; @gabriele2022dissociations], **possibly because participants differ in whether they interpret its items as referring to attention or to accuracy** [@gabriele2022dissociations].
 **The IAS also correlates positively with four of the five subscales of the Five Facet Mindfulness Questionnaire** [@baer2006using; @brand2023; @koike2023] **and with the interoceptive awareness subscale of the Eating Disorder Inventory** [EDI-IA, @lin2023], **and negatively with** the Interoceptive Confusion Questionnaire [ICQ, @brewer2016alexithymia; @brand2023; @murphy2020testing].
 Finally, **the IAS correlates only weakly with the Interoceptive Attention Scale** [IATS, @gabriele2022dissociations; @lin2023; @koike2023], **whose items parallel those of the IAS but concern attention rather than accuracy, supporting the distinction between the two.**
 
@@ -223,13 +222,13 @@ Finally, **the IAS correlates only weakly with the Interoceptive Attention Scale
 
 **Beyond other interoception questionnaires, higher IAS scores are associated with lower alexithymia** [@murphy2020testing; @campos2021; @brand2023; @koike2023; @lin2023] **and fewer somatic and depressive symptoms** [@brand2023; @koike2023; @lin2023], **and with lower anxiety and neuroticism** [@brand2023] **and higher self-esteem** [@murphy2020testing]. **The IAS is, in turn, only weakly related to performance on objective interoceptive tasks** [@murphy2020testing; @brand2023]. 
 **The link with alexithymia should nonetheless be interpreted with caution, as associations between interoception and alexithymia vary across interoceptive dimensions and alexithymia facets** [@trevisan2019meta; @vanbael2024systematic].
-**Taken together, these findings fit the pattern expected if the IAS assesses beliefs about how accurately one detects bodily signals: positive correlations with questionnaires labelled as measuring related beliefs, negative correlations with those indexing difficulty recognising bodily states, only weak associations with measures of interoceptive attention and task performance, and negative associations with alexithymia and with depressive and somatic symptoms.**
+**Taken together, these findings fit the pattern expected if the IAS assesses beliefs about how accurately one detects bodily signals: positive associations with questionnaires labelled as measuring related beliefs, negative associations with those indexing difficulty recognising bodily states, only weak associations with measures of interoceptive attention and task performance, and negative associations with alexithymia and with depressive and somatic symptoms.**
 **Nonetheless, given the unresolved factor structure and the problems with individual items described above,** further refinement is needed.
 
 <!-- current study -->
 Given increasing interest in interoception across psychology and neuroscience, and the growing use of the IAS, careful scrutiny of this novel measure of **self-perceived** interoceptive accuracy is warranted. 
 Therefore, the present **paper has two aims**. 
-First (Study 1), we clarify the structure of the IAS using a mega-analytic approach that aggregates existing datasets and re-analyses them at the raw-data level. **Pooling raw data provides the power to compare competing structures across samples. Moreover, all previous solutions were derived from factor-analytic methods** [@murphy2020testing; @campos2021; @brand2023; @lin2023; @koike2023]**, which assume that item covariation arises from latent factors, an assumption that locally dependent item pairs** [@lin2023] **may violate [@christensen2023unique]. We therefore complement factor analysis with two methods that do not make this assumption: exploratory graph analysis (EGA), which identifies communities of closely associated items, and hierarchical clustering analysis (HCA), which shows how items merge into progressively larger clusters, from item pairs to broader groupings. A structure that converges across methods does not depend on any one set of assumptions.**
+First (Study 1), we clarify the structure of the IAS using a mega-analytic approach that aggregates existing datasets and re-analyses them at the raw-data level. **Pooling raw data provides the power to compare competing structures across samples. Moreover, all previous solutions were derived from factor-analytic methods  [@murphy2020testing; @campos2021; @brand2023; @lin2023; @koike2023], which assume that item covariation arises from latent factors, an assumption that locally dependent item pairs [@lin2023] may violate [@christensen2023unique]. We therefore complement factor analysis with two methods that do not make this assumption: exploratory graph analysis (EGA), which identifies communities of closely associated items, and hierarchical clustering analysis (HCA), which shows how items merge into progressively larger clusters, from item pairs to broader groupings. A structure that converges across methods does not depend on any one set of assumptions.**
 **Second (Study 2), we evaluate the construct validity of the IAS by pooling the same datasets to test whether its associations follow the pattern expected. We examine associations with other interoception measures, alexithymia, mood, personality, psychopathological and neurodevelopmental traits, and belief systems, thereby situating the IAS within the broader landscape of interoceptive questionnaires.**
 
 # Study 1
@@ -240,7 +239,7 @@ Study 1 re-analyses the factor structure of the IAS using raw data across **23 d
 
 ### Datasets
 
-We searched papers citing the original IAS validation paper [@murphy2020testing], identifying *293* (as of **3 October 2026**). Inclusion required open-access raw data with individual IAS item scores; datasets shared directly by authors were also included. Consequently, **23** datasets were used, **comprising 27 samples (three datasets included several samples), including four from unpublished studies** (see @tbl-table1),, totaling **35,644** participants (Mean **age** = **47.4** $\pm$ **18.2**, **69.4**\% Female). **Overall, of the 23,701 people with ethnicity data (10 samples), 92.2% are White, 2.9% Asian, 2.1% Mixed, 1.5% Black, 0.6% Other, 0.5% Hispanic/Latino and 0.3% Middle Eastern/North African.**
+We searched papers citing the original IAS validation paper [@murphy2020testing], identifying *293* (as of **3 October 2026**). Inclusion required open-access raw data with individual IAS item scores; datasets shared directly by authors were also included. Consequently, **23** datasets were used, **comprising 27 samples, including four from unpublished studies** (see @tbl-table1), totaling **35,644** participants (Mean **age** = **47.4** $\pm$ **18.2**, **69.4**\% Female). **Overall, of the 23,701 people with ethnicity data (10 samples), 92.2% are White, 2.9% Asian, 2.1% Mixed, 1.5% Black, 0.6% Other, 0.5% Hispanic/Latino and 0.3% Middle Eastern/North African.**
 **The study was not pre-registered.**
 
 <!-- Note: this table is generated during data analysis -->
@@ -248,12 +247,13 @@ We searched papers citing the original IAS validation paper [@murphy2020testing]
 ::: landscape 
 
 ```{r}
+#| error: false
+#| warning: false
 #| label: tbl-table1
 #| tbl-cap: "Description of the samples used in Study 1 mega-analysis."
 #| apa-note: "*Information taken from the sample description of relevant paper rather than recomputed. Samples 10–12 used analogue scales and were rescaled from a 0–1 range to a 1–5 scale to ensure comparability with the other samples. †In the Japanese IAS used in Sample 23, the Blood sugar item was replaced by \"tired\" [@koike2023]; this item was therefore not used."
 ##| apa-twocolumn: true
-#| error: false
-#| warning: false
+
 
 library(flextable)
 set_flextable_defaults(font.size = 11)
@@ -286,7 +286,7 @@ We then tested for "redundant" items (e.g., due to multicollinearity or local de
 <!-- EGA -->
 **EGA treats items as nodes in a network, linked by their associations, and identifies communities of closely connected items, analogous to factors [@golino2017exploratory; @christensen2021equivalency]. It also estimates the stability of this structure [@golino2020investigating] and recovers the number of dimensions more accurately than traditional methods in complex structures [@jimenez2023dimensionality].** 
 We used the EGAnet package [@christensen2021estimating] to fit a hierarchical EGA **using the Louvain community detection algorithm (most common solution across 1,000 runs).**
-**Item stability was assessed with bootstrap EGA (500 resamples) as the proportion of resamples in which an item was assigned to its empirical community; values below .70 indicated an unstable item [@christensen2021estimating].**
+**Item stability was assessed with bootstrap EGA (500 resamples) as the proportion of resamples in which an item was assigned to its empirical community with values below .70 indicated an unstable item [@christensen2021estimating].**
 
 <!-- Factor Analysis -->
 **EFA was included for continuity with previous IAS studies. The number of factors was determined with the** Method Agreement Procedure [@ludecke2021performance], **a consensus approach applying multiple estimation methods concurrently, and specified in each EFA, estimated with minimum residuals and oblimin rotation [*parameters*, @ludecke2020extracting; *psych*, @revelle2024psych].**
@@ -298,7 +298,7 @@ We used the EGAnet package [@christensen2021estimating] to fit a hierarchical EG
 
 <!-- CFA -->
 Item selection **was done in two steps.** 
-**Items flagged by the UVA were removed first. Further items were removed when the HCA and EGA converged: the item did not form a reciprocal pair in the HCA (i.e., it and its most strongly correlated item were not each other’s strongest correlate) and was unstable in the EGA in several individual samples. EFA loadings served as corroborating evidence. The analyses were then re-run on the retained items.**
+**Items flagged by the UVA were removed first. Further items were removed when the HCA and EGA converged: the item did not form a reciprocal pair in the pooled HCA (i.e., it and its most strongly correlated item were not each other’s strongest correlate) and was unstable in the EGA in most individual samples. The HCA was applied to the pooled data, which give the most precise estimate of how items correlate. EGA stability was assessed in individual samples, as it indicates whether an item behaves consistently across samples. EFA loadings served as corroborating evidence.** The analyses were then re-run on the retained items.**
 **Finally**, various solutions (e.g., adding general factors) were compared using Confirmatory Factor Analysis (CFA). **CFA used robust maximum likelihood [MLR, *lavaan*, @rosseel2012lavaan], to account for non-normality and because three samples used continuous (analogue) scales.**
 **Model fit was evaluated with the robust Comparative Fit Index (CFI), Tucker-Lewis Index (TLI) and Root Mean Square Error of Approximation (RMSEA, with 90% CI), the Standardized Root Mean Square Residual (SRMR) as an absolute fit index, and the Bayesian information criterion (BIC). The chi-square (χ²) test is reported for completeness only, as it is significant for virtually any model at this sample size.**
 Of note, datasets with missing items were excluded from analyses requiring the complete set of scale items.
@@ -365,7 +365,7 @@ HCA and EGA yielded highly consistent results, identifying seven stable item pai
 
 <!-- CFA -->
 We used CFA to fit and compare candidate structures from the previous analyses: a 1-factor (G-model), 3-factor (EFA), 3+1 (EFA + general factor), 5-factor (HCA), 5+1 (HCA + general factor), 7-factor (EGA), and 7+1 (EGA + general factor) model **(item composition in @tbl-cfa-models)**.
-**In the pooled data, the 7-factor EGA model provided the best fit on all indices (including the BIC, which penalises additional parameters) followed by the 7-factor + general factor model; the remaining models fitted poorly (CFI ≤ .909, RMSEA ≥ .078).**
+**In the pooled data, the 7-factor EGA model provided the best fit on all indices (including the BIC, which penalises additional parameters) followed by the 7-factor + general factor model and the remaining models fitted poorly (CFI ≤ .909, RMSEA ≥ .078).**
 
 ::: landscape 
 
@@ -404,7 +404,7 @@ Across individual datasets, the 7-factor **model had the lowest BIC** in 11 of t
 ## Sensitivity analyses 
 
 **Sensitivity analyses indicated that the pooled results were largely not driven by individual datasets.**
-**When each dataset was left out in turn, the 7-factor model remained the best-fitting model in all 25 refits, and the pooled EGA recovered all seven pairs in every refit. The pooled HCA recovered the other six pairs in every refit, but Bruise–Blood sugar formed a reciprocal pair in only 7 of the 25 refits (one per sample with all 14 retained items): "bruise" correlated marginally more strongly with "pain" than with "blood sugar" (both *r* = .38), whereas "pain" correlated most strongly with "muscles" (@tbl-loo).**
+**When each dataset was left out in turn, the 7-factor model remained the best-fitting model in all 25 refits, and the pooled EGA recovered all seven pairs in every refit. The pooled HCA recovered the other six pairs in every refit, but Bruise–Blood sugar formed a reciprocal pair in only 7 of the 25 refits: "bruise" correlated marginally more strongly with "pain" than with "blood sugar" (both *r* = .38), whereas "pain" correlated most strongly with "muscles" (@tbl-loo).**
 **The pooled EFA flagged the same items in every refit except the one without Sample 9 (@tbl-loo-efa).**
 **Within individual samples, EGA recovered the pairs in 89\% of pair–sample combinations and HCA in 68\%, with less consistent recovery for Muscles–Pain and especially Bruise–Blood sugar, and in smaller samples (@tbl-pair-recovery).**
 **Finally, constraining loadings to equality across datasets in a multigroup CFA did not reduce fit, supporting metric invariance, although some small datasets produced improper solutions (@tbl-multigroup).**
@@ -415,7 +415,7 @@ Across individual datasets, the 7-factor **model had the lowest BIC** in 11 of t
 Study 1 **evaluated the structure of the IAS in a mega-analysis of 23 datasets (over 35,000 participants), comparing factor-analytic (EFA, CFA), clustering (HCA) and network (EGA) methods across pooled and individual datasets.**
 
 <!-- Item pairs and optimal structure -->
-Seven item pairs (Hungry–Thirsty, Bruise–Blood sugar, Urinate–Defecate, Muscles–Pain, Breathing–Heart, Cough–Sneeze, Wind–Burp) emerged **in the HCA and EGA** in the pooled data **and in most individual samples (EFA grouped them into broader factors)**, yielding a refined 14-item IAS **that fitted better than alternative models in the pooled data and in most samples. This structure does not appear to be an artefact of pooling: it did not depend on any single dataset, loadings were invariant across datasets, and it was recovered within most individual datasets. Replication was, however, broad rather than perfect, particularly in small samples and for Muscles–Pain and Bruise–Blood sugar ("bruise" was almost as strongly associated with "pain"), so these pairs should be confirmed in independent samples. Thus, responses to the IAS appear to be organised around** specific bodily sensations, both directly felt and inferred or anticipatory (e.g., Bruise–Blood sugar), **rather than reflecting only a single, broad self-perceived accuracy.**
+Seven item pairs (Hungry–Thirsty, Bruise–Blood sugar, Urinate–Defecate, Muscles–Pain, Breathing–Heart, Cough–Sneeze, Wind–Burp) emerged **in the HCA and EGA** in the pooled data **and in most individual samples (EFA grouped them into broader factors)**, yielding a refined 14-item IAS **that fitted better than alternative models in the pooled data and in most samples. This structure does not appear to be an artefact of pooling: it did not depend on any single dataset, loadings were invariant across datasets, and it was recovered within most individual datasets. Replication was, however, broad rather than perfect, particularly in small samples and for Muscles–Pain and Bruise–Blood sugar, so these pairs should be confirmed in independent samples. Thus, responses to the IAS appear to be organised around** specific bodily sensations, both directly felt and inferred or anticipatory (e.g., Bruise–Blood sugar), **rather than reflecting only a single, broad self-perceived accuracy.**
 
 <!-- Removed items -->
 <!-- **The seven removed items were all excluded on statistical grounds. Post hoc, however, five (taste, tickle, affective touch, temperature, itch) involve signals sensed partly at the skin or through the classical senses, which fall outside the definition adopted here [@desmedt2025discrepancies] but within broader, pathway-based ones [e.g., @khalsa2018interoception], possibly explaining their poor performance. Two retained items share this issue: pain can combine exteroceptive and interoceptive processing [@desmedt2025discrepancies, p. 88], and bruises are often detected by sight [@murphy2020testing, p. 119].** -->
@@ -457,7 +457,8 @@ The Bermond–Vorst Alexithymia Questionnaire [BVAQ, @vorst2001validity] consist
 <!-- Mood and Anxiety -->
 #### Mood**, Anxiety and Somatic Symptom** Measures
 
-Scores from depression**, anxiety and somatic symptom** measures were included due to their established associations with interoception [@khalsa2018interoception]**, including lower IAS scores [@brand2023; @koike2023; @lin2023]**; namely the Patient Health Questionnaire-4 [PHQ-4, @kroenke2009ultra], the Patient Health Questionnaire-15 [PHQ-15, @kroenke2002phq], the Patient Health Questionnaire-9 [PHQ-9, @kroenke2001phq], the Short Mood and Feelings Questionnaire [MFQ, @angold1995development], the Beck Depression Inventory-II [BDI-II, @beck1996beck], the State–Trait Anxiety Inventory Trait Version [STAI-T, @spielberger1970manual; and STAIT-5, @zsido2020development], the Generalized Anxiety Disorder Scale [GAD-7, @spitzer2006brief], General Anxiety Disorder-2 [GAD-2, @kroenke2007anxiety, obtained from the PHQ-4]**, the Somatic Symptom Scale-8 [SSS-8, @gierk2014somatic], the depression and anxiety subscales of the Depression Anxiety Stress Scales-21 [DASS-21, @lovibond1995structure], the Positive and Negative Affect Schedule [PANAS, @watson1988development], the Liebowitz Social Anxiety Scale [LSAS, @liebowitz1987social], and the Anxiety Sensitivity Index-3 [ASI-3, @taylor2007robust]**.
+Scores from depression**, anxiety and somatic symptom** measures were included due to their established associations with interoception [@khalsa2018interoception]**, including lower IAS scores [@brand2023; @koike2023; @lin2023]**. 
+Namely, the Patient Health Questionnaire-4 [PHQ-4, @kroenke2009ultra], the Patient Health Questionnaire-15 [PHQ-15, @kroenke2002phq], the Patient Health Questionnaire-9 [PHQ-9, @kroenke2001phq], the Short Mood and Feelings Questionnaire [MFQ, @angold1995development], the Beck Depression Inventory-II [BDI-II, @beck1996beck], the State–Trait Anxiety Inventory Trait Version [STAI-T, @spielberger1970manual; and STAIT-5, @zsido2020development], the Generalized Anxiety Disorder Scale [GAD-7, @spitzer2006brief], General Anxiety Disorder-2 [GAD-2, @kroenke2007anxiety, obtained from the PHQ-4]**, the Somatic Symptom Scale-8 [SSS-8, @gierk2014somatic], the depression and anxiety subscales of the Depression Anxiety Stress Scales-21 [DASS-21, @lovibond1995structure], the Positive and Negative Affect Schedule [PANAS, @watson1988development], the Liebowitz Social Anxiety Scale [LSAS, @liebowitz1987social], and the Anxiety Sensitivity Index-3 [ASI-3, @taylor2007robust]**.
 
 <!-- 
 The Beck Depression Inventory-II [BDI-II, @beck1996beck] is a 21-item measure of depressive symptom severity, including psychological (e.g., guilt) and physiological (e.g., loss of energy) components. Items are rated on a 4-point scale (e.g., "I feel sad much of the time").
@@ -525,7 +526,7 @@ Akin to a meta-analytic framework, datasets were treated as clusters (random gro
 <!-- When models failed to converge, a reduced structure with random intercepts only will be used.  -->
 
 <!-- Extraction of parameters -->
-From each fitted model, we extracted standardised regression coefficients (interpretable as a correlation index), and 95\% confidence intervals (additional details on *p*-values, convergence status, and sample sizes are available in the GitHub repository). Results are summarized in @fig-correlations (pair-level coefficients in @tbl-pairs)**; in the text, β refers to the IAS total score, with the range across the seven pairs where relevant. Lastly, the number of samples (*k*) and participants (*N*) contributing to each association are reported in the text.**
+From each fitted model, we extracted standardised regression coefficients (interpretable as a correlation index), and 95\% confidence intervals (additional details on *p*-values, convergence status, and sample sizes are available in the GitHub repository). Results are summarized in @fig-correlations **(pair-level coefficients in @tbl-pairs)** where β refers to the IAS total score, with the range across the seven pairs where relevant. **Lastly, the number of samples (*k*) and participants (*N*) contributing to each association are reported in @tbl-pairs and @tbl-ias14, however associations based on a single sample are identified in the text.**
 
 
 <!-- Note that for Participants identifying as "Other" will be excluded from analyses due to limited representation. -->
@@ -543,53 +544,50 @@ knitr::include_graphics("../../analysis/figures/Figure3.png")
 ```
 
 ### Demographics
-Age **(*k* = 24, *N* = 33,638)** showed consistent positive standardised associations with the **IAS total (β = .18) and all seven pairs (β = .07 to .17)**, with all effects significant. Gender **(*k* = 24, *N* = 33,158)** **was negligibly associated with the IAS total** (β = **−.07**) and was only significant for **the IAS total and** the Hungry–Thirsty, Wind–Burp, and Urinate–Defecate pairs.
+Age showed consistent positive standardised associations with the **IAS total (β = .18) and all seven pairs (β = .07 to .17)**, with all effects significant. Gender **was negligibly associated with the IAS total** (β = **−.07**) and was only significant for **the IAS total and** the Hungry–Thirsty, Wind–Burp, and Urinate–Defecate pairs.
 
 ### Interoception and Interoception Related Measures
-MAIA subscales **(*k* = 10–13, *N* = 4,368–5,612)** showed **small to moderate** positive standardised associations with the **IAS total**. **Noticing (β = .39), Trusting (β = .37) and Attention Regulation (β = .37) had the strongest associations, followed by Emotional Awareness (β = .30), Self-Regulation (β = .27) and Body Listening (β = .26)**, all significant. Effects were generally strongest for the **IAS total**, except for Body Listening, which peaked for the Bruise–Blood sugar pair. Not Distracting was significant only for the **IAS total**, Hungry–Thirsty, Bruise–Blood sugar and the Muscles–Pain pairs, **with negligible to small coefficients** (β = **.06 to .12**). Not Worrying was significant only for the **IAS total** and the Hungry–Thirsty, **Wind–Burp** and Urinate–Defecate pairs (β = **.05 to .11**).
+MAIA subscales showed **small to moderate** positive standardised associations with the **IAS total**. **Noticing (β = .39), Trusting (β = .37) and Attention Regulation (β = .37) had the strongest associations, followed by Emotional Awareness (β = .30), Self-Regulation (β = .27) and Body Listening (β = .26)**, all significant. Effects were generally strongest for the **IAS total**, except for Body Listening, which peaked for the Bruise–Blood sugar pair. Not Distracting was significant only for the **IAS total**, Hungry–Thirsty, Bruise–Blood sugar and the Muscles–Pain pairs, **with negligible to small coefficients** (β = **.06 to .12**). Not Worrying was significant only for the **IAS total** and the Hungry–Thirsty, **Wind–Burp** and Urinate–Defecate pairs (β = **.05 to .11**).
 
-The BPQ's Autonomic Reactivity subscale **(*k* = 2, *N* = 1,329)** was negatively associated **with the IAS total (β = −.26) and the item pairs (β = −.25 to −.03)**, reaching significance for all pairs except Bruise–Blood sugar and Breathing–Heart. In contrast, the Body Awareness subscale of the BPQ **(*k* = 8, *N* = 4,128)** was positive and significant **for the IAS total (β = .23) and all pairs (β = .11 to .20).**
-**In contrast, IATS (*k* = 8, *N* = 3,791) was unrelated to the IAS total (β = .02) and was significant for only two pairs (pairs = −.09 to .11), while the ICQ (*k* = 2, *N* = 1,262) was moderately negatively associated with all IAS scores (β = −.49; pairs = −.35 to −.20).**
+The BPQ's Autonomic Reactivity subscale was negatively associated **with the IAS total (β = −.26) and the item pairs (β = −.25 to −.03)**, reaching significance for all pairs except Bruise–Blood sugar and Breathing–Heart. In contrast, the Body Awareness subscale of the BPQ was positive and significant **for the IAS total (β = .23) and all pairs (β = .11 to .20).**
+**In contrast, IATS was unrelated to the IAS total (β = .02) and was significant for only two pairs (pairs = −.09 to .11), while the ICQ was moderately negatively associated with all IAS scores (β = −.49; pairs = −.35 to −.20).**
 
-**The remaining interoception measures were each available in a single sample. ISQ (*k* = 1, *N* = 393) showed the strongest (large) negative association with the IAS total (β = −.55; pairs = −.54 to −.18), followed by the NIES (*k* = 1, *N* = 519; β = −.26; pairs = −.28 to −.08, significant for six pairs). Positive associations were found for EDI-2 (*k* = 1, *N* = 513; β = .42), BAQ (*k* = 1, *N* = 802; β = .41), PBCS (*k* = 1, *N* = 802; β = .28) and BRS (*k* = 1, *N* = 802; β = .24), all significant for the IAS total and all pairs, and for the Describing (β = .31) and Observing (β = .27) subscales of the FFMQ (*k* = 1, *N* = 522), significant for the IAS total and six and five pairs, respectively.**
+**The remaining interoception measures were each available in a single sample. ISQ showed the strongest (large) negative association with the IAS total (β = −.55; pairs = −.54 to −.18), followed by the NIES (β = −.26; pairs = −.28 to −.08, significant for six pairs). Positive associations were found for EDI-2 (β = .42), BAQ (β = .41), PBCS (β = .28) and BRS (β = .24), all significant for the IAS total and all pairs, and for the Describing (β = .31) and Observing (β = .27) subscales of the FFMQ, significant for the IAS total and six and five pairs, respectively.**
 
-**Alexithymia was negatively associated with the IAS total, but the strength of this association depended on the facet. The association was strongest for  TAS-20 difficulty identifying feelings (*k* = 8, *N* = 3,574; β = −.31) and the BVAQ cognitive dimension (*k* = 1, *N* = 814; β = −.31). It was intermediate for TAS-20 difficulty describing feelings (*k* = 8, *N* = 3,574; β = −.25), and weakest for TAS-20 externally oriented thinking (*k* = 7, *N* = 3,074; β = −.16), which were non-significant for Hungry–Thirsty and Bruise–Blood sugar. The BVAQ affective dimension (*k* = 1, *N* = 814) was unrelated to the IAS total (β = .04), except for a small positive association with Bruise–Blood sugar (β = .16).**
+**Alexithymia was negatively associated with the IAS total, but the strength of this association depended on the facet. The association was strongest for  TAS-20 difficulty identifying feelings (β = −.31) and and the BVAQ cognitive dimension (single sample; β = −.31)**. It was intermediate for TAS-20 difficulty describing feelings (β = −.25), and weakest for TAS-20 externally oriented thinking (β = −.16), which **was** non-significant for Hungry–Thirsty and Bruise–Blood sugar. The BVAQ affective dimension was unrelated to the IAS total (β = .04), except for a small positive association with Bruise–Blood sugar (β = .16).**
 
 ### Mood**, Anxiety and Somatic Symptom** Measures
-Depression (**five measures, *k* = 1–5, *N* = 106–2,484;** β = **−.13 to −.31**) and anxiety (**four measures, *k* = 1–6, *N* = 519–3,866;** β = **−.12 to −.28**) showed **mostly** consistent negative associations across the IAS **total** and its pairs, with the strongest effects observed for the Hungry–Thirsty **pair**. However, looking at specific measures revealed some differences.
+Depression (**five measures**, β = **−.13 to −.31**) and anxiety (**four measures**, β = **−.12 to −.28**) showed **mostly** consistent negative associations across the IAS **total** and its pairs, with the strongest effects observed for the Hungry–Thirsty **pair**. However, looking at specific measures revealed some differences.
 
-The MFQ **(*k* = 1, *N* = 106)** was largely non-significant except for a negative association with Breathing–Heart, while somatic concerns (PHQ-15; ***k* = 3, *N* = 2,747**) were **not significantly associated with the IAS total (β = −.19; pairs = −.22 to −.04), but were significant for** the Hungry–Thirsty, Bruise–Blood sugar, **Breathing–Heart** and Urinate–Defecate pairs.
+The MFQ **(one sample)** was largely non-significant except for a negative association with Breathing–Heart, while somatic concerns (PHQ-15) were **not significantly associated with the IAS total (β = −.19; pairs = −.22 to −.04), but were significant for** the Hungry–Thirsty, Bruise–Blood sugar, **Breathing–Heart** and Urinate–Defecate pairs.
 
-Other mood indices (PHQ-9, **_k_ = 5, _N_ = 2,484**; PHQ-4, **_k_ = 4, _N_ = 2,194**; GAD-7, **_k_ = 2, _N_ = 1,111**) showed negative associations with the IAS total (β = −.12 to −.26), though effects sometimes appeared only for specific pairs (e.g., PHQ-4 was significant for all pairs except Wind–Burp, Breathing–Heart **and Cough–Sneeze**).
+Other mood indices (PHQ-9, PHQ-4, GAD-7) showed negative associations with the IAS total (β = −.12 to −.26), though effects sometimes appeared only for specific pairs (e.g., PHQ-4 was significant for all pairs except Wind–Burp, Breathing–Heart **and Cough–Sneeze**).
 
-**Among the remaining mood measures, the DASS-21 (*k* = 1, *N* = 519) showed small negative associations with the IAS total for both depression (β = −.22; significant for six pairs) and anxiety (β = −.23; significant for five pairs). PANAS negative affect (*k* = 1, *N* = 396; β = −.32; pairs = −.29 to −.14) and positive affect (*k* = 1, *N* = 392; β = .30; pairs = .15 to .28) were associated with the IAS total and all pairs. Somatic symptoms (SSS-8; *k* = 2, *N* = 1,449) showed a negligible negative association with the IAS total (β = −.08), significant for only two pairs, whereas social anxiety (LSAS; *k* = 1, *N* = 103; β = −.12) and anxiety sensitivity (ASI-3; *k* = 1, *N* = 60; β = −.06) were not significantly associated with any IAS score, possibly reflecting their small samples.**
+**Among the remaining mood measures, each assessed in a single sample, the DASS-21 showed small negative associations with the IAS total for both depression (β = −.22; significant for six pairs) and anxiety (β = −.23; significant for five pairs). PANAS negative affect (β = −.32; pairs = −.29 to −.14) and positive affect (β = .30; pairs = .15 to .28) were associated with the IAS total and all pairs. Social anxiety (LSAS; β = −.12) and anxiety sensitivity (ASI-3; β = −.06) were not significantly associated with any IAS score, possibly reflecting their small samples. Somatic symptoms (SSS-8; two samples) showed a negligible negative association with the IAS total (β = −.08), significant for only two pairs.**
 
 
 ### Psychopathological and Neurodevelopmental Traits
 
-Psychopathological traits were generally negatively associated with the IAS scores. Detachment, Psychoticism, and Negative Affect **(PID-5; *k* = 1, *N* = 485)** demonstrated the most **consistent**, albeit **small**, negative associations with **the IAS total (β = −.13 to −.14)**, **largest for** the Hungry–Thirsty and Muscles–Pain pairs.
+Psychopathological traits**, each assessed in a single sample**, showed small and selective associations with IAS scores. Detachment, Psychoticism, and Negative Affect **(PID-5)** demonstrated the most **consistent**, albeit **small**, negative associations with **the IAS total (β = −.13 to −.14)**, **largest for** the Hungry–Thirsty and Muscles–Pain pairs. Other maladaptive traits were unrelated to IAS scores. Notably, Antagonism **(PID-5)** showed a significant positive association, limited to the Bruise–Blood sugar pair (β = .14), whereas Borderline Personality **(MSI-BPD)**, was uniquely negatively associated with Hungry–Thirsty (β = −.14). 
 
-Other maladaptive traits were unrelated to IAS scores. Notably, Antagonism showed a significant positive association, limited to the Bruise–Blood sugar pair (β = .14), whereas Borderline Personality **(*k* = 1, *N* = 442)** was uniquely negatively associated with Hungry–Thirsty (β = −.14).
+**Autistic traits (ASQ) were negatively associated with IAS scores, with the largest coefficients for the Hungry–Thirsty and Bruise–Blood sugar pairs.** Among ASQ subscales, Imagination (β = **−.32**) exhibited the most consistent pattern of negative associations, **significant for the IAS total and all pairs. Low Attentional Switching (β = −.29) and Routines (β = −.22) were significant for all except Cough–Sneeze. In single samples, CATI autistic traits were negatively associated with all IAS scores (β = −.39; pairs = −.36 to −.13), whereas the AQ-50 was unrelated to any IAS score, possibly reflecting its small sample.**
 
-A comparable trend was observed for autistic traits (ASQ; ***k* = 2, *N* = 1,004**), with the largest negative coefficients **for** the Hungry–Thirsty, Bruise–Blood sugar, and Muscles–Pain pairs. Among ASQ subscales, Imagination (β = **−.32**) exhibited the most consistent pattern of negative associations, **significant for the IAS total and all pairs; Low Attentional Switching (β = −.29) and Routines (β = −.22) were significant for all except Cough–Sneeze. Autistic traits measured with the CATI (*k* = 1, *N* = 519) were negatively associated with all IAS scores (β = −.39; pairs = −.36 to −.13), whereas the AQ-50 (*k* = 1, *N* = 104) was unrelated to any IAS score.**
-
-Schizotypal traits **(SPQ; *k* = 1, *N* = 485)** showed a similarly negative pattern of associations to IAS scores. Social Anxiety (β = **−.16**) and No Close Friends (β = **−.17**) displayed the most consistent effects. Although some facets were unrelated to the **IAS total**, they were associated with specific item pairs: Unusual Perceptions with Muscles–Pain and Urinate–Defecate, **and Ideas of Reference with Muscles–Pain.**
-
+Schizotypal traits **(SPQ, single sample)** showed a similarly negative pattern of associations **with** IAS scores. Social Anxiety (β = **−.16**) and No Close Friends (β = **−.17**) displayed the **largest** effects. Although some facets were unrelated to the **IAS total**, they were associated with specific item pairs: Unusual Perceptions with Muscles–Pain and Urinate–Defecate, **and Ideas of Reference with Muscles–Pain.**
 
 ### Personality
-Among the Big Five traits **(*k* = 2–3, *N* = 22,299–22,826)**, Openness (β = **.16**), Conscientiousness (β = **.16**), **Extraversion (β = .16)** and Agreeableness (β = **.13**) exhibited small yet consistent positive associations, most clearly for the **IAS total; for Extraversion, the strongest pair was Bruise–Blood sugar (β = .17)**. In contrast, Honesty–Humility (***k* = 1, *N* = 485;** β = **−.16**) had a small negative effect, most clearly for the Hungry–Thirsty and Bruise–Blood sugar pairs. Finally, Neuroticism (β = **−.12**) was negatively associated with the IAS **total**, with the strongest effect observed for the Hungry–Thirsty pair (β = **−.23**).
+Among the Big Five traits, Openness (β = **.16**), Conscientiousness (β = **.16**), **Extraversion (β = .16)** and Agreeableness (β = **.13**) exhibited small yet consistent positive associations, most clearly for the **IAS total, and its strongest pair was Bruise–Blood sugar (β = .17)**. In contrast, **Neuroticism (β = −.12) was negatively associated with the IAS total, with the strongest effect for the Hungry–Thirsty pair (β = −.23). Honesty–Humility (HEXACO), assessed in a single sample, showed a small negative association (β = −.16), most clearly for the Hungry–Thirsty and Bruise–Blood sugar pairs.**
 
 <!-- TO INCLUDE? Although associations between personality and interoception have been less frequently explored than those involving mood or psychopathology, previous research has identified links between neuroticism and extroversion and interoceptive sensibility using the MAIA and BPQ measures. This study therefore included extended personality measures to clarify the broader relationships between interoception and personality traits beyond neuroticism and extraversion [@pearson2022two]. -->
 
 ### Beliefs and Misbeliefs
-Within the Lying Profile **Questionnaire (LPQ; *k* = 1, *N* = 485)**, **Lying Negativity was positively associated with the IAS total (β = .10) and** Lying Contextuality showed a **small** negative coefficient for Bruise–Blood sugar (β = −.12). Global Conspiracies (GCBS; ***k* = 1, *N* = 485**) beliefs were associated with the **IAS total (β = .15)** and **four** pairs: Hungry–Thirsty, Cough–Sneeze, Urinate–Defecate **and Breathing–Heart, and Personal Wellbeing with the IAS total (β = .13), Hungry–Thirsty and Cough–Sneeze, and Information Control with Cough–Sneeze only (β = .12)**. **Primal world beliefs (*k* = 2, *N* = 588) were largely null or small. Appraising the world as "Understandable" was positively associated with the IAS total (β = .17) and all pairs except Urinate–Defecate; "Alive" (two pairs), "Hierarchical" and "Enticing" (one pair each) showed small positive associations with the IAS total (β = .12–.15), and "Good" with Muscles–Pain and Breathing–Heart (β = .09–.13), although its IAS total coefficient (β = .22) was non-significant.**
+Within the Lying Profile **Questionnaire (LPQ, assessed in one sample)**, **Lying Negativity was positively associated with the IAS total (β = .10), and** Lying Contextuality showed a **small** negative coefficient for Bruise–Blood sugar (β = −.12). **Belief in global conspiracies (GCBS, assessed in one sample) was associated with the IAS total (β = .15) and four pairs (Hungry–Thirsty, Cough–Sneeze, Urinate–Defecate and Breathing–Heart). The Personal Wellbeing subscale was associated with the IAS total (β = .13), Hungry–Thirsty and Cough–Sneeze, and Information Control with Cough–Sneeze only (β = .12). Associations with primal world beliefs (two samples) were small. Appraising the world as "Understandable" was positively associated with the IAS total (β = .17) and all pairs except Urinate–Defecate; "Alive" (two pairs), "Hierarchical" and "Enticing" (one pair each) showed small positive associations with the IAS total (β = .12–.15), and "Good" with Muscles–Pain and Breathing–Heart (β = .09–.13), although its IAS total coefficient (β = .22) was non-significant owing to its wide confidence interval.**
 <!-- Personal Wellbeing with the full scale and the Hungry–Thirsty (β = .09), and Information Control (β = .06) with Cough–Sneeze. -->
 
 ### IAS Total vs Item Pairs 
-**Overall, 400 of 688 coefficients remained significant after FDR correction, but most associations were negligible (47%) or small (48%); only 37 (5%) were moderate or larger, mostly with other interoceptive measures, depression, positive and negative affect, and autistic traits. The original IAS total score had the most significant associations (62 of 86 measures), followed by Hungry–Thirsty (59) and Muscles–Pain (56); Cough–Sneeze had the fewest (38). Among the pairs, Hungry–Thirsty most often yielded the largest coefficient (34 of 86 measures), particularly for mood measures, followed by Muscles–Pain (16) and Bruise–Blood sugar (14).**
+**Overall, 400 of 688 coefficients remained significant after FDR correction, but most associations were negligible (47%) or small (48%), whereas only 37 (5%) were moderate or larger, mostly with other interoceptive measures, depression, positive and negative affect, and autistic traits. The original IAS total score had the most significant associations (62 of 86 measures), followed by Hungry–Thirsty (59) and Muscles–Pain (56), whilst Cough–Sneeze had the fewest (38). Among the pairs, Hungry–Thirsty most often yielded the largest coefficient (34 of 86 measures), particularly for mood measures, followed by Muscles–Pain (16) and Bruise–Blood sugar (14).**
 
 ### IAS Total vs IAS-14
-**The IAS-14 total correlated highly with the original total score within samples (*r* = .94–.98) and showed nearly identical associations (@tbl-ias14): 64 of 86 associations were significant, compared with 62 for the original total, and coefficients differed by at most .07.**
+**The IAS-14 total correlated highly with the original total score within samples (*r* = .94–.98) and showed nearly identical associations (@tbl-ias14). Notably, 64 of 86 associations were significant, compared with 62 for the original total, and coefficients differed by at most .07.**
 
 ## Discussion
 
@@ -610,7 +608,7 @@ Using a **mega-analytic** approach across **23** datasets, Study 2 examined the 
 **Associations with belief measures were uniformly small and spread across pairs.**
 
 <!-- Caveats -->
-**Four caveats apply. First, many measures were available in a single sample, so their associations need replication. Second, several of the previous studies with which our estimates were compared contributed data to the present analyses, so agreement with them is partly expected. Third, observed associations are attenuated by the unreliability of both measures, so weak associations (e.g., with MAIA Not-Distracting and Not-Worrying) and differences between pair scores, which are less reliable than the total, may partly reflect measurement error rather than distinct constructs. Lastly, formal moderation analyses of sample characteristics (e.g., language, age) were not feasible, as most measures were available in too few samples.**
+**Four caveats apply. First, many measures were available in a single sample, so their associations need replication. Second, several of the previous studies with which our estimates were compared contributed data to the present analyses, so agreement with them is partly expected. Third, observed associations may be attenuated by the unreliability of both measures, so weak associations (e.g., with MAIA Not-Distracting and Not-Worrying) and differences between pair scores, which are less reliable than the total, may partly reflect measurement error rather than distinct constructs. Lastly, formal moderation analyses of sample characteristics (e.g., language, age) were not feasible, as most measures were available in too few samples.**
 
 <!-- Short IAS benefits and summary-->
 **In summary, the seven pair scores were associated with each measure in the same direction as the original IAS total score, and the total score showed the most consistent associations. For some measures, however, specific pairs were more strongly associated than the total, most often Hungry–Thirsty, particularly for mood measures and Neuroticism.** 
@@ -624,7 +622,7 @@ Overall, **the** findings support the construct validity of the original IAS tot
 Across two studies, we used a mega-analytic approach combining data from **23** datasets with over **35,000** participants to provide the most comprehensive evaluation to date of the IAS, including both its structure (Study 1) and dispositional correlates (Study 2). These studies offer new insights into the conceptual interpretation **of the IAS and how it might be used** in future research.
 
 <!-- Structural insights from Study 1 -->
-Study 1 challenges interpretations of the IAS as a single latent construct [**@brand2023; @campos2021**], instead suggesting it captures multiple domain-specific clusters of bodily sensations. Seven item pairs (Hungry–Thirsty, Urinate–Defecate, Muscles–Pain, Breathing–Heart, Cough–Sneeze, Wind–Burp, Bruise–Blood sugar) yielded a refined 14-item structure **that fitted better than unidimensional and higher-order models in the pooled data and in most samples, although it was replicated broadly rather than perfectly across samples, with Bruise–Blood sugar the least consistent pair.** 
+Study 1 challenges interpretations of the IAS as a single or predominantly single latent construct **[@brand2023; @campos2021]**, instead suggesting it captures multiple domain-specific clusters of bodily sensations. Seven item pairs (Hungry–Thirsty, Urinate–Defecate, Muscles–Pain, Breathing–Heart, Cough–Sneeze, Wind–Burp, Bruise–Blood sugar) yielded a refined 14-item structure **that fitted better than unidimensional and higher-order models in the pooled data and in most samples, although it was replicated broadly rather than perfectly across samples, with Bruise–Blood sugar the least consistent pair.** 
 Redundant or unstable items (e.g., Tickle, Taste, Affective Touch) likely weaken interpretability and contribute to prior inconsistencies [@campos2021; @lin2023]. Unlike @lin2023, whose 12-item solution supported unidimensionality, we interpret local dependencies as reflecting meaningful coupling among functionally related signals (e.g., **Breathing–Heart**), mirroring the physiological or phenomenological co-occurrence of bodily sensations (e.g., hunger with thirst, coughing with sneezing). 
 **The better fit of correlated pairs than of a single factor is consistent with this interpretation, although it cannot rule out local dependencies (see Limitations).**
 **Responses to the IAS may thus generalise from one bodily system to linked sensations, so that self-reported accuracy is organised into related domains rather than being uniform across the body.**
@@ -669,7 +667,7 @@ Although this study focused on the IAS, future research should re-evaluate the s
 
 <!-- Conclusion -->
 In summary, our **findings support** the IAS as a **valid self-report measure** of self-perceived interoceptive accuracy, with **expected** associations with **other** measures. However, our findings **question its original structure, suggesting that a refined 14-item version with seven correlated item pairs corresponding to intuitive bodily domains reproduces the associations of the original total score while offering domain-specific information, pending confirmation in independent samples. We therefore recommend reporting the IAS-14 total score alongside the pair scores.** 
-More broadly, our results highlight the value of **considering specific bodily domains alongside overall scores when measuring self-perceived interoceptive accuracy**, and underscore the need for targeted scale refinement and the development of **multimodal, context-sensitive** interoception measures, **such as the Multimodal Interoception Questionnaire [Mint; @makowski2025mint]**.
+More broadly, our results highlight the value of **considering specific bodily domains alongside overall scores when measuring self-perceived interoceptive accuracy**, and underscore the need for targeted scale refinement and the development of **multimodal, context-sensitive** interoception measures, **such as the Multimodal Interoception Questionnaire** [Mint, @makowski2025mint].
 
 # References
 
@@ -681,41 +679,11 @@ More broadly, our results highlight the value of **considering specific bodily d
 # Supplementary Materials
 
 ```{r}
-#| label: tbl-sampleCFA
-#| tbl-cap: "CFA Model Comparison per Sample."
-#| apa-note: "Models were fitted to the 14 retained items with robust maximum likelihood (MLR; robust χ², CFI, TLI and RMSEA reported) and latent variances fixed to 1. Only samples with all 14 items and converging models are shown. Within each sample, models are ordered by BIC and the best-fitting model is in bold; ΔBIC = difference from the best-fitting model. ᵃEquivalent to the 3-factor model, as a higher-order factor over three first-order factors is just-identified."
-#| error: false
-#| warning: false
+#| include: false
 
 library(tidyverse)
 
 apa <- function(x) sub("^0\\.", ".", sprintf("%.3f", x))
-
-grouped <- readRDS("../../analysis/figures/tableS_cfa_samples.rds") |>
-  mutate(Sample = paste0(Sample, ", N = ", format(N, big.mark = ",", trim = TRUE)),
-         Parameters = as.character(Parameters),
-         across(c(CFI, TLI, SRMR), apa),
-         RMSEA_90CI = gsub("0\\.", ".", RMSEA_90CI),
-         BIC = format(round(BIC), big.mark = ",", trim = TRUE),
-         Delta_BIC = format(round(Delta_BIC), big.mark = ",", trim = TRUE)) |>
-  select(Sample, Best, Model, Parameters, Chi2_df, CFI, TLI, RMSEA_90CI, SRMR, BIC, Delta_BIC) |>
-  as_grouped_data(groups = "Sample")
-
-group_rows <- which(!is.na(grouped$Sample))
-
-grouped |>
-  as_flextable(hide_grouplabel = TRUE,
-               col_keys = c("Model", "Parameters", "Chi2_df", "CFI", "TLI", "RMSEA_90CI", "SRMR", "BIC", "Delta_BIC")) |>
-  set_header_labels(Parameters = "Free param.", Chi2_df = "χ² (df)", RMSEA_90CI = "RMSEA [90% CI]", Delta_BIC = "ΔBIC") |>
-  theme_apa() |>
-  bold(i = c(which(grouped$Best %in% TRUE), group_rows)) |>
-  italic(i = group_rows) |>
-  line_spacing(space = 1, part = "all") |>
-  align(j = "Model", align = "left", part = "all") |>
-  fontsize(size = 9, part = "all") |>
-  set_table_properties(layout = "fixed") |>
-  width(j = c("Model", "Parameters", "Chi2_df", "CFI", "TLI", "RMSEA_90CI", "SRMR", "BIC", "Delta_BIC"),
-        width = c(1.95, 0.45, 0.8, 0.4, 0.4, 0.95, 0.4, 0.6, 0.45))
 ```
 
 ```{r}
@@ -775,6 +743,40 @@ data.frame(Factor = paste0(1:7, ". ", rownames(m)), m, check.names = FALSE) |>
 ```
 
 ```{r}
+#| label: tbl-sampleCFA
+#| tbl-cap: "CFA Model Comparison per Sample."
+#| apa-note: "Models were fitted to the 14 retained items with robust maximum likelihood (MLR; robust χ², CFI, TLI and RMSEA reported) and latent variances fixed to 1. Only samples with all 14 items and converging models are shown. Within each sample, models are ordered by BIC and the best-fitting model is in bold; ΔBIC = difference from the best-fitting model. ᵃEquivalent to the 3-factor model, as a higher-order factor over three first-order factors is just-identified."
+#| error: false
+#| warning: false
+
+grouped <- readRDS("../../analysis/figures/tableS_cfa_samples.rds") |>
+  mutate(Sample = paste0(Sample, ", N = ", format(N, big.mark = ",", trim = TRUE)),
+         Parameters = as.character(Parameters),
+         across(c(CFI, TLI, SRMR), apa),
+         RMSEA_90CI = gsub("0\\.", ".", RMSEA_90CI),
+         BIC = format(round(BIC), big.mark = ",", trim = TRUE),
+         Delta_BIC = format(round(Delta_BIC), big.mark = ",", trim = TRUE)) |>
+  select(Sample, Best, Model, Parameters, Chi2_df, CFI, TLI, RMSEA_90CI, SRMR, BIC, Delta_BIC) |>
+  as_grouped_data(groups = "Sample")
+
+group_rows <- which(!is.na(grouped$Sample))
+
+grouped |>
+  as_flextable(hide_grouplabel = TRUE,
+               col_keys = c("Model", "Parameters", "Chi2_df", "CFI", "TLI", "RMSEA_90CI", "SRMR", "BIC", "Delta_BIC")) |>
+  set_header_labels(Parameters = "Free param.", Chi2_df = "χ² (df)", RMSEA_90CI = "RMSEA [90% CI]", Delta_BIC = "ΔBIC") |>
+  theme_apa() |>
+  bold(i = c(which(grouped$Best %in% TRUE), group_rows)) |>
+  italic(i = group_rows) |>
+  line_spacing(space = 1, part = "all") |>
+  align(j = "Model", align = "left", part = "all") |>
+  fontsize(size = 9, part = "all") |>
+  set_table_properties(layout = "fixed") |>
+  width(j = c("Model", "Parameters", "Chi2_df", "CFI", "TLI", "RMSEA_90CI", "SRMR", "BIC", "Delta_BIC"),
+        width = c(1.95, 0.45, 0.8, 0.4, 0.4, 0.95, 0.4, 0.6, 0.45))
+```
+
+```{r}
 #| label: tbl-loo
 #| tbl-cap: "Leave-One-Dataset-Out Sensitivity Analyses of the Pooled Structure."
 #| apa-note: "Each row shows the pooled analyses refitted after leaving out the dataset in that row; only datasets with all 14 retained items are shown. CFA fit indices are for the 7-factor model, which had the lowest BIC in every refit; ΔBIC = BIC difference from the next-best model. HCA and EGA = number of the seven item pairs recovered by each method (HCA: reciprocal pair; EGA: same community)."
@@ -801,29 +803,6 @@ loo_expl |>
   line_spacing(space = 1, part = "all") |>
   align(j = "Left_out", align = "left", part = "all") |>
   fontsize(size = 9, part = "all") |>
-  autofit()
-```
-
-```{r}
-#| label: tbl-multigroup
-#| tbl-cap: "Multigroup CFA of the 7-Factor Model Across Datasets."
-#| apa-note: "Datasets with all 14 retained items were treated as groups (MLR estimation). The configural model estimates loadings freely in each dataset; the metric model constrains them to be equal across datasets. A ΔCFI above −.01 supports invariance [@chen2007]. Both models converged, but some small datasets produced improper solutions (e.g., negative residual variances). N = 34,943. "
-#| error: false
-#| warning: false
-
-readRDS("../../analysis/figures/tableS_cfa_multigroup.rds") |>
-  mutate(N = format(N, big.mark = ",", trim = TRUE),
-         RMSEA_90CI = gsub("0[.]", ".", RMSEA_90CI),
-         across(c(CFI, TLI, SRMR), apa),
-         BIC = format(round(BIC), big.mark = ",", trim = TRUE),
-         Delta_CFI = ifelse(Delta_CFI == 0, "", sub("^-0[.]", "−.", sprintf("%.4f", Delta_CFI)))) |>
-  select(Model, Groups, Chi2_df, CFI, TLI, RMSEA_90CI, SRMR, BIC, Delta_CFI) |>
-  flextable() |>
-  set_header_labels(Chi2_df = "χ² (df)", RMSEA_90CI = "RMSEA [90% CI]", Delta_CFI = "ΔCFI") |>
-  theme_apa() |>
-  line_spacing(space = 1, part = "all") |>
-  align(j = "Model", align = "left", part = "all") |>
-  fontsize(size = 10, part = "all") |>
   autofit()
 ```
 
@@ -883,9 +862,32 @@ pr |>
   fontsize(size = 9, part = "all") |>
   autofit()
 ```
-::: 
+:::
 
+```{r}
+#| label: tbl-multigroup
+#| tbl-cap: "Multigroup CFA of the 7-Factor Model Across Datasets."
+#| apa-note: "Datasets with all 14 retained items were treated as groups (MLR estimation). The configural model estimates loadings freely in each dataset; the metric model constrains them to be equal across datasets. A ΔCFI above −.01 supports invariance [@chen2007]. Both models converged, but some small datasets produced improper solutions (e.g., negative residual variances). N = 34,943. "
+#| error: false
+#| warning: false
 
+readRDS("../../analysis/figures/tableS_cfa_multigroup.rds") |>
+  mutate(N = format(N, big.mark = ",", trim = TRUE),
+         RMSEA_90CI = gsub("0[.]", ".", RMSEA_90CI),
+         across(c(CFI, TLI, SRMR), apa),
+         BIC = format(round(BIC), big.mark = ",", trim = TRUE),
+         Delta_CFI = ifelse(Delta_CFI == 0, "", sub("^-0[.]", "−.", sprintf("%.4f", Delta_CFI)))) |>
+  select(Model, Groups, Chi2_df, CFI, TLI, RMSEA_90CI, SRMR, BIC, Delta_CFI) |>
+  flextable() |>
+  set_header_labels(Chi2_df = "χ² (df)", RMSEA_90CI = "RMSEA [90% CI]", Delta_CFI = "ΔCFI") |>
+  theme_apa() |>
+  line_spacing(space = 1, part = "all") |>
+  align(j = "Model", align = "left", part = "all") |>
+  fontsize(size = 10, part = "all") |>
+  autofit()
+```
+
+::: landscape 
 ```{r}
 #| label: tbl-pairs
 #| tbl-cap: "Associations of the Seven IAS Item Pairs With Dispositional Measures."
@@ -939,7 +941,7 @@ readRDS("../../analysis/figures/tableS_pairs.rds") |>
   as_flextable(hide_grouplabel = TRUE) |>
   style_s2_table(size = 7)
 ```
-
+:::
 
 ```{r}
 #| label: tbl-ias14
