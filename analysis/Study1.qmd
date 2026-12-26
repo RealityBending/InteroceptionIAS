@@ -510,7 +510,7 @@ df13  <- read.csv("https://raw.githubusercontent.com/RealityBending/Interoceptio
   
 
 # Compute subscales
-df13$MAIA_AttentionReg <- rowMeans(select(df13 , starts_with("MAIA_Attention")))
+df13$MAIA_AttentionReg <- rowMeans(select(df13 , starts_with("MAIA_AttentionRegulation")))  # not MAIA_AttentionCheck_1
 df13$MAIA_EmoAwareness <- rowMeans(select(df13 , starts_with("MAIA_Emotional")))
 df13$MAIA_Noticing <- rowMeans(select(df13 , starts_with("MAIA_Noticing")))
 df13$MAIA_BodyListening <- rowMeans(select(df13 , starts_with("MAIA_BodyListening")))
@@ -521,8 +521,9 @@ df13$MAIA_Trusting<- rowMeans(select(df13 , starts_with("MAIA_Trusting")))
 
 
 
-df13$PHQ4_Depression <- (df13$PHQ4_Depression_4 + df13$PHQ4_Depression_3)/2
-df13$PHQ4_Anxiety <- (df13$PHQ4_Anxiety_2 + df13$PHQ4_Anxiety_1)/2
+# Items are coded 0-3 (with a 0.5 "once or twice" option, as in Sample 11): recoded to 1-4 and summed, as in the other samples
+df13$PHQ4_Depression <- (df13$PHQ4_Depression_4 + 1) + (df13$PHQ4_Depression_3 + 1)
+df13$PHQ4_Anxiety <- (df13$PHQ4_Anxiety_2 + 1) + (df13$PHQ4_Anxiety_1 + 1)
 
 ```
 
@@ -1124,8 +1125,9 @@ make_range <- function(age) {
 }
 
 make_female <- function(df) {
-  if (all(is.na(df$Gender))) return("NA")
-  paste0(insight::format_value(mean(df$Gender == "Female", na.rm = TRUE) * 100, digits = 1), "%")
+  gender <- na_if(as.character(df$Gender), "")  # blank = not reported
+  if (all(is.na(gender))) return("NA")
+  paste0(insight::format_value(mean(gender == "Female", na.rm = TRUE) * 100, digits = 1), "%")
 }
 
 # Create the dataframe
@@ -1136,8 +1138,8 @@ table <- data.frame(
   N = c('', nrow(df1a), nrow(df1b), nrow(df2), nrow(df3), nrow(df4), nrow(df5_attention), nrow(df6), '', nrow(df7a), nrow(df7b), nrow(df7c), '', nrow(df8a), nrow(df8b), nrow(df9), nrow(df10), nrow(df11), nrow(df12), nrow(df13), nrow(df14), nrow(df15), nrow(df16), nrow(df17), nrow(df18), nrow(df19), nrow(df20), nrow(df21), nrow(df22), nrow(df23), ''),
   'Difference' = c('', '', '', '', '', '', '', '', '', '', '', '', '', 'Itch/Tickle\ncollapsed', 'Itch/Tickle\ncollapsed', '', 'Analog scale;\nno Taste, Cough,\nBlood sugar', 'Analog scale', 'Analog scale', '', '', '', '', '', '', '', '', '', '', 'No Taste,\nBlood sugar†', ''),
   Age = c('', make_age(df1a$Age), make_age(df1b$Age), make_age(df2$Age), make_age(df3$Age), "48.6 ± 14.1*", make_age(df5_attention$Age), make_age(df6$Age), '', make_age(df7a$Age), make_age(df7b$Age), make_age(df7c$Age), '', make_age(df8a$Age), make_age(df8b$Age), make_age(df9$Age), make_age(df10$Age), make_age(df11$Age), make_age(df12$Age), make_age(df13$Age), make_age(df14$Age), make_age(df15$Age), make_age(df16$Age), make_age(df17$Age), make_age(df18$Age), make_age(df19$Age), make_age(df20$Age), make_age(df21$Age), make_age(df22$Age), make_age(df23$Age), ''),
-  Range = c('', '18-69', '18-91', '18-58', '18-72', '18-92*', '18-73', '18-78', '', '18-79', '16-81', '18-72', '', '16-59', '20-60', '18-93', '17-76', '18-50', '17-87', '18-57', '18-60', '18-79', '22-69', '18-73', make_range(df18$Age), make_range(df19$Age), make_range(df20$Age), make_range(df21$Age), make_range(df22$Age), make_range(df23$Age), ''),
-  Female_Percentage = c('', '69.4%', '70.1%', '60.3%', '59.6%', '50%*', '46.8%', '78.7%', '', '79.5%', '77.7%', '68.9%', '', '57.7%', '56.2%', '73.2%', '50.3%', '53.0%', '76%', '57.3%', '74.8%', '75.9%', '67.7%', '68.5%', make_female(df18), make_female(df19), make_female(df20), make_female(df21), make_female(df22), make_female(df23), ''),
+  Range = c('', make_range(df1a$Age), make_range(df1b$Age), make_range(df2$Age), make_range(df3$Age), '18-92*', make_range(df5_attention$Age), make_range(df6$Age), '', make_range(df7a$Age), make_range(df7b$Age), make_range(df7c$Age), '', make_range(df8a$Age), make_range(df8b$Age), make_range(df9$Age), make_range(df10$Age), make_range(df11$Age), make_range(df12$Age), make_range(df13$Age), make_range(df14$Age), make_range(df15$Age), make_range(df16$Age), make_range(df17$Age), make_range(df18$Age), make_range(df19$Age), make_range(df20$Age), make_range(df21$Age), make_range(df22$Age), make_range(df23$Age), ''),
+  Female_Percentage = c('', make_female(df1a), make_female(df1b), make_female(df2), make_female(df3), '50%*', make_female(df5_attention), make_female(df6), '', make_female(df7a), make_female(df7b), make_female(df7c), '', make_female(df8a), make_female(df8b), make_female(df9), make_female(df10), make_female(df11), make_female(df12), make_female(df13), make_female(df14), make_female(df15), make_female(df16), make_female(df17), make_female(df18), make_female(df19), make_female(df20), make_female(df21), make_female(df22), make_female(df23), ''),
   Availability= c('osf.io/3m5nh', '', '', 'osf.io/5x9sg', 'osf.io/j6ef3', 'osf.io/ms354', 'osf.io/mp3cy', 'osf.io/xwz6g', 'osf.io/3f2h6', '', '', '', 'osf.io/3eztd', '', '', 'osf.io/7p9u5', 'github.com/RealityBending/IllusionGameReliability', 'github.com/DominiqueMakowski/PHQ4R', 'github.com/RealityBending/InteroceptionPrimals', 'github.com/RealityBending/InteroceptionScale', 'osf.io/49wbv', '', '', 'osf.io/seru4', 'osf.io/vnb6m', 'osf.io/z4fcp', 'osf.io/vgeq4', 'osf.io/7he2j', 'doi.org/10.34894/TOUSTD', 'osf.io/eubt6', '')
 )
 
@@ -2069,7 +2071,9 @@ make_ega <- function(data, cols = c("C1" = "#F44336", "C2" = "#FF9800", "C3" = "
     scale_edge_width(range = c(0.3, 4)) +
     scale_edge_alpha(range = c(0.1, 0.9)) +
     scale_color_manual(values = cols) +
-    labs(title = "Exploratory Graph Analysis (EGA)", subtitle = "Method = Leiden") +
+    # Note: hierEGA ignores `algorithm` for the lower-order communities, which are always estimated with Louvain
+    # (most common solution across 1,000 runs; see attributes(rez$EGA$lower_order$wc)$methods)
+    labs(title = "Exploratory Graph Analysis (EGA)", subtitle = "Method = Louvain") +
     theme_void() +
     theme(legend.position = "none",
           plot.title = element_text(face="bold")) +
@@ -2381,7 +2385,8 @@ rez_efa$p
 # here, as the number of samples (25) is smaller than the number of free parameters (up to 63), which makes
 # the sandwich covariance matrix rank-deficient (lavaan warns that vcov is not positive definite) and robust
 # CFI/TLI uncomputable. Between-sample heterogeneity is instead addressed by fitting all models separately in
-# each sample (per-sample CFAs below). The `cluster` argument is kept for sensitivity checks.
+# each sample (per-sample CFAs below) and, for the EFA, with a multilevel model (see Multilevel EFA below).
+# The `cluster` argument is kept for sensitivity checks.
 make_cfa <- function(data, cluster = NULL, light = FALSE) {
   if (!is.null(cluster)) data$.Sample <- cluster
   fit_cfa <- function(model) {
@@ -4831,7 +4836,7 @@ plot(rez_efa$n_fac)
 
 ## Sensitivity Analysis
 
-Supplementary analyses of the confirmatory models (local parameters, full fit indices for the pooled data and each sample, leave-one-dataset-out refits, and multigroup invariance across datasets) and of the exploratory methods (per-sample pair recovery, and leave-one-dataset-out HCA, EGA and EFA).
+Supplementary analyses of the confirmatory models (local parameters, full fit indices for the pooled data and each sample, leave-one-dataset-out refits, and multigroup invariance across datasets) and of the exploratory methods (per-sample pair recovery, leave-one-dataset-out HCA and EGA, and multilevel EFA with samples as random intercepts).
 
 ::: {.panel-tabset}
 
@@ -4881,6 +4886,65 @@ faccor_local |>
   cols_merge(columns = c(r, CI_low, CI_high), pattern = "{1} [{2}, {3}]") |>
   cols_label(Factor_1 = "Factor", Factor_2 = "Factor", r = "Correlation [95% CI]") |>
   tab_header(title = "Factor Correlations of the 7-Factor Model (Pooled Data)") |>
+  gt_apastyle(font.size = 11)
+```
+
+### General Factor Saturation (Omega Hierarchical)
+
+Proportion of the variance of the IAS-14 total score attributable to the general factor (omega hierarchical, ωh), computed from the 7-factor + higher-order model in the pooled data and in each sample. Samples in which this model did not converge or gave an improper solution (e.g., negative residual variances) are not shown.
+
+```{r omega-h}
+#| warning: false
+#| message: false
+
+m_omega <- paste0(m_local, "\n  IAS =~ CoughSneeze + UrinateDefecate + BruiseBloodsugar + WindBurp + HeartBreath + MusclesPain + HungryThirsty")
+
+omega_h <- function(data) {
+  data <- na.omit(data)
+  # Fitted to the covariance matrix with ML: same estimates as MLR on the raw data, but much faster for the bootstrap
+  # (standard errors and fit tests are not needed here)
+  fit <- lavaan::cfa(m_omega, sample.cov = cov(data), sample.nobs = nrow(data), std.lv = TRUE,
+                     estimator = "ML", se = "none", test = "none")
+  if (!lavaan::lavInspect(fit, "converged") || !isTRUE(lavaan::lavInspect(fit, "post.check"))) return(NA_real_)
+  est <- lavaan::lavInspect(fit, "est")
+  pairs <- setdiff(colnames(est$lambda), "IAS")
+  # Loadings of the items on the general factor = first-order loading x second-order loading
+  general <- est$lambda[, pairs] %*% est$beta[pairs, "IAS"]
+  sum(general)^2 / sum(lavaan::lavInspect(fit, "cov.ov"))
+}
+
+sets_omega <- list("1a" = data1af, "1b" = data1bf, "2" = data2f, "3" = data3f, "4" = data4f, "5" = data5f,
+                   "6" = data6f, "7a" = data7af, "7b" = data7bf, "7c" = data7cf, "8a" = data8af, "8b" = data8bf,
+                   "9" = data9f, "11" = data11f, "12" = data12f, "13" = data13f, "14" = data14f, "15" = data15f,
+                   "16" = data16f, "17" = data17f, "18" = data18f, "19" = data19f, "20" = data20f, "21" = data21f,
+                   "22" = data22f)  # Samples 10 and 23 do not have all 14 items
+
+# Percentile bootstrap CI for the pooled estimate (rows drawn beforehand, as lavaan resets the random seed)
+data_omega <- na.omit(data_allf)
+set.seed(123)
+rows <- replicate(200, sample(nrow(data_omega), replace = TRUE))
+boot_omega <- apply(rows, 2, \(i) omega_h(data_omega[i, ]))
+
+table_omega <- rbind(
+  data.frame(Sample = "Pooled", N = nrow(data_omega), omega_h = omega_h(data_omega),
+             CI_low = quantile(boot_omega, .025, na.rm = TRUE), CI_high = quantile(boot_omega, .975, na.rm = TRUE)),
+  data.frame(Sample = names(sets_omega), N = sapply(sets_omega, \(d) nrow(na.omit(d))),
+             omega_h = sapply(sets_omega, omega_h), CI_low = NA, CI_high = NA)
+)
+rownames(table_omega) <- NULL
+saveRDS(table_omega, "figures/tableS_omega.rds")
+
+# Summary across individual samples (for the text)
+summary(table_omega$omega_h[table_omega$Sample != "Pooled"])
+
+table_omega |>
+  filter(!is.na(omega_h)) |>
+  gt() |>
+  fmt_number(c(omega_h, CI_low, CI_high), decimals = 2) |>
+  fmt_integer(N) |>
+  sub_missing(missing_text = "") |>
+  cols_label(omega_h = "ωh", CI_low = "95% CI low", CI_high = "95% CI high") |>
+  tab_header(title = "General factor saturation of the IAS-14 total score") |>
   gt_apastyle(font.size = 11)
 ```
 
@@ -4975,6 +5039,56 @@ table_s_cfa_samples |>
   gt_apastyle(font.size = 10)
 
 saveRDS(table_s_cfa_samples, "figures/tableS_cfa_samples.rds")
+```
+
+### Independent Test in the Datasets Added Later
+
+The 14 items and seven pairs were fixed before Samples 18 to 23 were added. The structure is therefore tested in these datasets only, using the five with all 14 items (Sample 23 has no Blood sugar item). This tests the structure of the 14 items, not the item selection, which was not repeated here. The per-sample model comparison is in the table above.
+
+```{r independent-test}
+#| warning: false
+#| message: false
+
+data_new <- bind_rows(data18f, data19f, data20f, data21f, data22f) |> na.omit() |> as.data.frame()
+nrow(data_new)
+
+pairs_new <- list(c("Hungry", "Thirsty"), c("Urinate", "Defecate"), c("Heart", "Breathing"), c("Muscles", "Pain"),
+                  c("Cough", "Sneeze"), c("Wind", "Burp"), c("Bruise", "Blood_Sugar"))
+
+# HCA: reciprocal pairs (each item is the other's most strongly correlated item)
+r_new <- cor(data_new)
+diag(r_new) <- -Inf
+best_new <- setNames(colnames(r_new)[apply(r_new, 1, which.max)], rownames(r_new))
+hca_new <- sapply(pairs_new, \(p) best_new[[p[1]]] == p[2] && best_new[[p[2]]] == p[1])
+
+# EGA: items of a pair in the same lower-order community
+set.seed(123)
+wc_new <- EGAnet::hierEGA(data_new, model = "glasso", loading.method = "original", plot.EGA = FALSE, verbose = FALSE)$lower_order$wc
+ega_new <- sapply(pairs_new, \(p) wc_new[[p[1]]] == wc_new[[p[2]]])
+
+c(HCA_pairs = sum(hca_new), EGA_pairs = sum(ega_new), EGA_communities = length(unique(wc_new)))
+
+# CFA: 7-factor model with and without the higher-order general factor
+m_new <- c("7-factor (EGA item pairs)" = m_local,
+           "7-factor + higher-order general factor" = paste0(m_local, "\n  IAS =~ CoughSneeze + UrinateDefecate + BruiseBloodsugar + WindBurp + HeartBreath + MusclesPain + HungryThirsty"))
+table_independent <- imap_dfr(m_new, \(m, name) {
+  fit <- lavaan::cfa(m, data = data_new, std.lv = TRUE, estimator = "MLR")
+  fm <- lavaan::fitMeasures(fit, c("cfi.robust", "tli.robust", "rmsea.robust", "rmsea.ci.lower.robust",
+                                   "rmsea.ci.upper.robust", "srmr", "bic"))
+  data.frame(Model = name, N = nrow(data_new), CFI = fm[["cfi.robust"]], TLI = fm[["tli.robust"]],
+             RMSEA_90CI = sprintf("%.3f [%.3f, %.3f]", fm[["rmsea.robust"]], fm[["rmsea.ci.lower.robust"]], fm[["rmsea.ci.upper.robust"]]),
+             SRMR = fm[["srmr"]], BIC = fm[["bic"]])
+})
+saveRDS(list(fit = table_independent, HCA_pairs = sum(hca_new), EGA_pairs = sum(ega_new)), "figures/tableS_independent_test.rds")
+
+table_independent |>
+  gt() |>
+  cols_label(RMSEA_90CI = "RMSEA [90% CI]") |>
+  fmt_number(c(CFI, TLI, SRMR), decimals = 3) |>
+  fmt_number(BIC, decimals = 1) |>
+  fmt_integer(N) |>
+  tab_header(title = "CFA in the datasets added after the 14 items were fixed (Samples 18 to 22)") |>
+  gt_apastyle(font.size = 11)
 ```
 
 ### Leave-One-Dataset-Out CFA
@@ -5196,9 +5310,103 @@ loo_exploratory |>
   gt_apastyle(font.size = 11)
 ```
 
-### Leave-One-Dataset-Out EFA
+### Multilevel EFA (14 Items)
 
-Leave-one-dataset-out sensitivity analysis for the EFA: the pooled 3-factor EFA on the 20 items (before item removal; oblimin rotation, as in the main analysis) is re-estimated after removing one dataset at a time (all 27 samples, pairwise correlations as in the main EFA). For each item we record the primary and secondary absolute loadings and whether the item is flagged by the same criteria as in the main analysis: weak primary loading (< .40) or split loading (primary − secondary < .20).
+The main EFA treats the pooled data as a single sample. Here, participants are nested within samples: each item gets a random intercept by sample (with an unstructured covariance between items), so that the factors describe how items covary *within* samples, once differences between samples in item means are accounted for. The model is fitted by maximum likelihood with `experdyn::fa_multilevel()`, and compared to the same model without the random intercepts (single-level). Only the samples with all 14 items contribute.
+
+Note that the random intercepts account for differences in item means, not for differences in loadings (see the multigroup CFA) nor for the weight of the largest samples (see the leave-one-dataset-out refits).
+
+```{r multilevel-efa}
+#| warning: false
+#| message: false
+
+# remotes::install_github("RealityBending/experdyn")  # development version (commit 98d12bc)
+d_multilevel <- as.data.frame(data_all)
+d_multilevel$Sample <- sample_id
+items_final <- names(data_allf)
+
+fit_multilevel <- function(items, nfactors, data = d_multilevel, random = ~ (1 | Sample)) {
+  set.seed(123)  # random starts of the rotation
+  # engine = "covariance": same model as the default (glmmTMB) engine, but feasible with this many participants
+  experdyn::fa_multilevel(data, nfactors = nfactors, random = random, items = items,
+                          engine = "covariance", scores = FALSE, verbose = FALSE)
+}
+# Items of each pair with their highest loading on the same factor, which is not shared with another pair
+pairs_efa <- function(fit) {
+  L <- abs(unclass(fit$loadings))
+  f <- apply(L, 1, which.max)
+  sapply(target_pairs, \(it) f[[it[1]]] == f[[it[2]]] && sum(f == f[[it[1]]]) == 2)
+}
+
+# Number of factors
+efa_multilevel <- fit_multilevel(items_final, 1:9)
+c(N = efa_multilevel$best$n_obs, Samples = unname(efa_multilevel$best$n_groups))
+table_multilevel_n <- efa_multilevel$performance |>
+  mutate(Heywood = sapply(efa_multilevel$solutions, \(x) paste(x$heywood, collapse = ", ")),
+         Pairs = sapply(efa_multilevel$solutions, \(x) sum(pairs_efa(x))))
+
+table_multilevel_n |>
+  select(Factors, Parameters, BIC, Delta_BIC, Explained, Pairs, Heywood) |>
+  gt() |>
+  cols_label(Delta_BIC = "ΔBIC", Explained = "Variance explained", Pairs = "Pairs recovered",
+             Heywood = "Residual variance at zero") |>
+  fmt_number(c(BIC, Delta_BIC), decimals = 1) |>
+  fmt_percent(Explained, decimals = 1) |>
+  tab_header(title = "Multilevel EFA: Number of Factors") |>
+  gt_apastyle(font.size = 11)
+
+# 3 factors (as in the main EFA): with vs. without random intercepts by sample
+efa3 <- list(Multilevel = efa_multilevel$solutions$n3, Single = fit_multilevel(items_final, 3, random = NULL)) |>
+  lapply(\(x) {
+    L <- unclass(x$loadings)
+    # Match the factors using one marker item for each
+    L <- L[, sapply(c("Burp", "Breathing", "Urinate"), \(i) which.max(abs(L[i, ])))]
+    `colnames<-`(L, c("Expulsion", "Broad", "UrinateDefecate"))
+  })
+efa3_difference <- max(abs(efa3$Multilevel - efa3$Single))
+efa3_difference
+round(cbind(efa3$Multilevel, efa3$Single), 2)
+
+# 7 factors
+efa7 <- efa_multilevel$solutions$n7
+round(unclass(efa7$loadings), 2)
+round(efa7$Phi, 2)
+round(max(abs(unclass(efa_multilevel$solutions$n8$loadings)[, 8])), 2)  # largest loading of an eighth factor
+
+table_multilevel_7 <- imap_dfr(target_pairs, \(it, pair) {
+  L <- t(apply(abs(unclass(efa7$loadings)[it, ]), 1, sort, decreasing = TRUE))
+  data.frame(Pair = pair, Item = it, Primary = L[, 1], Secondary = L[, 2],
+             Between = efa7$variance$Sample[match(it, efa7$variance$Item)],
+             Uniqueness = unname(efa7$uniquenesses[it]), Recovered = pairs_efa(efa7)[[pair]])
+})
+summary(table_multilevel_7$Between)  # share of item variance between samples
+
+table_multilevel_7 |>
+  mutate(Item = str_replace(Item, "_", " ")) |>
+  gt(groupname_col = "Pair") |>
+  cols_label(Primary = "Primary loading", Secondary = "Secondary loading", Between = "Variance between samples",
+             Recovered = "Pair recovered") |>
+  fmt_number(c(Primary, Secondary, Uniqueness), decimals = 2) |>
+  fmt_percent(Between, decimals = 1) |>
+  tab_header(title = "Multilevel EFA: 7-Factor Solution") |>
+  tab_footnote("Absolute loadings, standardised by the within-sample variance (oblimin rotation).") |>
+  gt_apastyle(font.size = 11)
+
+# Leave-one-dataset-out: pairs recovered by the 7-factor solution
+loo_multilevel_7 <- map_dfr(complete_ids, \(s) {
+  fit <- fit_multilevel(items_final, 7, data = d_multilevel[d_multilevel$Sample != s, ])
+  data.frame(Left_out = s, t(pairs_efa(fit)), Converged = fit$converged, check.names = FALSE)
+})
+loo_multilevel_7 |>
+  mutate(Pairs = rowSums(across(all_of(names(target_pairs)))))
+
+saveRDS(list(n_factors = table_multilevel_n, loadings = table_multilevel_7, loo = loo_multilevel_7,
+             difference_3 = efa3_difference), "figures/tableS_multilevel_efa.rds")
+```
+
+### Multilevel EFA (20 Items) and Leave-One-Dataset-Out
+
+Sensitivity of the EFA evidence used for item selection. The 3-factor EFA on the 20 items (before item removal) is re-estimated with the multilevel model, then again after removing one dataset at a time (the 25 samples with all 20 items). For each item we record the primary and secondary absolute loadings and whether the item is flagged by the same criteria as in the main analysis: weak primary loading (< .40) or split loading (primary − secondary < .20). As the main EFA uses another estimator (minimum residuals), the same maximum likelihood model without random intercepts (single-level) is also shown, to separate the effect of the estimator from the effect of modelling the samples.
 
 ```{r loo-efa}
 #| warning: false
@@ -5206,16 +5414,27 @@ Leave-one-dataset-out sensitivity analysis for the EFA: the pooled 3-factor EFA 
 
 removed_items <- c("Taste", "Affective_touch", "Vomit", "Itch", "Sex_arousal", "Temp")
 
-efa_loadings <- function(d) {
-  fa <- factor_analysis(d, n = 3, sort = TRUE, rotation = "oblimin")
-  L <- abs(unclass(attributes(fa)$model$loadings))
-  s <- t(apply(L, 1, \(r) sort(r, decreasing = TRUE)[1:2]))
+efa_loadings <- function(L) {
+  s <- t(apply(abs(unclass(L)), 1, sort, decreasing = TRUE))
   data.frame(Item = rownames(L), Primary = s[, 1], Secondary = s[, 2])
 }
 efa_flag <- \(p, s) p < .40 | (p - s) < .20
+efa_cell <- \(p, s) sprintf("%.2f / %.2f%s", p, s, ifelse(efa_flag(p, s), "†", ""))
 
-efa_full <- efa_loadings(data_all)
-loo_efa <- map_dfr(unique(sample_id), \(s) efa_loadings(data_all[sample_id != s, ]) |> mutate(Left_out = s))
+items_initial <- names(data_all)
+efa_main <- attributes(factor_analysis(data_all, n = 3, sort = TRUE, rotation = "oblimin"))$model$loadings
+efa_all <- list(Pooled = efa_main,
+                Single = fit_multilevel(items_initial, 3, random = NULL)$loadings,
+                Multilevel = fit_multilevel(items_initial, 3)$loadings) |>
+  imap(\(L, name) efa_loadings(L) |> transmute(Item, !!name := efa_cell(Primary, Secondary))) |>
+  reduce(left_join, by = "Item")
+
+complete_ids_20 <- unique(sample_id[complete.cases(data_all)])
+loo_efa <- map_dfr(complete_ids_20, \(s) {
+  fit <- fit_multilevel(items_initial, 3, data = d_multilevel[d_multilevel$Sample != s, ])
+  efa_loadings(fit$loadings) |> mutate(Left_out = s, Converged = fit$converged)
+})
+all(loo_efa$Converged)
 
 table_s_loo_efa <- loo_efa |>
   group_by(Item) |>
@@ -5223,28 +5442,28 @@ table_s_loo_efa <- loo_efa |>
             Weak = sum(Primary < .40),
             Split = sum(Primary >= .40 & (Primary - Secondary) < .20),
             Flagged = paste0(sum(efa_flag(Primary, Secondary)), "/", n()),
-            No9 = sprintf("%.2f / %.2f%s", Primary[Left_out == "9"], Secondary[Left_out == "9"],
-                          ifelse(efa_flag(Primary[Left_out == "9"], Secondary[Left_out == "9"]), "†", "")),
+            No9 = efa_cell(Primary[Left_out == "9"], Secondary[Left_out == "9"]),
             .groups = "drop") |>
-  left_join(efa_full |> transmute(Item, Pooled = sprintf("%.2f / %.2f%s", Primary, Secondary,
-                                                         ifelse(efa_flag(Primary, Secondary), "†", ""))),
-            by = "Item") |>
+  left_join(efa_all, by = "Item") |>
   mutate(Status = ifelse(Item %in% removed_items, "Removed", "Retained"),
          Item = str_replace(Item, "_", " ")) |>
   arrange(desc(Status), Item) |>
-  select(Status, Item, Pooled, LOO_range, Weak, Split, Flagged, No9)
+  select(Status, Item, Pooled, Single, Multilevel, LOO_range, Weak, Split, Flagged, No9)
 saveRDS(table_s_loo_efa, "figures/tableS_loo_efa.rds")
 
 table_s_loo_efa |>
   gt(groupname_col = "Status") |>
-  cols_label(Pooled = "Pooled (primary / secondary)", LOO_range = "Primary loading range",
+  cols_label(Pooled = "Main EFA", Single = "Single-level", Multilevel = "Multilevel",
+             LOO_range = "Primary loading range",
              Weak = "Weak (< .40)", Split = "Split (Δ < .20)", Flagged = "Flagged (either)",
-             No9 = "Without Sample 9 (primary / secondary)") |>
-  tab_spanner("Leave-one-dataset-out refits (k = 27)", c(LOO_range, Weak, Split, Flagged)) |>
-  tab_header(title = "Leave-One-Dataset-Out Pooled EFA (20 Items, 3 Factors)") |>
-  tab_footnote(paste0("Absolute loadings from the 3-factor oblimin EFA. Weak and Split give the number of refits in which the item ",
+             No9 = "Without Sample 9") |>
+  tab_spanner("Maximum likelihood", c(Single, Multilevel)) |>
+  tab_spanner("Leave-one-dataset-out multilevel refits (k = 25)", c(LOO_range, Weak, Split, Flagged, No9)) |>
+  tab_header(title = "Multilevel EFA (20 Items, 3 Factors)") |>
+  tab_footnote(paste0("Absolute primary / secondary loadings from 3-factor oblimin EFAs. Main EFA = minimum residuals, all 27 samples; ",
+                      "the others use the 25 samples with all 20 items. Weak and Split give the number of refits in which the item ",
                       "had a primary loading below .40, or a primary loading of at least .40 that exceeded the secondary loading by ",
-                      "less than .20. † = flagged (weak or split loading). Sample 9 contributes 61% of the pooled sample.")) |>
+                      "less than .20. † = flagged (weak or split loading).")) |>
   gt_apastyle(font.size = 11)
 ```
 

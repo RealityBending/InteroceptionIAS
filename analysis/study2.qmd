@@ -121,22 +121,22 @@ table <- data.frame(
     "", "5-point Likert scale", "5-point Likert scale", "Visual analogue scales"
   ),
   # N (participants who completed the questionnaire) and k (samples they came from), from the `nk`
-  # summary in "Sample sizes" below (computed after the dataset update of 04/11/2026; update if the data change)
+  # summary in "Sample sizes" below (computed after adding Sample 13 on 25/12/2026; update if the data change)
   N = c(
-    "", "4,368–5,612", "1,329–4,128ᵇ", "ᵇ", "1,262", "3,074–3,574", "814", "3,791", "519", "393",
+    "", "5,105–6,349", "1,329–4,128ᵇ", "ᵇ", "1,262", "3,074–3,574", "814", "3,791", "519", "393",
     "802", "802", "802", "513", "522",
-    "", "836", "2,194", "2,484", "2,747", "1,449", "106", "3,866", "1,111", "519", "392–396", "103", "60",
+    "", "836", "2,931", "2,484", "2,747", "1,449", "106", "3,866", "1,111", "519", "392–396", "103", "60",
     "", "ᵃ", "ᵃ", "ᵃ",
     "", "485", "485", "442", "1,004", "519", "104",
-    "", "485", "588", "485"
+    "", "485", "588–1,325", "485"
   ),
   k = c(
-    "", "10–13", "2–8ᵇ", "ᵇ", "2", "7–8", "1", "8", "1", "1",
+    "", "11–14", "2–8ᵇ", "ᵇ", "2", "7–8", "1", "8", "1", "1",
     "1", "1", "1", "1", "1",
-    "", "1", "4", "5", "3", "2", "1", "6", "2", "1", "1", "1", "1",
+    "", "1", "5", "5", "3", "2", "1", "6", "2", "1", "1", "1", "1",
     "", "ᵃ", "ᵃ", "ᵃ",
     "", "1", "1", "1", "2", "1", "1",
-    "", "1", "2", "1"
+    "", "1", "2–3", "1"
   ),
    stringsAsFactors = FALSE
 )
@@ -239,7 +239,7 @@ vars_intero <- names(select(scores$sample1a, -Sample))
 # names(df10)  # ASQ(28), BPD(9), GCBS (15), IPIP6 (24), LIE (16), MAIA(37), PHQ4 (4), PI (32), PID (25), SPQ (32)
 # names(df11)  # PHQ4 (4), STAIT5 (5), BDI (21), MAIA (37)
 # names(df12) # MAIA (37), PI (99), 
-# names(df13) # PI (18), MAIA (37)
+# names(df13) # PI (18), MAIA (37), PHQ4 (4)
 # names(df14) # MAIA(37), TAS  (20), MFQ(DEP, 13), STAI(ANX, 20)
 # names(df15) 
 # names(df16) # MAIA (37), GAD (7), PHQ9 (9)
@@ -247,7 +247,7 @@ vars_intero <- names(select(scores$sample1a, -Sample))
 alldata <- list(df1a=df1a, df1b=df1b, df2=df2, df3=df3, df4=df4, 
                 df5=df5, df6=df6, df7a=df7a, df7b=df7b, df7c=df7c, 
                 df8a=df8a, df8b=df8b, df9=df9, df10=df10, df11=df11, 
-                df12=df12, df14=df14, df15=df15, df16=df16, df17 = df17,
+                df12=df12, df13=df13, df14=df14, df15=df15, df16=df16, df17 = df17,
                 df18=df18, df19=df19, df20=df20, df21=df21, df22=df22, df23=df23)
 ```
 
@@ -1345,6 +1345,127 @@ ggsave("figures/FigureS_correlations.png", p_cor, width = 10, height = 10, dpi =
 <!-- make_lit_table("Beliefs", "IAS correlations reported in the literature: beliefs") -->
 <!-- make_lit_table("Other", "IAS correlations reported in the literature: other measures") -->
 <!-- ``` -->
+
+## Differences Between Samples
+
+How much the associations with the original IAS total vary between samples, for the continuous measures available in at least six samples. The pooled coefficients come from the same mixed models as the main results. The 95% prediction interval (the range in which the association in a new sample is expected to fall) combines the between-sample SD of the slope with the standard error of the pooled slope (*t* distribution, *k* − 2 degrees of freedom); it is not available when no slope variance could be estimated.
+
+```{r between-samples}
+#| warning: false
+#| message: false
+#| fig-width: 9
+#| fig-height: 6
+
+languages <- readRDS("figures/table1.rds") |>
+  as.data.frame() |>
+  filter(Sample != "") |>
+  mutate(Language = case_when(Language == "English" ~ "English", str_detect(Language, "English") ~ "Mixed", .default = "Other")) |>
+  select(Sample, Language)
+
+# One row per participant, for a given measure
+stack_measure <- function(with) {
+  map_dfr(alldata, function(d) {
+    if (!with %in% names(d)) return(NULL)
+    data.frame(x = as.numeric(d[[with]]), y = d$Original, Sample = as.character(d$Sample))
+  }) |>
+    na.omit()
+}
+
+# Within-sample correlations with the original IAS total, for every continuous measure (listed in full below)
+between_r <- specs |>
+  filter(with != "Gender") |>
+  select(with, category, name) |>
+  mutate(res = map(with, \(w) stack_measure(w) |> summarise(n = n(), r = cor(x, y), .by = Sample))) |>
+  unnest(res) |>
+  left_join(languages, by = "Sample") |>
+  mutate(k = n(), .by = name)
+
+between_fit <- function(with, name) {
+  d <- stack_measure(with)
+  z <- standardize(d)
+  converged <- function(m) insight::is_converged(m) && !is.nan(insight::get_statistic(m)$Statistic[2])
+  # Same sequence of models as in pool_coef()
+  slope <- TRUE
+  m <- glmmTMB::glmmTMB(y ~ x + (x | Sample), data = z)
+  if (!converged(m)) m <- glmmTMB::glmmTMB(y ~ x + (x | Sample), data = z,
+                                           control = glmmTMB::glmmTMBControl(optimizer = optim, optArgs = list(method = "BFGS")))
+  if (!converged(m)) {
+    slope <- FALSE
+    m <- glmmTMB::glmmTMB(y ~ x + (1 | Sample), data = z)
+  }
+  b <- summary(m)$coefficients$cond["x", ]
+  k <- n_distinct(d$Sample)
+  sd_slope <- if (slope) attr(glmmTMB::VarCorr(m)$cond$Sample, "stddev")[["x"]] else NA
+  half <- qt(.975, k - 2) * sqrt(sd_slope^2 + b[["Std. Error"]]^2)
+
+  # Exploratory: English vs other languages (at least three samples each; the bilingual sample is left out)
+  z <- left_join(z, languages, by = "Sample") |> filter(Language != "Mixed")
+  n_lang <- table(distinct(z, Sample, Language)$Language)
+  lang <- c(NA, NA)
+  if (length(n_lang) == 2 && all(n_lang >= 3)) {
+    m_lang <- glmmTMB::glmmTMB(y ~ x * Language + (x | Sample), data = z)
+    lang <- summary(m_lang)$coefficients$cond["x:LanguageOther", c("Estimate", "Pr(>|z|)")]
+  }
+  data.frame(name = name, k = k, N = nrow(d), beta = b[["Estimate"]], sd_slope = sd_slope,
+             PI_low = b[["Estimate"]] - half, PI_high = b[["Estimate"]] + half,
+             diff_other_language = lang[[1]], p_language = lang[[2]])
+}
+
+between <- between_r |>
+  filter(k >= 6) |>
+  distinct(with, name) |>
+  pmap_dfr(between_fit) |>
+  left_join(summarise(between_r, r_min = min(r), r_max = max(r), .by = name), by = "name") |>
+  mutate(same_direction = r_min * r_max > 0, p_language_fdr = p.adjust(p_language, method = "BH")) |>
+  arrange(desc(beta))
+
+saveRDS(list(pooled = between, samples = between_r), "figures/tableS_between_samples.rds")
+
+between |>
+  gt() |>
+  fmt_number(c(beta, sd_slope, PI_low, PI_high, r_min, r_max, diff_other_language), decimals = 2) |>
+  fmt_number(c(p_language, p_language_fdr), decimals = 3) |>
+  fmt_integer(N) |>
+  sub_missing(missing_text = "") |>
+  cols_label(name = "Measure", beta = "β", sd_slope = "Between-sample SD", PI_low = "95% PI low", PI_high = "95% PI high",
+             r_min = "Lowest r", r_max = "Highest r", same_direction = "Same direction", p_language = "p", p_language_fdr = "p (FDR)",
+             diff_other_language = "Other vs English (β)") |>
+  tab_header(title = "Differences between samples in the associations with the original IAS total") |>
+  gt_apastyle(font.size = 11)
+
+# Figure (supplementary materials)
+label_measure <- function(x) paste0(str_replace(x, " - ", " – "), " (k = ", between$k[match(x, between$name)], ")")
+p_between <- ggplot(between, aes(y = name)) +
+  geom_vline(xintercept = 0, colour = "grey60") +
+  geom_linerange(aes(xmin = PI_low, xmax = PI_high), linewidth = 4, colour = "grey87", na.rm = TRUE) +
+  geom_point(data = filter(between_r, k >= 6), aes(x = r, colour = Language, size = n), alpha = 0.65) +
+  geom_point(aes(x = beta), shape = 23, size = 2.8, fill = "black") +
+  scale_y_discrete(limits = rev(between$name), labels = label_measure) +
+  scale_size_area(max_size = 7, breaks = c(100, 500, 2000), name = "Sample size") +
+  scale_colour_manual(values = c(English = "#1565C0", Other = "#E65100", Mixed = "grey40")) +
+  guides(colour = guide_legend(override.aes = list(size = 3, alpha = 1))) +
+  labs(x = "Association with the original IAS total", y = NULL) +
+  theme_minimal(base_size = 12) +
+  theme(panel.grid.minor = element_blank())
+p_between
+
+ggsave("figures/FigureS_between_samples.png", p_between, width = 9, height = 6, dpi = 300, bg = "white")
+```
+
+Correlations in each sample, for all continuous measures:
+
+```{r}
+#| warning: false
+
+between_r |>
+  arrange(desc(k), name, r) |>
+  select(Measure = name, Sample, Language, n, r) |>
+  gt(groupname_col = "Measure") |>
+  fmt_number(r, decimals = 2) |>
+  fmt_integer(n) |>
+  gt_apastyle(font.size = 11) |>
+  tab_options(container.height = px(600), container.overflow.y = "auto")
+```
 
 ## CATI Subscales (exploratory)
 
